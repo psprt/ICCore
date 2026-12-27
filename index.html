@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>IBStudio — IA · EE · TOK Academic Workbench</title>
+  <meta name="description" content="IB DP Topic Explorer, Annotated High-Scoring Exemplars, Python/R Lab, Error-Bar Plotter & LaTeX/Typst Editor" />
+  <meta name="theme-color" id="meta-theme" content="#F8F7F4" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="./app.css" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('ibstudio_theme');
+        var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        var mt = document.getElementById('meta-theme');
+        if (mt) mt.setAttribute('content', dark ? '#0C0F16' : '#F8F7F4');
+        var l = localStorage.getItem('ibstudio_lang');
+        if (l === 'en' || l === 'zh') {
+          document.documentElement.setAttribute('data-lang', l);
+          document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+        }
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand" id="btn-home">
+        <img src="./icon.svg" alt="IBStudio" />
+        <span>IBStudio</span>
+        <span class="brand-sub" data-i18n="brand_sub">IA · EE · TOK</span>
+      </button>
+      <nav class="main-nav" role="tablist">
+        <button type="button" class="nav-tab active" data-view="topics" data-i18n="nav_topics">选题探索</button>
+        <button type="button" class="nav-tab" data-view="exemplars" data-i18n="nav_exemplars">优秀案例</button>
+        <button type="button" class="nav-tab" data-view="workbench" data-i18n="nav_workbench">工具演示台</button>
+        <button type="button" class="nav-tab" data-view="rubrics" data-i18n="nav_rubrics">评分与规划</button>
+      </nav>
+      <div class="top-actions">
+        <button type="button" class="btn lang-btn" id="btn-lang" data-i18n="lang_btn">EN</button>
+        <button type="button" class="btn sq" id="btn-theme" title="Toggle theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- VIEW 1: TOPICS EXPLORER -->
+    <section class="view-pane active" id="view-topics">
+      <div class="hero">
+        <div>
+          <div class="hero-kicker" data-i18n="hero_kicker">IB DP Academic Studio</div>
+          <h1 data-i18n="hero_title">把选题、案例剖析与科研工具，装进同一个工作台</h1>
+          <p data-i18n="hero_sub">面向 IB IA、EE 与 TOK 写作的一站式研究平台：筛选高分蓝图、拆解考官评分要点，并直接在浏览器里演示 Python / R 分析、误差棒拟合与 LaTeX / Typst 排版。</p>
+          <div class="hero-cta">
+            <button type="button" class="btn primary" id="cta-explore" data-i18n="hero_cta_1">探索 32+ 高分选题</button>
+            <button type="button" class="btn soft" id="cta-workbench" data-i18n="hero_cta_2">打开工具演示台</button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box"><div class="stat-v">32</div><div class="stat-k" data-i18n="stat_topics">高分选题蓝图</div></div>
+          <div class="stat-box"><div class="stat-v">35</div><div class="stat-k" data-i18n="stat_prompts">TOK 官方展评题目</div></div>
+          <div class="stat-box"><div class="stat-v">10</div><div class="stat-k" data-i18n="stat_exemplars">精注优秀案例</div></div>
+          <div class="stat-box"><div class="stat-v">4</div><div class="stat-k" data-i18n="stat_tools">内置科研工具引擎</div></div>
+        </div>
+      </div>
+
+      <div class="sec-head" id="topics-anchor">
+        <div class="sub-tabs" id="topic-subtabs">
+          <button type="button" class="sub-tab active" data-tsub="blueprints" data-i18n="sub_blueprints">选题蓝图</button>
+          <button type="button" class="sub-tab" data-tsub="evaluator" data-i18n="sub_evaluator">RQ 可行性评估</button>
+          <button type="button" class="sub-tab" data-tsub="prompts" data-i18n="sub_tok_prompts">TOK 35 道题目</button>
+          <button type="button" class="sub-tab" data-tsub="matrix" data-i18n="sub_tok_matrix">AOK × 概念矩阵</button>
+        </div>
+        <span id="topic-count" style="font-family:var(--mono);font-size:12px;color:var(--muted);">32 items</span>
+      </div>
+
+      <!-- Sub 1A: Blueprints -->
+      <div class="tsub-pane active" id="tsub-blueprints">
+        <div class="filter-bar">
+          <input class="inp" id="topic-search" data-i18n-ph="search_ph" placeholder="搜索学科、主题、关键词或工具…" style="flex:1;min-width:210px;" />
+          <div class="filter-chips" id="topic-type-chips">
+            <button type="button" class="chip active" data-type="ALL" data-i18n="type_all">全部类型</button>
+            <button type="button" class="chip" data-type="IA">IA</button>
+            <button type="button" class="chip" data-type="EE">EE</button>
+            <button type="button" class="chip" data-type="TOK Essay">TOK Essay</button>
+            <button type="button" class="chip" data-type="TOK Exhibition">TOK Exhibition</button>
+          </div>
+          <select class="sel" id="topic-group-sel">
+            <option value="ALL">All Groups</option>
+            <option value="Group 5">Group 5 (Math)</option>
+            <option value="Group 4">Group 4 (Sciences & CS)</option>
+            <option value="Group 3">Group 3 (I&S)</option>
+            <option value="EE">Extended Essay</option>
+            <option value="TOK">TOK</option>
+          </select>
+        </div>
+        <div class="grid-3" id="topics-grid"></div>
+      </div>
+
+      <!-- Sub 1B: RQ Feasibility Evaluator -->
+      <div class="tsub-pane" id="tsub-evaluator" style="display:none;">
+        <div class="eval-box">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <strong style="font-size:15.5px;">Research Question 可行性与评分契合度评估</strong>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <select class="sel" id="ev-type">
+                <option value="IA">IA (Internal Assessment)</option>
+                <option value="EE">EE (Extended Essay)</option>
+                <option value="TOK">TOK Essay / Exhibition</option>
+              </select>
+              <input class="inp" id="ev-subject" value="Physics HL" placeholder="学科 / Subject" />
+            </div>
+            <textarea class="ta" id="ev-rq" rows="4" placeholder="输入你的研究问题（例如：How does aluminium plate thickness (1.0–8.0 mm) affect the exponential damping constant γ of a magnetic pendulum?）">How does aluminium plate thickness (1.0–8.0 mm) affect the exponential damping constant γ of a swinging neodymium magnet pendulum?</textarea>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn accent" id="btn-eval-run">立即诊断评分潜力</button>
+              <button type="button" class="btn" id="btn-eval-export">导出 Markdown 选题提案</button>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="score-ring">
+              <div class="score-num" id="ev-score">88</div>
+              <div>
+                <div style="font-weight:780;font-size:14px;" id="ev-verdict">高分潜力 · 范围清晰</div>
+                <div style="font-size:12px;color:var(--muted);" id="ev-sub">可立即进入实验设计 / 文献检索阶段</div>
+              </div>
+            </div>
+            <ul class="check-list" id="ev-checks"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub 1C: 35 Official TOK Prompts -->
+      <div class="tsub-pane" id="tsub-prompts" style="display:none;">
+        <div class="filter-bar">
+          <input class="inp" id="prompt-search" placeholder="搜索 35 道官方 TOK Exhibition 展评题目 / Search prompts…" style="flex:1;min-width:220px;" />
+        </div>
+        <div class="grid-2" id="prompts-grid"></div>
+      </div>
+
+      <!-- Sub 1D: AOK × 12 Key Concepts Matrix -->
+      <div class="tsub-pane" id="tsub-matrix" style="display:none;">
+        <div class="table-wrap" id="tok-matrix-wrap"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: EXEMPLARS -->
+    <section class="view-pane" id="view-exemplars">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="ex_title">精注高分案例库</h2>
+          <p data-i18n="ex_sub">按官方评分标准拆解结构、论证与数据呈现，点击可切换显示/隐藏考官批注。</p>
+        </div>
+        <button type="button" class="btn soft" id="btn-toggle-notes" data-i18n="ex_hide_notes">隐藏考官批注</button>
+      </div>
+      <div class="ex-layout" id="ex-layout">
+        <div class="ex-list" id="ex-list"></div>
+        <div class="ex-detail" id="ex-detail"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RESEARCH WORKBENCH -->
+    <section class="view-pane" id="view-workbench">
+      <div class="sec-head">
+        <div class="sub-tabs" id="wb-tabs">
+          <button type="button" class="sub-tab active" data-wb="code" data-i18n="wb_code">Python / R 代码实验室</button>
+          <button type="button" class="sub-tab" data-wb="plot" data-i18n="wb_plot">科研绘图与误差棒</button>
+          <button type="button" class="sub-tab" data-wb="doc" data-i18n="wb_doc">LaTeX / Typst 排版</button>
+        </div>
+      </div>
+
+      <!-- WB Tab 1: Python & R Code Lab -->
+      <div class="wb-pane active" id="wb-code">
+        <div class="wb-split">
+          <div class="panel">
+            <div class="panel-head">
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <select class="sel" id="code-preset-sel" style="height:32px;font-size:12.5px;"></select>
+                <div class="sub-tabs" id="code-lang-seg">
+                  <button type="button" class="sub-tab active" data-clang="python">Python</button>
+                  <button type="button" class="sub-tab" data-clang="r">R</button>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn sm" id="btn-code-copy" data-i18n="copy_code">复制代码</button>
+                <button type="button" class="btn sm" id="btn-code-dl" data-i18n="download">下载</button>
+              </div>
+            </div>
+            <textarea class="code-editor" id="code-editor" spellcheck="false"></textarea>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn accent" id="btn-code-run" data-i18n="run_instant">即时运行演示</button>
+              <button type="button" class="btn soft" id="btn-code-pyodide" data-i18n="run_pyodide">Pyodide 真实 Python</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Output & Visualization</h3><span class="badge ok" id="code-engine-badge">Instant Engine</span></div>
+            <div class="out-console" id="code-output">Click "Run Instant Demo" to execute.</div>
+            <div class="chart-stage" id="code-chart"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WB Tab 2: Scientific Error-Bar Plotter -->
+      <div class="wb-pane" id="wb-plot">
+        <div class="wb-split">
+          <div class="panel">
+            <div class="panel-head">
+              <h3 data-i18n="plot_data">实验数据表 (x, y, dx, dy)</h3>
+              <select class="sel" id="plot-preset-sel" style="height:31px;font-size:12px;"></select>
+            </div>
+            <textarea class="code-editor" id="plot-csv" style="min-height:175px;" spellcheck="false"></textarea>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <input class="inp" id="plot-xlbl" value="Length L (m)" placeholder="X axis label" />
+              <input class="inp" id="plot-ylbl" value="Period² T² (s²)" placeholder="Y axis label" />
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12.5px;">
+              <select class="sel" id="plot-fit-sel" style="height:31px;font-size:12px;">
+                <option value="linear">Linear (y = mx + c)</option>
+                <option value="quadratic">Quadratic (y = ax² + bx + c)</option>
+                <option value="exp">Exponential (y = Ae^{bx})</option>
+              </select>
+              <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+                <input type="checkbox" id="plot-chk-mm" checked />
+                <span data-i18n="plot_minmax">最大/最小斜率线</span>
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+                <input type="checkbox" id="plot-chk-resid" checked />
+                <span data-i18n="plot_resid">显示残差图</span>
+              </label>
+            </div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap;">
+              <button type="button" class="btn sm primary" id="btn-plot-svg" data-i18n="exp_svg">导出 SVG</button>
+              <button type="button" class="btn sm" id="btn-plot-png" data-i18n="exp_png">导出 PNG</button>
+              <button type="button" class="btn sm soft" id="btn-plot-pgf" data-i18n="exp_pgf">LaTeX PGFPlots</button>
+              <button type="button" class="btn sm soft" id="btn-plot-typ" data-i18n="exp_typ">Typst 代码</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="stat-strip" id="plot-stats"></div>
+            <div class="chart-stage" id="plot-stage" style="min-height:310px;"></div>
+            <div class="out-console" id="plot-export-box" style="display:none;max-height:150px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WB Tab 3: LaTeX & Typst Editor -->
+      <div class="wb-pane" id="wb-doc">
+        <div class="wb-split">
+          <div class="panel">
+            <div class="panel-head">
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <div class="sub-tabs" id="doc-mode-seg">
+                  <button type="button" class="sub-tab active" data-dmode="latex">LaTeX</button>
+                  <button type="button" class="sub-tab" data-dmode="typst">Typst</button>
+                </div>
+                <select class="sel" id="doc-tpl-sel" style="height:31px;font-size:12px;">
+                  <option value="math">Math IA</option>
+                  <option value="ee">Extended Essay</option>
+                  <option value="tok">TOK Essay</option>
+                </select>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn sm" id="btn-doc-dl" data-i18n="download">下载</button>
+                <button type="button" class="btn sm primary" id="btn-doc-print" data-i18n="print_pdf">打印 / 导出 PDF</button>
+              </div>
+            </div>
+            <textarea class="code-editor" id="doc-editor" style="min-height:340px;" spellcheck="false"></textarea>
+            <div id="doc-word-count" style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">0 words</div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Live Academic Preview</h3><span class="badge ia" id="doc-mode-badge">LaTeX</span></div>
+            <div class="preview-doc" id="doc-preview"></div>
+          </div>
+        </div>
+
+        <div class="sec-head" style="margin-top:22px;"><h2 data-i18n="doc_syntax">LaTeX ↔ Typst 语法对照</h2></div>
+        <div class="table-wrap">
+          <table class="ib-table">
+            <thead><tr><th>Element</th><th>LaTeX</th><th>Typst</th></tr></thead>
+            <tbody>
+              <tr><td>Section</td><td><code>\section{Analysis}</code></td><td><code>= Analysis</code></td></tr>
+              <tr><td>Display Math</td><td><code>$$E_a = -m \cdot R$$</code></td><td><code>$ E_a = -m dot R $</code></td></tr>
+              <tr><td>Fraction</td><td><code>\frac{a}{b}</code></td><td><code>a / b</code></td></tr>
+              <tr><td>Uncertainty</td><td><code>(9.81 \pm 0.05)\text{ m s}^{-2}</code></td><td><code>(9.81 plus.minus 0.05) "m s"^(-2)</code></td></tr>
+              <tr><td>Summation</td><td><code>\sum_{i=1}^{n} x_i</code></td><td><code>sum_(i=1)^n x_i</code></td></tr>
+              <tr><td>Citation</td><td><code>\cite{einstein1905}</code></td><td><code>@einstein1905</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: RUBRICS & PLANNER -->
+    <section class="view-pane" id="view-rubrics">
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head">
+            <h3 data-i18n="rub_predictor">评分预测器</h3>
+            <select class="sel" id="rub-sel" style="height:31px;font-size:12px;">
+              <option value="math-ia">Math AA/AI IA (/20)</option>
+              <option value="sci-ia">Physics/Chem/Bio IA (/24)</option>
+              <option value="ee">Extended Essay (/34)</option>
+              <option value="tok">TOK Total (/10)</option>
+            </select>
+          </div>
+          <div id="rub-sliders" style="display:flex;flex-direction:column;gap:8px;"></div>
+          <div class="score-ring">
+            <div class="score-num" id="rub-total">18</div>
+            <div>
+              <div style="font-weight:780;font-size:14.5px;" id="rub-grade">Predicted Band: 7</div>
+              <div style="font-size:12px;color:var(--muted);" id="rub-max-note">Based on typical IB grade boundaries (varies slightly by session)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3 data-i18n="rub_matrix">EE × TOK 核心分矩阵 (0–3 Bonus Points)</h3></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <label style="font-size:12px;color:var(--muted);">TOK Grade
+              <select class="sel" id="mat-tok" style="width:100%;margin-top:4px;"><option>A</option><option selected>B</option><option>C</option><option>D</option><option>E</option></select>
+            </label>
+            <label style="font-size:12px;color:var(--muted);">EE Grade
+              <select class="sel" id="mat-ee" style="width:100%;margin-top:4px;"><option>A</option><option selected>B</option><option>C</option><option>D</option><option>E</option></select>
+            </label>
+          </div>
+          <div class="table-wrap" id="core-matrix-wrap"></div>
+          <div id="core-matrix-note" style="font-size:12.5px;font-weight:650;color:var(--accent);"></div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:16px;">
+        <div class="panel-head">
+          <h3 data-i18n="rub_timeline">IA / EE 里程碑倒计时规划器</h3>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <label style="font-size:12px;color:var(--muted);">截止日期 / Deadline</label>
+            <input type="date" class="inp" id="tl-deadline" style="height:32px;font-size:12.5px;" />
+          </div>
+        </div>
+        <div class="table-wrap" id="tl-wrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Topic Detail Modal -->
+  <div class="modal-bg" id="modal-topic">
+    <div class="modal">
+      <div class="panel-head">
+        <div id="mt-badges" class="meta-row"></div>
+        <button type="button" class="btn sm" id="mt-close" data-i18n="close">关闭</button>
+      </div>
+      <h3 id="mt-title" style="margin:0;font-size:17px;"></h3>
+      <div id="mt-rq" class="card-rq"></div>
+      <div style="font-size:13px;"><strong>重点得分点 / Criteria Strengths:</strong> <span id="mt-crit"></span></div>
+      <div style="font-size:13px;padding:10px 12px;border-radius:10px;background:var(--warn-soft);border-left:3px solid var(--warn);">
+        <strong>避坑提醒：</strong><span id="mt-pit"></span>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
+        <button type="button" class="btn accent" id="mt-open-wb" data-i18n="open_wb">在工作台演示</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span data-i18n="footer_note">IBStudio · 纯前端零上传学术工具集 · 仅供学习与方法示范，请遵循 IB 学术诚信规范。</span>
+    <span style="font-family:var(--mono);">MIT · Zero-Upload Local Studio</span>
+  </footer>
+  <div class="toast" id="toast"></div>
+
+  <script src="./i18n.js"></script>
+  <script src="./data-topics.js"></script>
+  <script src="./data-exemplars.js"></script>
+  <script src="./lab-workbench.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
