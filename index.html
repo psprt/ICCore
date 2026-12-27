@@ -2,11 +2,17 @@
 <html lang="zh-CN" data-theme="light" data-lang="zh">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ICCore — International Curriculum Core</title>
-  <meta name="description" content="International Curriculum Core for IB DP (IA/EE/TOK), A-Level/EPQ, AP Capstone & IGCSE/MYP: 50 topic blueprints, 14 bilingual exemplars, Python/R Lab, error-bar plotter, LaTeX/Typst editor, uncertainty calculator & citation generator." />
-  <meta name="theme-color" id="meta-theme" content="#F8F7F4" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>ICCore</title>
+  <meta name="description" content="ICCore — IB, A-Level/EPQ, AP & IGCSE research studio with curated datasets, literature channels, writing guides, exemplars, Python/R Lab, error-bar plotter, LaTeX/Typst editor & citation generator." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ICCore" />
+  <meta name="theme-color" id="meta-theme" content="#F6F3EC" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -18,7 +24,7 @@
         var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
         document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
         var mt = document.getElementById('meta-theme');
-        if (mt) mt.setAttribute('content', dark ? '#0C0F16' : '#F8F7F4');
+        if (mt) mt.setAttribute('content', dark ? '#0D0F14' : '#F6F3EC');
         var l = localStorage.getItem('iccore_lang') || localStorage.getItem('ibstudio_lang');
         if (l === 'en' || l === 'zh') {
           document.documentElement.setAttribute('data-lang', l);
@@ -31,20 +37,25 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <button type="button" class="brand" id="btn-home">
-        <img src="./icon.svg" alt="ICCore" />
-        <span>ICCore</span>
-        <span class="brand-sub" data-i18n="brand_sub">IB · A-Level · AP · IGCSE</span>
-      </button>
-      <nav class="main-nav" role="tablist">
-        <button type="button" class="nav-tab active" data-view="topics" data-i18n="nav_topics">选题探索</button>
-        <button type="button" class="nav-tab" data-view="exemplars" data-i18n="nav_exemplars">优秀案例</button>
-        <button type="button" class="nav-tab" data-view="workbench" data-i18n="nav_workbench">工具演示台</button>
-        <button type="button" class="nav-tab" data-view="rubrics" data-i18n="nav_rubrics">评分与规划</button>
-      </nav>
+      <div class="top-left">
+        <button type="button" class="brand" id="btn-home" aria-label="ICCore Home">
+          <img src="./icon.svg" alt="ICCore" />
+          <span>ICCore</span>
+          <span class="brand-dot" aria-hidden="true">.</span>
+        </button>
+        <span class="top-sep" aria-hidden="true"></span>
+        <nav class="main-nav" role="tablist" aria-label="Primary Navigation">
+          <button type="button" class="nav-tab active" data-view="topics" data-i18n="nav_topics">选题</button>
+          <button type="button" class="nav-tab" data-view="research" data-i18n="nav_research">数据文献</button>
+          <button type="button" class="nav-tab" data-view="writing" data-i18n="nav_writing">写作逻辑</button>
+          <button type="button" class="nav-tab" data-view="exemplars" data-i18n="nav_exemplars">案例</button>
+          <button type="button" class="nav-tab" data-view="workbench" data-i18n="nav_workbench">工具台</button>
+          <button type="button" class="nav-tab" data-view="rubrics" data-i18n="nav_rubrics">评分</button>
+        </nav>
+      </div>
       <div class="top-actions">
         <button type="button" class="btn lang-btn" id="btn-lang" data-i18n="lang_btn">EN</button>
-        <button type="button" class="btn sq" id="btn-theme" title="Toggle theme">◐</button>
+        <button type="button" class="btn sq" id="btn-theme" title="Toggle theme" aria-label="Toggle theme">◐</button>
       </div>
     </div>
   </header>
@@ -55,27 +66,28 @@
       <div class="hero">
         <div>
           <div class="hero-kicker" data-i18n="hero_kicker">International Curriculum Core</div>
-          <h1 data-i18n="hero_title">跨课程选题、案例剖析与 5 大科研引擎，装进同一个工作台</h1>
-          <p data-i18n="hero_sub">面向 IB DP (IA/EE/TOK)、A-Level / EPQ、AP Capstone 与 IGCSE / MYP 的一站式学术研究平台：浏览 50 个高分选题蓝图、拆解 14 份精注案例，并在浏览器内直接运行 Python/R 分析、误差棒拟合、LaTeX/Typst 排版、误差传播计算与文献引用生成。</p>
+          <h1><span data-i18n="hero_title_pre">把论文从“不知道写什么”，</span><em data-i18n="hero_title_em">一步步推到能交稿。</em></h1>
+          <p data-i18n="hero_sub">给 IB、A-Level/EPQ、AP 和 IGCSE 同学准备的小巧研究桌。挑选题、扒公开数据、找靠谱文献、理清写作脉络、画误差棒拟合、顺手导出引用——打开浏览器就能开工，文件全留在你自己电脑里。</p>
           <div class="hero-cta">
-            <button type="button" class="btn primary" id="cta-explore" data-i18n="hero_cta_1">探索 50 高分选题</button>
-            <button type="button" class="btn soft" id="cta-workbench" data-i18n="hero_cta_2">打开 5 大科研引擎</button>
+            <button type="button" class="btn primary" id="cta-explore" data-i18n="hero_cta_1">先挑一个选题</button>
+            <button type="button" class="btn accent" id="cta-datasets" data-i18n="hero_cta_2">去拿示范数据集</button>
+            <button type="button" class="btn soft" id="cta-workbench" data-i18n="hero_cta_3">看看工具台</button>
           </div>
         </div>
         <div class="hero-stats">
-          <div class="stat-box"><div class="stat-v">50</div><div class="stat-k" data-i18n="stat_topics">跨课程选题蓝图</div></div>
-          <div class="stat-box"><div class="stat-v">35</div><div class="stat-k" data-i18n="stat_prompts">TOK 官方展评题目</div></div>
-          <div class="stat-box"><div class="stat-v">14</div><div class="stat-k" data-i18n="stat_exemplars">精注优秀案例</div></div>
-          <div class="stat-box"><div class="stat-v">5</div><div class="stat-k" data-i18n="stat_tools">内置科研工具引擎</div></div>
+          <div class="stat-box"><div class="stat-v">50</div><div class="stat-k" data-i18n="stat_topics">选题灵感</div></div>
+          <div class="stat-box"><div class="stat-v">8+18</div><div class="stat-k" data-i18n="stat_datasets">现成示范数据</div></div>
+          <div class="stat-box"><div class="stat-v">14</div><div class="stat-k" data-i18n="stat_exemplars">拆解案例</div></div>
+          <div class="stat-box"><div class="stat-v">5</div><div class="stat-k" data-i18n="stat_tools">分析工具</div></div>
         </div>
       </div>
 
       <div class="sec-head" id="topics-anchor">
         <div class="sub-tabs" id="topic-subtabs">
-          <button type="button" class="sub-tab active" data-tsub="blueprints" data-i18n="sub_blueprints">选题蓝图</button>
-          <button type="button" class="sub-tab" data-tsub="evaluator" data-i18n="sub_evaluator">RQ 可行性评估</button>
-          <button type="button" class="sub-tab" data-tsub="prompts" data-i18n="sub_tok_prompts">TOK 35 道题目</button>
-          <button type="button" class="sub-tab" data-tsub="matrix" data-i18n="sub_tok_matrix">AOK × 12 概念矩阵</button>
+          <button type="button" class="sub-tab active" data-tsub="blueprints" data-i18n="sub_blueprints">选题库</button>
+          <button type="button" class="sub-tab" data-tsub="evaluator" data-i18n="sub_evaluator">RQ 自检</button>
+          <button type="button" class="sub-tab" data-tsub="prompts" data-i18n="sub_tok_prompts">TOK 35 题</button>
+          <button type="button" class="sub-tab" data-tsub="matrix" data-i18n="sub_tok_matrix">AOK × 12 概念</button>
         </div>
         <span id="topic-count" style="font-family:var(--mono);font-size:12px;color:var(--muted);">50 / 50 items</span>
       </div>
@@ -83,16 +95,16 @@
       <!-- Sub 1A: Blueprints -->
       <div class="tsub-pane active" id="tsub-blueprints">
         <div class="filter-bar">
-          <input class="inp" id="topic-search" data-i18n-ph="search_ph" placeholder="搜索课程、学科、主题、关键词或工具..." style="flex:1;min-width:210px;" />
+          <input class="inp" id="topic-search" data-i18n-ph="search_ph" placeholder="搜课程、学科、关键词或工具…" style="flex:1;min-width:210px;" />
           <div class="filter-chips" id="topic-curr-chips">
-            <button type="button" class="chip active" data-curr="ALL" data-i18n="type_all">全部课程</button>
+            <button type="button" class="chip active" data-curr="ALL" data-i18n="type_all">全部</button>
             <button type="button" class="chip" data-curr="IB">IB DP</button>
             <button type="button" class="chip" data-curr="A-Level">A-Level / EPQ</button>
             <button type="button" class="chip" data-curr="AP">AP Capstone</button>
             <button type="button" class="chip" data-curr="IGCSE">IGCSE / MYP</button>
           </div>
           <select class="sel" id="topic-type-sel">
-            <option value="ALL">All Task Types</option>
+            <option value="ALL">All Types</option>
             <option value="IA">IB IA</option>
             <option value="EE">IB EE</option>
             <option value="TOK Essay">TOK Essay</option>
@@ -112,7 +124,7 @@
       <div class="tsub-pane" id="tsub-evaluator" style="display:none;">
         <div class="eval-box">
           <div style="display:flex;flex-direction:column;gap:12px;">
-            <strong style="font-size:15.5px;" id="ev-heading">Research Question 可行性与评分契合度评估</strong>
+            <strong style="font-size:16px;font-family:var(--serif);" id="ev-heading">Research Question 自检</strong>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
               <select class="sel" id="ev-type">
                 <option value="IB IA">IB IA (Internal Assessment)</option>
@@ -125,21 +137,21 @@
               <input class="inp" id="ev-subject" value="Physics HL" placeholder="Subject / Discipline" />
             </div>
             <div class="sample-row" id="ev-samples">
-              <button type="button" class="chip" data-sample="phys">Sample: Physics IA</button>
-              <button type="button" class="chip" data-sample="epq">Sample: A-Level EPQ</button>
-              <button type="button" class="chip" data-sample="ap">Sample: AP Research</button>
+              <button type="button" class="chip" data-sample="phys">Physics IA</button>
+              <button type="button" class="chip" data-sample="epq">A-Level EPQ</button>
+              <button type="button" class="chip" data-sample="ap">AP Research</button>
             </div>
             <textarea class="ta" id="ev-rq" rows="4" placeholder="Enter your research question...">How does aluminium plate thickness (1.0–8.0 mm) affect the exponential damping constant γ of a swinging neodymium magnet pendulum?</textarea>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn accent" id="btn-eval-run">Run Diagnostic</button>
-              <button type="button" class="btn" id="btn-eval-export">Export Markdown Proposal</button>
+              <button type="button" class="btn accent" id="btn-eval-run">Check RQ</button>
+              <button type="button" class="btn" id="btn-eval-export">Export Markdown</button>
             </div>
           </div>
           <div style="display:flex;flex-direction:column;gap:10px;">
             <div class="score-ring">
               <div class="score-num" id="ev-score">100</div>
               <div>
-                <div style="font-weight:780;font-size:14px;" id="ev-verdict">高分潜力 · 范围清晰</div>
+                <div style="font-weight:700;font-size:14.5px;" id="ev-verdict">高分潜力 · 范围清晰</div>
                 <div style="font-size:12px;color:var(--muted);" id="ev-sub">IB IA · Physics HL</div>
               </div>
             </div>
@@ -165,12 +177,167 @@
       </div>
     </section>
 
-    <!-- VIEW 2: EXEMPLARS -->
+    <!-- VIEW 2: DATA & LITERATURE -->
+    <section class="view-pane" id="view-research">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="res_title">数据集 &amp; 找文献</h2>
+          <p data-i18n="res_sub">不想对着空白表格发呆？先点一组示范数据丢进绘图台试试手感，再去靠谱的开源仓库和学术渠道里挖真材料。</p>
+        </div>
+        <div class="sub-tabs" id="research-subtabs">
+          <button type="button" class="sub-tab active" data-rsub="demos" data-i18n="rsub_demos">示范数据集</button>
+          <button type="button" class="sub-tab" data-rsub="sources" data-i18n="rsub_sources">数据采集地址</button>
+          <button type="button" class="sub-tab" data-rsub="lit" data-i18n="rsub_lit">参考文献渠道</button>
+        </div>
+      </div>
+
+      <!-- Sub 2A: Dataset Demos -->
+      <div class="rsub-pane active" id="rsub-demos">
+        <div class="filter-bar">
+          <div class="filter-chips" id="ds-subj-chips">
+            <button type="button" class="chip active" data-dssub="ALL">All</button>
+            <button type="button" class="chip" data-dssub="Physics">Physics</button>
+            <button type="button" class="chip" data-dssub="Biology">Bio / Chem</button>
+            <button type="button" class="chip" data-dssub="ESS">ESS / Climate</button>
+            <button type="button" class="chip" data-dssub="Economics">Econ</button>
+            <button type="button" class="chip" data-dssub="Psychology">Psych</button>
+            <button type="button" class="chip" data-dssub="CS">CS / EPQ</button>
+          </div>
+          <span id="ds-count" style="margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--muted);">8 demos</span>
+        </div>
+        <div class="grid-2" id="ds-demos-grid"></div>
+      </div>
+
+      <!-- Sub 2B: Open Data Portals -->
+      <div class="rsub-pane" id="rsub-sources" style="display:none;">
+        <div class="filter-bar">
+          <input class="inp" id="portal-search" placeholder="Search World Bank, NASA, Kaggle, PubChem..." style="flex:1;min-width:210px;" />
+          <div class="filter-chips" id="portal-cat-chips">
+            <button type="button" class="chip active" data-pcat="ALL">All</button>
+            <button type="button" class="chip" data-pcat="econ">Econ / Policy</button>
+            <button type="button" class="chip" data-pcat="climate">Climate / Bio</button>
+            <button type="button" class="chip" data-pcat="stem">STEM / Lab</button>
+            <button type="button" class="chip" data-pcat="ai">CS / AI</button>
+            <button type="button" class="chip" data-pcat="health">Health</button>
+            <button type="button" class="chip" data-pcat="humanities">Humanities</button>
+          </div>
+        </div>
+        <div class="grid-3" id="portals-grid"></div>
+      </div>
+
+      <!-- Sub 2C: Literature Channels + Live Query Builder + CRAAP Check -->
+      <div class="rsub-pane" id="rsub-lit" style="display:none;">
+        <div class="query-builder">
+          <div class="panel-head">
+            <h3 id="lit-qb-title">检索词一键发射台</h3>
+            <div class="filter-chips" id="lit-role-chips">
+              <button type="button" class="chip active" data-lrole="ALL">All</button>
+              <button type="button" class="chip" data-lrole="discover">Discovery</button>
+              <button type="button" class="chip" data-lrole="open">Open Full-Text</button>
+              <button type="button" class="chip" data-lrole="verify">DOI &amp; Verify</button>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input class="inp" id="lit-query" value="eddy current damping pendulum thickness" placeholder="Keywords e.g. urban tree canopy cooling..." style="flex:1;min-width:220px;" />
+            <input class="inp" id="lit-year" value="2020" style="width:92px;" placeholder="From year" />
+            <button type="button" class="btn soft" id="btn-lit-to-cite">Go to Citation Tool</button>
+          </div>
+          <div class="query-launchers" id="lit-launchers"></div>
+        </div>
+
+        <div class="grid-3" id="lit-channels-grid"></div>
+
+        <div class="panel" style="margin-top:18px;">
+          <div class="panel-head">
+            <h3 id="craap-title">引用前花 30 秒过一遍 CRAAP</h3>
+            <span class="badge ok" id="craap-score">0 / 5 checked</span>
+          </div>
+          <div class="craap-grid" id="craap-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: WRITING LOGIC & POLISH -->
+    <section class="view-pane" id="view-writing">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="writ_title">写作逻辑 &amp; 打磨</h2>
+          <p data-i18n="writ_sub">好论文很少是“文采多华丽”，更多是脉络顺、证据稳、读着不累。先搭骨架填要点，再按四遍节奏把初稿磨干净。</p>
+        </div>
+        <div class="sub-tabs" id="writing-subtabs">
+          <button type="button" class="sub-tab active" data-wsub="logic" data-i18n="wsub_logic">文章结构与大纲</button>
+          <button type="button" class="sub-tab" data-wsub="polish" data-i18n="wsub_polish">润色与四遍自查</button>
+          <button type="button" class="sub-tab" data-wsub="phrases" data-i18n="wsub_phrases">学术衔接句库</button>
+        </div>
+      </div>
+
+      <!-- Sub 3A: Writing Structure & Outline Architect -->
+      <div class="wsub-pane active" id="wsub-logic">
+        <div class="filter-bar">
+          <div class="filter-chips" id="wr-type-chips"></div>
+          <div style="margin-left:auto;display:flex;gap:7px;flex-wrap:wrap;">
+            <button type="button" class="btn sm" id="btn-wr-export-md">Export Markdown</button>
+            <button type="button" class="btn sm accent" id="btn-wr-send-doc">Send to LaTeX/Typst</button>
+          </div>
+        </div>
+        <div class="stage-track" id="wr-stage-track"></div>
+        <div class="outline-list" id="wr-outline-list"></div>
+      </div>
+
+      <!-- Sub 3B: Revision Checklist, Paragraph Scanner & Before/After Rewrites -->
+      <div class="wsub-pane" id="wsub-polish" style="display:none;">
+        <div class="wb-split" style="margin-bottom:18px;">
+          <div class="panel">
+            <div class="panel-head">
+              <h3 id="diag-title">段落小体检（纯本地）</h3>
+              <button type="button" class="btn sm" id="btn-diag-sample">Try Sample</button>
+            </div>
+            <textarea class="ta" id="diag-input" rows="7" placeholder="Paste any draft paragraph here to check pacing, hedging, filler phrasing, and evidence signals..."></textarea>
+            <div class="stat-strip" id="diag-stats"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h3 id="diag-res-title">体检反馈</h3>
+              <button type="button" class="btn sm" id="btn-diag-clear">Clear</button>
+            </div>
+            <div id="diag-hits" style="display:flex;flex-direction:column;gap:8px;"></div>
+            <ul class="check-list" id="diag-tips"></ul>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-bottom:18px;">
+          <div class="panel-head">
+            <h3 id="rev-title">四遍改稿清单</h3>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="progress-track" style="width:140px;"><div class="progress-fill" id="rev-progress-bar" style="width:0%;"></div></div>
+              <span id="rev-progress-lbl" style="font-family:var(--mono);font-size:12px;color:var(--muted);">0%</span>
+            </div>
+          </div>
+          <div class="grid-2" id="rev-grid"></div>
+        </div>
+
+        <div class="sec-head" style="margin-top:8px;">
+          <h2 id="rw-heading" style="font-size:20px;">改前 vs 改后：换个写法舒服多了</h2>
+        </div>
+        <div class="grid-3" id="rw-grid"></div>
+      </div>
+
+      <!-- Sub 3C: Academic Phrase Bank -->
+      <div class="wsub-pane" id="wsub-phrases" style="display:none;">
+        <div class="filter-bar">
+          <div class="filter-chips" id="phrase-cat-chips"></div>
+          <span id="phrase-hint" style="margin-left:auto;font-size:12px;color:var(--muted);">Click any card to copy</span>
+        </div>
+        <div class="grid-2" id="phrase-grid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: EXEMPLARS -->
     <section class="view-pane" id="view-exemplars">
       <div class="sec-head">
         <div>
-          <h2 data-i18n="ex_title">精注高分案例库</h2>
-          <p data-i18n="ex_sub">覆盖 IB、A-Level EPQ、AP Research/Seminar 与 MYP，按官方评分标准拆解并支持切换考官批注。</p>
+          <h2 data-i18n="ex_title">高分案例拆解</h2>
+          <p data-i18n="ex_sub">挑了 IB、EPQ、AP 和 MYP 的 14 份示范片段，点开就能对照评分点看考官到底在看什么。</p>
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
           <div class="filter-chips" id="ex-curr-chips">
@@ -180,7 +347,7 @@
             <button type="button" class="chip" data-ecurr="AP">AP</button>
             <button type="button" class="chip" data-ecurr="IGCSE">IGCSE/MYP</button>
           </div>
-          <button type="button" class="btn soft" id="btn-toggle-notes" data-i18n="ex_hide_notes">隐藏考官批注</button>
+          <button type="button" class="btn soft" id="btn-toggle-notes" data-i18n="ex_hide_notes">收起批注</button>
         </div>
       </div>
       <div class="ex-layout" id="ex-layout">
@@ -189,15 +356,15 @@
       </div>
     </section>
 
-    <!-- VIEW 3: 5-ENGINE RESEARCH WORKBENCH -->
+    <!-- VIEW 5: 5-ENGINE RESEARCH WORKBENCH -->
     <section class="view-pane" id="view-workbench">
       <div class="sec-head">
         <div class="sub-tabs" id="wb-tabs">
-          <button type="button" class="sub-tab active" data-wb="code" data-i18n="wb_code">Python / R 实验室</button>
-          <button type="button" class="sub-tab" data-wb="plot" data-i18n="wb_plot">科研绘图与误差棒</button>
-          <button type="button" class="sub-tab" data-wb="doc" data-i18n="wb_doc">LaTeX / Typst 排版</button>
-          <button type="button" class="sub-tab" data-wb="uncert" data-i18n="wb_uncert">误差传播与统计</button>
-          <button type="button" class="sub-tab" data-wb="cite" data-i18n="wb_cite">文献引用生成器</button>
+          <button type="button" class="sub-tab active" data-wb="code" data-i18n="wb_code">Python / R</button>
+          <button type="button" class="sub-tab" data-wb="plot" data-i18n="wb_plot">绘图与误差棒</button>
+          <button type="button" class="sub-tab" data-wb="doc" data-i18n="wb_doc">LaTeX / Typst</button>
+          <button type="button" class="sub-tab" data-wb="uncert" data-i18n="wb_uncert">误差与统计</button>
+          <button type="button" class="sub-tab" data-wb="cite" data-i18n="wb_cite">引用生成</button>
         </div>
       </div>
 
@@ -221,13 +388,13 @@
             <div class="param-bar" id="code-params" style="display:none;"></div>
             <textarea class="code-editor" id="code-editor" spellcheck="false"></textarea>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn accent" id="btn-code-run" data-i18n="run_instant">即时运行演示</button>
-              <button type="button" class="btn soft" id="btn-code-pyodide" data-i18n="run_pyodide">Pyodide 真实 Python</button>
+              <button type="button" class="btn accent" id="btn-code-run" data-i18n="run_instant">跑一下看看</button>
+              <button type="button" class="btn soft" id="btn-code-pyodide" data-i18n="run_pyodide">用真实 Python 跑</button>
             </div>
           </div>
           <div class="panel">
-            <div class="panel-head"><h3>Output &amp; Visualization</h3><span class="badge ok" id="code-engine-badge">Instant Engine</span></div>
-            <div class="out-console" id="code-output">Click "Run Instant Demo" to execute.</div>
+            <div class="panel-head"><h3>Output &amp; Chart</h3><span class="badge ok" id="code-engine-badge">Instant</span></div>
+            <div class="out-console" id="code-output">Click "Run Demo" to execute.</div>
             <div class="chart-stage" id="code-chart"></div>
           </div>
         </div>
@@ -238,7 +405,7 @@
         <div class="wb-split">
           <div class="panel">
             <div class="panel-head">
-              <h3 data-i18n="plot_data">实验数据表 (x, y, dx, dy)</h3>
+              <h3 data-i18n="plot_data">实验数据 (x, y, dx, dy)</h3>
               <select class="sel" id="plot-preset-sel" style="height:31px;font-size:12px;"></select>
             </div>
             <div class="lin-bar" id="plot-lin-bar">
@@ -267,13 +434,13 @@
               </label>
               <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
                 <input type="checkbox" id="plot-chk-resid" checked />
-                <span data-i18n="plot_resid">显示残差图</span>
+                <span data-i18n="plot_resid">残差图</span>
               </label>
             </div>
             <div style="display:flex;gap:7px;flex-wrap:wrap;">
-              <button type="button" class="btn sm primary" id="btn-plot-svg" data-i18n="exp_svg">导出 SVG</button>
-              <button type="button" class="btn sm" id="btn-plot-png" data-i18n="exp_png">导出 PNG</button>
-              <button type="button" class="btn sm soft" id="btn-plot-pgf" data-i18n="exp_pgf">LaTeX PGFPlots</button>
+              <button type="button" class="btn sm primary" id="btn-plot-svg" data-i18n="exp_svg">存为 SVG</button>
+              <button type="button" class="btn sm" id="btn-plot-png" data-i18n="exp_png">存为 PNG</button>
+              <button type="button" class="btn sm soft" id="btn-plot-pgf" data-i18n="exp_pgf">PGFPlots</button>
               <button type="button" class="btn sm soft" id="btn-plot-typ" data-i18n="exp_typ">Typst 代码</button>
               <button type="button" class="btn sm" id="btn-plot-copy-code" data-i18n="copy_code">复制代码</button>
             </div>
@@ -308,7 +475,7 @@
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button type="button" class="btn sm soft" id="btn-doc-convert">LaTeX ↔ Typst</button>
                 <button type="button" class="btn sm" id="btn-doc-dl" data-i18n="download">下载</button>
-                <button type="button" class="btn sm primary" id="btn-doc-print" data-i18n="print_pdf">打印 / 导出 PDF</button>
+                <button type="button" class="btn sm primary" id="btn-doc-print" data-i18n="print_pdf">打印 / 存 PDF</button>
               </div>
             </div>
             <div class="quick-insert-bar" id="doc-quick-bar">
@@ -322,16 +489,16 @@
             <textarea class="code-editor" id="doc-editor" style="min-height:320px;" spellcheck="false"></textarea>
             <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11.5px;color:var(--muted);">
               <span id="doc-word-count">0 words</span>
-              <span id="doc-saved-lbl">Auto-saved locally</span>
+              <span id="doc-saved-lbl">Saved locally</span>
             </div>
           </div>
           <div class="panel">
-            <div class="panel-head"><h3>Live Academic Preview</h3><span class="badge ia" id="doc-mode-badge">LaTeX</span></div>
+            <div class="panel-head"><h3>Live Preview</h3><span class="badge ia" id="doc-mode-badge">LaTeX</span></div>
             <div class="preview-doc" id="doc-preview"></div>
           </div>
         </div>
 
-        <div class="sec-head" style="margin-top:22px;"><h2 data-i18n="doc_syntax">LaTeX ↔ Typst 语法对照</h2></div>
+        <div class="sec-head" style="margin-top:22px;"><h2 data-i18n="doc_syntax">LaTeX ↔ Typst 速查</h2></div>
         <div class="table-wrap">
           <table class="ib-table">
             <thead><tr><th>Element</th><th>LaTeX</th><th>Typst</th></tr></thead>
@@ -351,7 +518,7 @@
       <div class="wb-pane" id="wb-uncert">
         <div class="wb-split">
           <div class="panel">
-            <div class="panel-head"><h3 id="unc-title">Uncertainty Propagation Calculator</h3></div>
+            <div class="panel-head"><h3 id="unc-title">Uncertainty Propagation</h3></div>
             <select class="sel" id="unc-op">
               <option value="mul">y = a × b</option>
               <option value="div">y = a / b</option>
@@ -388,15 +555,15 @@
           </div>
 
           <div class="panel">
-            <div class="panel-head"><h3 id="stats-title">Quick Descriptive Stats &amp; Welch t-Test</h3></div>
-            <label style="font-size:12px;color:var(--muted);">Group A (comma / space / newline separated)
+            <div class="panel-head"><h3 id="stats-title">Quick Stats &amp; Welch t-Test</h3></div>
+            <label style="font-size:12px;color:var(--muted);">Group A (comma / space / newline)
               <textarea class="ta" id="st-a" rows="3" style="width:100%;margin-top:4px;font-family:var(--mono);font-size:12px;">292, 305, 288, 312, 298, 301, 295, 310</textarea>
             </label>
-            <label style="font-size:12px;color:var(--muted);">Group B (optional — enables Welch t-test)
+            <label style="font-size:12px;color:var(--muted);">Group B (optional)
               <textarea class="ta" id="st-b" rows="3" style="width:100%;margin-top:4px;font-family:var(--mono);font-size:12px;">268, 274, 261, 279, 266, 272, 264, 275</textarea>
             </label>
             <div class="out-console" id="st-out" style="max-height:240px;"></div>
-            <button type="button" class="btn sm primary" id="btn-st-copy">Copy Report Summary</button>
+            <button type="button" class="btn sm primary" id="btn-st-copy">Copy Summary</button>
           </div>
         </div>
       </div>
@@ -439,13 +606,13 @@
             <div class="out-console" id="cite-preview"></div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn accent" id="btn-cite-add">Add to Library</button>
-              <button type="button" class="btn" id="btn-cite-copy">Copy Formatted</button>
+              <button type="button" class="btn" id="btn-cite-copy">Copy</button>
             </div>
           </div>
 
           <div class="panel">
             <div class="panel-head">
-              <h3>Saved Bibliography (<span id="cite-count">0</span>)</h3>
+              <h3>Saved Library (<span id="cite-count">0</span>)</h3>
               <div style="display:flex;gap:6px;">
                 <button type="button" class="btn sm" id="btn-cite-copy-all">Copy All</button>
                 <button type="button" class="btn sm primary" id="btn-cite-bib">Export .bib</button>
@@ -457,12 +624,12 @@
       </div>
     </section>
 
-    <!-- VIEW 4: RUBRICS, GRADE CONVERTER & PLANNER -->
+    <!-- VIEW 6: RUBRICS, GRADE CONVERTER & PLANNER -->
     <section class="view-pane" id="view-rubrics">
       <div class="grid-2">
         <div class="panel">
           <div class="panel-head">
-            <h3 data-i18n="rub_predictor">多课程评分预测器</h3>
+            <h3 data-i18n="rub_predictor">分数估算器</h3>
             <select class="sel" id="rub-sel" style="height:31px;font-size:12px;">
               <option value="math-ia">IB Math AA/AI IA (/20)</option>
               <option value="sci-ia">IB Physics/Chem/Bio IA (/24)</option>
@@ -477,14 +644,14 @@
           <div class="score-ring">
             <div class="score-num" id="rub-total">18</div>
             <div>
-              <div style="font-weight:780;font-size:14.5px;" id="rub-grade">Predicted Band: 7</div>
-              <div style="font-size:12px;color:var(--muted);" id="rub-max-note">Indicative thresholds — official boundaries vary slightly by session.</div>
+              <div style="font-weight:700;font-size:14.5px;" id="rub-grade">Predicted Band: 7</div>
+              <div style="font-size:12px;color:var(--muted);" id="rub-max-note">Indicative thresholds — official boundaries shift slightly each session.</div>
             </div>
           </div>
         </div>
 
         <div class="panel">
-          <div class="panel-head"><h3 data-i18n="rub_matrix">IB EE × TOK 核心分矩阵 (0–3 Bonus Points)</h3></div>
+          <div class="panel-head"><h3 data-i18n="rub_matrix">IB EE × TOK 核心分</h3></div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
             <label style="font-size:12px;color:var(--muted);">TOK Grade
               <select class="sel" id="mat-tok" style="width:100%;margin-top:4px;"><option>A</option><option selected>B</option><option>C</option><option>D</option><option>E</option></select>
@@ -498,10 +665,9 @@
         </div>
       </div>
 
-      <!-- International Grade & GPA Converter -->
       <div class="panel" style="margin-top:16px;">
         <div class="panel-head">
-          <h3 data-i18n="rub_conv">国际课程成绩与 GPA 换算</h3>
+          <h3 data-i18n="rub_conv">国际课程成绩对照</h3>
           <span class="badge ok" id="conv-tier">Oxbridge / Ivy Competitive</span>
         </div>
         <div class="slider-item">
@@ -511,10 +677,9 @@
         <div class="conv-grid" id="conv-grid"></div>
       </div>
 
-      <!-- Milestone Timeline Planner -->
       <div class="panel" style="margin-top:16px;">
         <div class="panel-head">
-          <h3 data-i18n="rub_timeline">多课程里程碑倒计时规划器</h3>
+          <h3 data-i18n="rub_timeline">交稿倒计时</h3>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <select class="sel" id="tl-tpl" style="height:32px;font-size:12px;">
               <option value="ib-ia">IB IA (12 weeks)</option>
@@ -524,7 +689,7 @@
               <option value="myp">MYP Personal Project (16 weeks)</option>
             </select>
             <input type="date" class="inp" id="tl-deadline" style="height:32px;font-size:12.5px;" />
-            <button type="button" class="btn sm soft" id="btn-tl-ics" data-i18n="exp_ics">导出 .ics 日历</button>
+            <button type="button" class="btn sm soft" id="btn-tl-ics" data-i18n="exp_ics">导出日历 .ics</button>
           </div>
         </div>
         <div style="display:flex;align-items:center;gap:10px;">
@@ -536,34 +701,63 @@
     </section>
   </main>
 
+  <!-- Mobile Bottom Dock -->
+  <nav class="mobile-dock" aria-label="Mobile Navigation">
+    <button type="button" class="m-tab active" data-view="topics">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span data-i18n="mnav_topics">选题</span>
+    </button>
+    <button type="button" class="m-tab" data-view="research">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>
+      <span data-i18n="mnav_research">数据</span>
+    </button>
+    <button type="button" class="m-tab" data-view="writing">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <span data-i18n="mnav_writing">写作</span>
+    </button>
+    <button type="button" class="m-tab" data-view="exemplars">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+      <span data-i18n="mnav_exemplars">案例</span>
+    </button>
+    <button type="button" class="m-tab" data-view="workbench">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/></svg>
+      <span data-i18n="mnav_workbench">工具</span>
+    </button>
+    <button type="button" class="m-tab" data-view="rubrics">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span data-i18n="mnav_rubrics">评分</span>
+    </button>
+  </nav>
+
   <!-- Topic Detail Modal -->
   <div class="modal-bg" id="modal-topic">
     <div class="modal">
       <div class="panel-head">
         <div id="mt-badges" class="meta-row"></div>
-        <button type="button" class="btn sm" id="mt-close" data-i18n="close">关闭</button>
+        <button type="button" class="btn sm" id="mt-close" data-i18n="close">关掉</button>
       </div>
-      <h3 id="mt-title" style="margin:0;font-size:17px;"></h3>
+      <h3 id="mt-title" style="margin:0;font-family:var(--serif);font-size:18px;"></h3>
       <div id="mt-rq" class="card-rq"></div>
       <div style="font-size:13px;"><strong>Criteria Strengths:</strong> <span id="mt-crit"></span></div>
       <div style="font-size:13px;padding:10px 12px;border-radius:10px;background:var(--warn-soft);border-left:3px solid var(--warn);">
         <strong>Pitfalls &amp; Tips:</strong> <span id="mt-pit"></span>
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
-        <button type="button" class="btn accent" id="mt-open-wb" data-i18n="open_wb">在工作台演示</button>
+        <button type="button" class="btn accent" id="mt-open-wb" data-i18n="open_wb">扔进工具台</button>
       </div>
     </div>
   </div>
 
   <footer class="footer">
-    <span data-i18n="footer_note">ICCore · International Curriculum Core · 纯前端零上传学术工具集 · 请遵循各课程学术诚信规范。</span>
-    <span style="font-family:var(--mono);">MIT · Zero-Upload Local Studio</span>
+    <span data-i18n="footer_note">ICCore · 纯前端零上传，写着玩也行，赶 deadline 也能顶上。</span>
+    <span style="font-family:var(--mono);">MIT · Local-First Studio</span>
   </footer>
   <div class="toast" id="toast"></div>
 
   <script src="./i18n.js"></script>
   <script src="./data-topics.js"></script>
   <script src="./data-exemplars.js"></script>
+  <script src="./data-research.js"></script>
   <script src="./lab-workbench.js"></script>
   <script src="./app.js"></script>
 </body>

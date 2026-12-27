@@ -8,6 +8,7 @@
   const $ = (id) => document.getElementById(id);
   const { TOPICS, TOK_PROMPTS, TOK_CONCEPTS, TOK_AOKS, TOK_MATRIX_QUESTIONS } = window.ICTopicsData;
   const { EXEMPLARS } = window.ICExemplarsData;
+  const RD = window.ICResearchData;
   const WB = window.ICWorkbench;
   const isZh = () => window.ICI18n.getLang() !== 'en';
 
@@ -42,20 +43,21 @@
   let activeView = 'topics';
   function switchView(v) {
     activeView = v;
-    document.querySelectorAll('.nav-tab').forEach((b) => b.classList.toggle('active', b.dataset.view === v));
+    document.querySelectorAll('.nav-tab, .m-tab').forEach((b) => b.classList.toggle('active', b.dataset.view === v));
     document.querySelectorAll('.view-pane').forEach((p) => p.classList.toggle('active', p.id === `view-${v}`));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-  document.querySelectorAll('.nav-tab').forEach((b) => { b.onclick = () => switchView(b.dataset.view); });
+  document.querySelectorAll('.nav-tab, .m-tab').forEach((b) => { b.onclick = () => switchView(b.dataset.view); });
   $('btn-home').onclick = () => switchView('topics');
   $('cta-explore').onclick = () => $('topics-anchor').scrollIntoView({ behavior: 'smooth' });
+  if ($('cta-datasets')) $('cta-datasets').onclick = () => { switchView('research'); selectResearchSub('demos'); };
   $('cta-workbench').onclick = () => switchView('workbench');
 
   /* Theme & Language */
   $('btn-theme').onclick = () => {
     const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
-    $('meta-theme').setAttribute('content', next === 'dark' ? '#0C0F16' : '#F8F7F4');
+    $('meta-theme').setAttribute('content', next === 'dark' ? '#0D0F14' : '#F6F3EC');
     try { localStorage.setItem('iccore_theme', next); } catch (_) {}
   };
   $('btn-lang').onclick = () => {
@@ -64,6 +66,15 @@
     evaluateRq();
     renderPrompts();
     renderTokMatrix();
+    renderDatasetDemos();
+    renderPortals();
+    renderLitSection();
+    renderCraap();
+    renderWritingArchitect();
+    renderRevisionPasses();
+    renderRewrites();
+    runParagraphDiag();
+    renderPhraseBank();
     renderExemplarList();
     renderExemplarDetail();
     renderCodePresets();
@@ -239,7 +250,380 @@
   }
   $('matrix-search').oninput = renderTokMatrix;
 
-  /* ---------------- View 2: Exemplars ---------------- */
+  /* ---------------- View 2: Data & Literature ---------------- */
+  function selectResearchSub(sub) {
+    document.querySelectorAll('#research-subtabs .sub-tab').forEach((x) => x.classList.toggle('active', x.dataset.rsub === sub));
+    document.querySelectorAll('.rsub-pane').forEach((p) => { p.style.display = p.id === `rsub-${sub}` ? 'block' : 'none'; });
+  }
+  document.querySelectorAll('#research-subtabs .sub-tab').forEach((b) => {
+    b.onclick = () => selectResearchSub(b.dataset.rsub);
+  });
+
+  let activeDsSub = 'ALL';
+  function renderDatasetDemos() {
+    const list = RD.DATASET_DEMOS.filter((d) => activeDsSub === 'ALL' || d.subject.toLowerCase().includes(activeDsSub.toLowerCase()));
+    $('ds-count').textContent = `${list.length} / ${RD.DATASET_DEMOS.length}`;
+    const grid = $('ds-demos-grid');
+    grid.innerHTML = list.map((d) => {
+      const lines = d.csv.trim().split('\n');
+      const headCols = lines[0].split(',');
+      const previewRows = lines.slice(1, 6).map((ln) => `<tr>${ln.split(',').map((c) => `<td>${c}</td>`).join('')}</tr>`).join('');
+      const totalRows = lines.length - 1;
+      return `<article class="card">
+        <div class="meta-row">
+          <span class="badge ee">${d.subject}</span>
+          <span class="badge">${d.curriculum}</span>
+          <span class="badge tool" style="margin-left:auto;">${totalRows} rows</span>
+        </div>
+        <h3 class="card-title">${isZh() ? d.titleZh : d.titleEn}</h3>
+        <div style="font-size:12.8px;color:var(--muted);line-height:1.55;">${isZh() ? d.descZh : d.descEn}</div>
+        <div class="card-rq" style="font-size:12.2px;">${isZh() ? d.rqIdeaZh : d.rqIdeaEn}</div>
+        <table class="ds-table-mini"><thead><tr>${headCols.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${previewRows}</tbody></table>
+        <div style="font-size:11px;color:var(--muted);">${isZh() ? d.sourceNoteZh : d.sourceNoteEn}</div>
+        <div class="card-foot">
+          <button type="button" class="btn sm accent" data-ds-plot="${d.id}">${isZh() ? '丢进绘图台' : 'Send to Plotter'}</button>
+          <button type="button" class="btn sm slate" data-ds-stat="${d.id}">${isZh() ? '做 t 检验' : 'Send to Stats'}</button>
+          <button type="button" class="btn sm" data-ds-dl="${d.id}">CSV ↓</button>
+          <button type="button" class="btn sm" data-ds-cp="${d.id}">${isZh() ? '复制' : 'Copy'}</button>
+        </div>
+      </article>`;
+    }).join('');
+    grid.querySelectorAll('[data-ds-plot]').forEach((b) => {
+      b.onclick = () => {
+        const d = RD.DATASET_DEMOS.find((x) => x.id === b.dataset.dsPlot);
+        if (!d) return;
+        $('plot-csv').value = d.csv;
+        $('plot-xlbl').value = d.xLbl;
+        $('plot-ylbl').value = d.yLbl;
+        $('plot-fit-sel').value = d.fitModel || 'linear';
+        activeLin = 'raw';
+        document.querySelectorAll('#plot-lin-bar [data-lin]').forEach((c) => c.classList.toggle('active', c.dataset.lin === 'raw'));
+        switchView('workbench');
+        selectWbTab('plot');
+        refreshPlot();
+        toast(isZh() ? `已载入：${d.titleZh}` : `Loaded: ${d.titleEn}`);
+      };
+    });
+    grid.querySelectorAll('[data-ds-stat]').forEach((b) => {
+      b.onclick = () => {
+        const d = RD.DATASET_DEMOS.find((x) => x.id === b.dataset.dsStat);
+        if (!d) return;
+        $('st-a').value = d.statsA;
+        $('st-b').value = d.statsB;
+        switchView('workbench');
+        selectWbTab('uncert');
+        refreshStats();
+        toast(isZh() ? '已填入两组对比样本' : 'Loaded two groups into Stats');
+      };
+    });
+    grid.querySelectorAll('[data-ds-dl]').forEach((b) => {
+      b.onclick = () => {
+        const d = RD.DATASET_DEMOS.find((x) => x.id === b.dataset.dsDl);
+        if (d) { dlText(d.csv, `iccore-${d.id}.csv`, 'text/csv;charset=utf-8'); toast('CSV downloaded'); }
+      };
+    });
+    grid.querySelectorAll('[data-ds-cp]').forEach((b) => {
+      b.onclick = () => {
+        const d = RD.DATASET_DEMOS.find((x) => x.id === b.dataset.dsCp);
+        if (d) navigator.clipboard?.writeText(d.csv).then(() => toast(isZh() ? 'CSV 已复制' : 'CSV copied')).catch(() => {});
+      };
+    });
+  }
+  document.querySelectorAll('#ds-subj-chips .chip').forEach((c) => {
+    c.onclick = () => {
+      activeDsSub = c.dataset.dssub;
+      document.querySelectorAll('#ds-subj-chips .chip').forEach((x) => x.classList.toggle('active', x === c));
+      renderDatasetDemos();
+    };
+  });
+
+  let activePortalCat = 'ALL';
+  function renderPortals() {
+    const q = ($('portal-search').value || '').trim().toLowerCase();
+    const list = RD.DATA_PORTALS.filter((p) => {
+      if (activePortalCat !== 'ALL' && p.cat !== activePortalCat) return false;
+      if (q && !`${p.name} ${p.cat} ${p.curricula} ${p.tipZh} ${p.tipEn} ${p.format}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+    $('portals-grid').innerHTML = list.map((p) => `<a class="card portal-card" href="${p.url}" target="_blank" rel="noopener noreferrer">
+      <span class="ext-arrow" aria-hidden="true">↗</span>
+      <div class="meta-row">
+        <span class="badge ia">${p.format}</span>
+        <span class="badge">${p.curricula}</span>
+      </div>
+      <h3 class="card-title" style="padding-right:18px;">${p.name}</h3>
+      <div style="font-size:12.8px;color:var(--muted);line-height:1.56;">${isZh() ? p.tipZh : p.tipEn}</div>
+    </a>`).join('');
+  }
+  $('portal-search').oninput = renderPortals;
+  document.querySelectorAll('#portal-cat-chips .chip').forEach((c) => {
+    c.onclick = () => {
+      activePortalCat = c.dataset.pcat;
+      document.querySelectorAll('#portal-cat-chips .chip').forEach((x) => x.classList.toggle('active', x === c));
+      renderPortals();
+    };
+  });
+
+  let activeLitRole = 'ALL';
+  function renderLitLaunchers() {
+    const rawQ = ($('lit-query').value || '').trim() || 'climate cooling urban canopy';
+    const yr = ($('lit-year').value || '').trim();
+    const qEnc = encodeURIComponent(yr ? `${rawQ}` : rawQ);
+    const gsUrl = `https://scholar.google.com/scholar?q=${qEnc}${yr ? `&as_ylo=${encodeURIComponent(yr)}` : ''}`;
+    const targets = [
+      { name: 'Google Scholar', url: gsUrl },
+      { name: 'Semantic Scholar', url: `https://www.semanticscholar.org/search?q=${qEnc}` },
+      { name: 'OpenAlex', url: `https://openalex.org/works?page=1&filter=default.search%3A${qEnc}` },
+      { name: 'arXiv', url: `https://arxiv.org/search/?query=${qEnc}&searchtype=all` },
+      { name: 'PubMed Central', url: `https://pmc.ncbi.nlm.nih.gov/search/?term=${qEnc}` },
+      { name: 'CORE', url: `https://core.ac.uk/search?q=${qEnc}` },
+      { name: 'CrossRef', url: `https://search.crossref.org/?q=${qEnc}&from_ui=yes` }
+    ];
+    $('lit-launchers').innerHTML = targets.map((t) => `<a class="btn sm soft" href="${t.url}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">${t.name} ↗</a>`).join('');
+  }
+  function renderLitSection() {
+    renderLitLaunchers();
+    $('lit-qb-title').textContent = isZh() ? '检索词一键发射台' : 'One-Click Paper Search';
+    $('btn-lit-to-cite').textContent = isZh() ? '去生成引用 →' : 'Citation Tool →';
+    const list = RD.LIT_CHANNELS.filter((c) => activeLitRole === 'ALL' || c.role === activeLitRole);
+    const roleLbl = (r) => r === 'discover' ? (isZh() ? '发现脉络' : 'Discovery') : (r === 'open' ? (isZh() ? '开放全文' : 'Open PDF') : (isZh() ? '核验查真' : 'Verify'));
+    const roleCls = (r) => r === 'discover' ? 'ia' : (r === 'open' ? 'ok' : 'tok');
+    $('lit-channels-grid').innerHTML = list.map((c) => `<a class="card portal-card" href="${c.url}" target="_blank" rel="noopener noreferrer">
+      <span class="ext-arrow" aria-hidden="true">↗</span>
+      <div class="meta-row"><span class="badge ${roleCls(c.role)}">${roleLbl(c.role)}</span></div>
+      <h3 class="card-title" style="padding-right:18px;">${c.name}</h3>
+      <div style="font-size:12.8px;color:var(--ink-2);line-height:1.54;">${isZh() ? c.descZh : c.descEn}</div>
+      <div style="font-size:11.8px;color:var(--muted);margin-top:auto;padding-top:4px;border-top:1px dashed var(--line);">${isZh() ? c.tipZh : c.tipEn}</div>
+    </a>`).join('');
+  }
+  $('lit-query').oninput = renderLitLaunchers;
+  $('lit-year').oninput = renderLitLaunchers;
+  $('btn-lit-to-cite').onclick = () => { switchView('workbench'); selectWbTab('cite'); };
+  document.querySelectorAll('#lit-role-chips .chip').forEach((c) => {
+    c.onclick = () => {
+      activeLitRole = c.dataset.lrole;
+      document.querySelectorAll('#lit-role-chips .chip').forEach((x) => x.classList.toggle('active', x === c));
+      renderLitSection();
+    };
+  });
+
+  const craapState = {};
+  function renderCraap() {
+    $('craap-title').textContent = isZh() ? '引用前花 30 秒过一遍 CRAAP' : '30-Second CRAAP Source Check';
+    const done = RD.CRAAP_CRITERIA.filter((c) => craapState[c.id]).length;
+    $('craap-score').textContent = `${done} / ${RD.CRAAP_CRITERIA.length}`;
+    $('craap-grid').innerHTML = RD.CRAAP_CRITERIA.map((c) => `<div class="craap-item ${craapState[c.id] ? 'checked' : ''}" data-craap="${c.id}">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="craap-letter">${c.letter}</span>
+        <span style="font-size:12px;color:var(--muted);">${craapState[c.id] ? '✓' : '○'}</span>
+      </div>
+      <div style="font-weight:680;font-size:13px;">${isZh() ? c.titleZh : c.titleEn}</div>
+      <div style="font-size:11.8px;color:var(--muted);line-height:1.48;">${isZh() ? c.qZh : c.qEn}</div>
+    </div>`).join('');
+    $('craap-grid').querySelectorAll('[data-craap]').forEach((el) => {
+      el.onclick = () => { craapState[el.dataset.craap] = !craapState[el.dataset.craap]; renderCraap(); };
+    });
+  }
+
+  /* ---------------- View 3: Writing Logic, Polish & Phrases ---------------- */
+  document.querySelectorAll('#writing-subtabs .sub-tab').forEach((b) => {
+    b.onclick = () => {
+      document.querySelectorAll('#writing-subtabs .sub-tab').forEach((x) => x.classList.toggle('active', x === b));
+      document.querySelectorAll('.wsub-pane').forEach((p) => { p.style.display = p.id === `wsub-${b.dataset.wsub}` ? 'block' : 'none'; });
+    };
+  });
+
+  const WR_KEY = 'iccore_outlines_v1';
+  let wrNotes = {};
+  try { wrNotes = JSON.parse(localStorage.getItem(WR_KEY) || '{}') || {}; } catch (_) {}
+  let activeWrType = 'imrad';
+  let activeWrStep = 0;
+
+  function renderWritingArchitect() {
+    const keys = Object.keys(RD.WRITING_STRUCTURES);
+    $('wr-type-chips').innerHTML = keys.map((k) => {
+      const s = RD.WRITING_STRUCTURES[k];
+      return `<button type="button" class="chip ${k === activeWrType ? 'active' : ''}" data-wrt="${k}">${isZh() ? s.nameZh : s.nameEn}</button>`;
+    }).join('');
+    $('wr-type-chips').querySelectorAll('[data-wrt]').forEach((b) => {
+      b.onclick = () => { activeWrType = b.dataset.wrt; activeWrStep = 0; renderWritingArchitect(); };
+    });
+
+    const cur = RD.WRITING_STRUCTURES[activeWrType];
+    $('wr-stage-track').innerHTML = cur.stages.map((st, idx) => `<button type="button" class="stage-pill ${idx === activeWrStep ? 'active' : ''}" data-wstep="${idx}">
+      <div class="num"><span>${st.step}</span><span>${st.share}</span></div>
+      <div class="lbl">${isZh() ? st.nameZh : st.nameEn}</div>
+      <div class="stage-bar"><span style="width:${st.share};"></span></div>
+    </button>`).join('');
+    $('wr-stage-track').querySelectorAll('[data-wstep]').forEach((b) => {
+      b.onclick = () => {
+        activeWrStep = Number(b.dataset.wstep);
+        renderWritingArchitect();
+        const card = $('wr-outline-list').querySelector(`[data-ocard="${activeWrStep}"]`);
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      };
+    });
+
+    $('wr-outline-list').innerHTML = cur.stages.map((st, idx) => {
+      const nk = `${activeWrType}_${st.step}`;
+      const val = wrNotes[nk] || '';
+      return `<div class="outline-card ${idx === activeWrStep ? 'active' : ''}" data-ocard="${idx}">
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div class="meta-row">
+            <span class="badge ee">${st.step}</span>
+            <span class="badge tool">~${st.share}</span>
+            <span class="badge">${isZh() ? cur.tagZh : cur.tagEn}</span>
+          </div>
+          <h3 class="card-title" style="font-size:18px;">${isZh() ? st.nameZh : st.nameEn}</h3>
+          <div style="font-size:13px;color:var(--ink-2);">${isZh() ? st.goalZh : st.goalEn}</div>
+          <div style="font-size:12.2px;color:var(--ok);"><strong>${isZh() ? '加分点：' : 'Looks for: '}</strong>${isZh() ? st.examinerLooksZh : st.examinerLooksEn}</div>
+          <div style="font-size:12.2px;color:var(--warn);"><strong>${isZh() ? '少踩坑：' : 'Skip: '}</strong>${isZh() ? st.avoidZh : st.avoidEn}</div>
+          <button type="button" class="starter-btn" data-starter="${nk}" data-stxt="${encodeURIComponent(isZh() ? st.starterZh : st.starterEn)}">
+            + ${isZh() ? '插入起手句' : 'Use starter'}: “${(isZh() ? st.starterZh : st.starterEn).slice(0, 32)}…”
+          </button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <span style="font-size:11.5px;color:var(--muted);font-weight:600;">${isZh() ? '在这里写这一段的要点（自动保存在本地）' : 'Jot your section notes (auto-saved locally)'}</span>
+          <textarea class="ta" rows="5" data-onote="${nk}" placeholder="${isZh() ? '写 2–3 个打算摆出来的证据、图表或关键判断…' : 'List 2–3 key points, figures, or claims for this section…'}">${val.replace(/</g, '&lt;')}</textarea>
+        </div>
+      </div>`;
+    }).join('');
+
+    $('wr-outline-list').querySelectorAll('[data-onote]').forEach((ta) => {
+      ta.oninput = () => {
+        wrNotes[ta.dataset.onote] = ta.value;
+        try { localStorage.setItem(WR_KEY, JSON.stringify(wrNotes)); } catch (_) {}
+      };
+    });
+    $('wr-outline-list').querySelectorAll('[data-starter]').forEach((btn) => {
+      btn.onclick = () => {
+        const nk = btn.dataset.starter;
+        const txt = decodeURIComponent(btn.dataset.stxt);
+        const ta = $('wr-outline-list').querySelector(`[data-onote="${nk}"]`);
+        if (ta) {
+          ta.value = ta.value ? `${ta.value}\n${txt}` : txt;
+          wrNotes[nk] = ta.value;
+          try { localStorage.setItem(WR_KEY, JSON.stringify(wrNotes)); } catch (_) {}
+          toast(isZh() ? '已插入起手句' : 'Starter inserted');
+        }
+      };
+    });
+  }
+  $('btn-wr-export-md').onclick = () => {
+    const cur = RD.WRITING_STRUCTURES[activeWrType];
+    const md = `# ${isZh() ? cur.nameZh : cur.nameEn}\n\n` + cur.stages.map((st) => {
+      const note = wrNotes[`${activeWrType}_${st.step}`] || (isZh() ? st.goalZh : st.goalEn);
+      return `## ${st.step} ${isZh() ? st.nameZh : st.nameEn} (${st.share})\n\n${note}\n`;
+    }).join('\n');
+    dlText(md, `iccore-outline-${activeWrType}.md`, 'text/markdown;charset=utf-8');
+    toast(isZh() ? '已导出 Markdown 大纲' : 'Exported outline');
+  };
+  $('btn-wr-send-doc').onclick = () => {
+    const cur = RD.WRITING_STRUCTURES[activeWrType];
+    const isTyp = activeDocMode === 'typst';
+    const doc = cur.stages.map((st) => {
+      const heading = isTyp ? `= ${isZh() ? st.nameZh : st.nameEn}` : `\\section{${isZh() ? st.nameZh : st.nameEn}}`;
+      const body = wrNotes[`${activeWrType}_${st.step}`] || (isZh() ? st.starterZh : st.starterEn);
+      return `${heading}\n${body}\n`;
+    }).join('\n');
+    $('doc-editor').value = doc;
+    switchView('workbench');
+    selectWbTab('doc');
+    refreshDocPreview();
+    toast(isZh() ? '骨架已送入排版编辑器' : 'Outline sent to editor');
+  };
+
+  /* 3B: Paragraph Diagnostic */
+  const DIAG_SAMPLE_ZH = '众所周知，随着科技的发展，我们通过这次实验非常清楚地看到，随着温度升高反应速率变得越来越快，这完美地证明了课本上的理论。当然实验里存在一些误差，后续如果能增加重复次数并注意操作细节结果应该会更好。';
+  const DIAG_SAMPLE_EN = 'As everyone knows, in today\'s society our experiment clearly shows that higher temperature always speeds up reactions, which completely proves the textbook theory. Although there was a lot of human error, future studies should definitely run more trials in order to get much better results.';
+  function runParagraphDiag() {
+    const lang = isZh() ? 'zh' : 'en';
+    const res = RD.analyzeDraft($('diag-input').value, lang);
+    $('diag-title').textContent = isZh() ? '段落小体检（纯本地）' : 'Draft Paragraph Check';
+    $('diag-res-title').textContent = isZh() ? '体检反馈' : 'Feedback';
+    $('diag-stats').innerHTML = `
+      <div class="stat-pill"><div class="k">${isZh() ? '字/词数' : 'Words'}</div><div class="v">${res.words}</div></div>
+      <div class="stat-pill"><div class="k">${isZh() ? '句数' : 'Sentences'}</div><div class="v">${res.sentences}</div></div>
+      <div class="stat-pill"><div class="k">${isZh() ? '均句长' : 'Avg Len'}</div><div class="v">${res.avgLen}</div></div>
+      <div class="stat-pill"><div class="k">${isZh() ? '读完约' : 'Read'}</div><div class="v">${res.readMin}m</div></div>
+    `;
+    $('diag-hits').innerHTML = res.hits.map((h) => `<div class="diag-hit ${h.kind}"><strong>${h.label}</strong><div style="font-size:11.6px;color:var(--muted);margin-top:2px;">${h.detail}</div></div>`).join('');
+    $('diag-tips').innerHTML = res.tips.map((t) => `<li class="pass">→ <span>${t}</span></li>`).join('');
+  }
+  $('diag-input').oninput = runParagraphDiag;
+  $('btn-diag-sample').onclick = () => { $('diag-input').value = isZh() ? DIAG_SAMPLE_ZH : DIAG_SAMPLE_EN; runParagraphDiag(); };
+  $('btn-diag-clear').onclick = () => { $('diag-input').value = ''; runParagraphDiag(); };
+
+  /* 3B: Four-Pass Revision Tracker */
+  const REV_KEY = 'iccore_rev_done_v1';
+  let revDone = {};
+  try { revDone = JSON.parse(localStorage.getItem(REV_KEY) || '{}') || {}; } catch (_) {}
+  function renderRevisionPasses() {
+    $('rev-title').textContent = isZh() ? '四遍改稿清单' : 'Four-Pass Revision Checklist';
+    const allItems = RD.REVISION_PASSES.flatMap((p) => p.items);
+    const doneCnt = allItems.filter((it) => revDone[it.id]).length;
+    const pct = Math.round((doneCnt / allItems.length) * 100);
+    $('rev-progress-bar').style.width = `${pct}%`;
+    $('rev-progress-lbl').textContent = `${doneCnt}/${allItems.length} (${pct}%)`;
+    $('rev-grid').innerHTML = RD.REVISION_PASSES.map((p) => `<div class="card" style="padding:15px;background:var(--bg);">
+      <div style="font-family:var(--serif);font-size:15.5px;font-weight:600;">${isZh() ? p.titleZh : p.titleEn}</div>
+      <div style="font-size:12px;color:var(--muted);">${isZh() ? p.noteZh : p.noteEn}</div>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
+        ${p.items.map((it) => `<label style="display:flex;align-items:flex-start;gap:8px;font-size:12.6px;cursor:pointer;line-height:1.48;${revDone[it.id] ? 'opacity:0.55;text-decoration:line-through;' : ''}">
+          <input type="checkbox" class="tl-chk" data-rev="${it.id}" ${revDone[it.id] ? 'checked' : ''} style="margin-top:2px;flex-shrink:0;" />
+          <span>${isZh() ? it.zh : it.en}</span>
+        </label>`).join('')}
+      </div>
+    </div>`).join('');
+    $('rev-grid').querySelectorAll('[data-rev]').forEach((chk) => {
+      chk.onchange = () => {
+        revDone[chk.dataset.rev] = chk.checked;
+        try { localStorage.setItem(REV_KEY, JSON.stringify(revDone)); } catch (_) {}
+        renderRevisionPasses();
+      };
+    });
+  }
+
+  function renderRewrites() {
+    $('rw-heading').textContent = isZh() ? '改前 vs 改后：换个写法舒服多了' : 'Before → After Rewrites';
+    $('rw-grid').innerHTML = RD.REWRITE_EXAMPLES.map((ex) => `<article class="rewrite-card">
+      <div class="meta-row"><span class="badge ee">${isZh() ? ex.tagZh : ex.tagEn}</span></div>
+      <div class="rw-box before">${isZh() ? ex.beforeZh : ex.beforeEn}</div>
+      <div class="rw-box after">${isZh() ? ex.afterZh : ex.afterEn}</div>
+      <div class="rw-why">${isZh() ? ex.whyZh : ex.whyEn}</div>
+    </article>`).join('');
+  }
+
+  /* 3C: Academic Phrase Bank */
+  let activePhraseCat = 'gap';
+  function renderPhraseBank() {
+    const keys = Object.keys(RD.PHRASE_BANK);
+    $('phrase-hint').textContent = isZh() ? '点一下卡片就能复制' : 'Click any card to copy';
+    $('phrase-cat-chips').innerHTML = keys.map((k) => {
+      const cat = RD.PHRASE_BANK[k];
+      return `<button type="button" class="chip ${k === activePhraseCat ? 'active' : ''}" data-phcat="${k}">${isZh() ? cat.labelZh : cat.labelEn}</button>`;
+    }).join('');
+    $('phrase-cat-chips').querySelectorAll('[data-phcat]').forEach((b) => {
+      b.onclick = () => { activePhraseCat = b.dataset.phcat; renderPhraseBank(); };
+    });
+    const cur = RD.PHRASE_BANK[activePhraseCat];
+    $('phrase-grid').innerHTML = cur.items.map((it, i) => `<button type="button" class="phrase-card" data-phcopy="${i}">
+      <div>
+        <div class="phrase-zh">${it.zh}</div>
+        <div class="phrase-en">${it.en}</div>
+      </div>
+      <span style="font-size:11px;color:var(--muted);flex-shrink:0;">Copy</span>
+    </button>`).join('');
+    $('phrase-grid').querySelectorAll('[data-phcopy]').forEach((b) => {
+      b.onclick = () => {
+        const it = cur.items[Number(b.dataset.phcopy)];
+        const txt = isZh() ? it.zh : it.en;
+        navigator.clipboard?.writeText(txt).then(() => toast(isZh() ? '已复制句式' : 'Phrase copied')).catch(() => {});
+      };
+    });
+  }
+
+  /* ---------------- View 4: Exemplars ---------------- */
   let activeExCurr = 'ALL';
   let activeExId = EXEMPLARS[0].id;
   let showNotes = true;
@@ -860,6 +1244,15 @@
   evaluateRq();
   renderPrompts();
   renderTokMatrix();
+  renderDatasetDemos();
+  renderPortals();
+  renderLitSection();
+  renderCraap();
+  renderWritingArchitect();
+  runParagraphDiag();
+  renderRevisionPasses();
+  renderRewrites();
+  renderPhraseBank();
   renderExemplarList();
   renderExemplarDetail();
   renderCodePresets();
@@ -892,6 +1285,6 @@
     });
   }
 
-  window.icCoreDebug = { switchView, selectWbTab, evaluateRq, renderTopics, renderGradeConverter };
+  window.icCoreDebug = { switchView, selectResearchSub, selectWbTab, evaluateRq, renderTopics, renderGradeConverter };
   window.ibStudioDebug = window.icCoreDebug;
 })();

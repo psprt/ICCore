@@ -1,4 +1,4 @@
-const CACHE = 'iccore-shell-v1';
+const CACHE = 'iccore-shell-v2';
 const SHELL = [
   './',
   './index.html',
@@ -6,9 +6,13 @@ const SHELL = [
   './i18n.js',
   './data-topics.js',
   './data-exemplars.js',
+  './data-research.js',
   './lab-workbench.js',
   './app.js',
   './icon.svg',
+  './apple-touch-icon.png',
+  './icon-192.png',
+  './icon-512.png',
   './manifest.webmanifest'
 ];
 
