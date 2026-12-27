@@ -1,5 +1,5 @@
-const CACHE='iccore-shell-946227f3ce';
-const SHELL=["./","./index.html","./manifest.webmanifest","./icon.svg","./apple-touch-icon.png","./icon-192.png","./icon-512.png","./assets/app.2ada748b6a.css","./assets/app.946227f3ce.js"];
+const CACHE='iccore-shell-bc3d2632b8';
+const SHELL=["./","./index.html","./manifest.webmanifest","./icon.svg","./apple-touch-icon.png","./icon-192.png","./icon-512.png","./assets/app.2ada748b6a.css","./assets/app.bc3d2632b8.js"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL).catch(()=>{})).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('iccore-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==self.location.origin)return;if(e.request.mode==='navigate'||u.pathname==='/'||u.pathname.endsWith('/index.html')){e.respondWith(caches.open(CACHE).then(c=>fetch(e.request).then(r=>{if(r&&r.ok)c.put(e.request,r.clone()).catch(()=>{});return r;}).catch(()=>c.match(e.request).then(m=>m||c.match('./index.html')||c.match('./')))));return;}e.respondWith(caches.match(e.request).then(c=>c||fetch(e.request)));});
