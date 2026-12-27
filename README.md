@@ -1,4 +1,4 @@
-# ICStudio — International Curriculum Studio
+# ICCore — International Curriculum Core
 
 A bilingual (`中文 / EN`), local-first, zero-upload academic studio for **international curriculum** students preparing research papers, labs, coursework, and essays across:
 

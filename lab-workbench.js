@@ -1,5 +1,5 @@
 /**
- * ICStudio — 5-Engine International Curriculum Research Workbench
+ * ICCore — 5-Engine International Curriculum Research Workbench
  *  1. Python & R Code Lab (Instant JS execution + optional Pyodide WASM real Python)
  *  2. Scientific Plotting & Error-Bar Studio (IB Max/Min Gradient Lines + SVG/PNG/PGFPlots/Typst)
  *  3. LaTeX & Typst Academic Editor (Live preview + syntax comparison + .tex/.typ export)

@@ -1,5 +1,5 @@
 /**
- * ICStudio — International Curriculum Studio Controller
+ * ICCore — International Curriculum Core Controller
  * SPDX-License-Identifier: MIT
  */
 (function () {
@@ -56,7 +56,7 @@
     const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
     $('meta-theme').setAttribute('content', next === 'dark' ? '#0C0F16' : '#F8F7F4');
-    try { localStorage.setItem('icstudio_theme', next); } catch (_) {}
+    try { localStorage.setItem('iccore_theme', next); } catch (_) {}
   };
   $('btn-lang').onclick = () => {
     window.ICI18n.setLang(isZh() ? 'en' : 'zh');
@@ -205,8 +205,8 @@
   $('ev-rq').oninput = evaluateRq;
   $('ev-type').onchange = evaluateRq;
   $('btn-eval-export').onclick = () => {
-    const md = `# ICStudio Research Proposal\n\n- **Assessment:** ${$('ev-type').value}\n- **Subject:** ${$('ev-subject').value}\n- **Readiness Score:** ${$('ev-score').textContent}/100\n- **Research Question:** ${$('ev-rq').value.trim()}\n\n## Next Steps\n1. Finalize variables / primary sources & ethics check.\n2. Pilot data collection & uncertainty plan.\n3. Draft outline aligned with official criteria.\n`;
-    dlText(md, 'icstudio-rq-proposal.md', 'text/markdown;charset=utf-8');
+    const md = `# ICCore Research Proposal\n\n- **Assessment:** ${$('ev-type').value}\n- **Subject:** ${$('ev-subject').value}\n- **Readiness Score:** ${$('ev-score').textContent}/100\n- **Research Question:** ${$('ev-rq').value.trim()}\n\n## Next Steps\n1. Finalize variables / primary sources & ethics check.\n2. Pilot data collection & uncertainty plan.\n3. Draft outline aligned with official criteria.\n`;
+    dlText(md, 'iccore-rq-proposal.md', 'text/markdown;charset=utf-8');
     toast(isZh() ? '已导出 Markdown 选题提案' : 'Exported Markdown proposal');
   };
 
@@ -468,7 +468,7 @@
   };
 
   /* 3C. LaTeX / Typst Editor + Quick-Insert + Converter + Auto-Save */
-  const DOC_KEY = 'icstudio_doc_draft';
+  const DOC_KEY = 'iccore_doc_draft';
   function applyDocTemplate(k) {
     const tpl = WB.DOC_TEMPLATES[k] || WB.DOC_TEMPLATES.math;
     $('doc-editor').value = activeDocMode === 'typst' ? tpl.typst : tpl.latex;
@@ -574,7 +574,7 @@
   $('btn-st-copy').onclick = () => navigator.clipboard?.writeText($('st-out').textContent).then(() => toast('Copied stats summary')).catch(() => {});
 
   /* 3E. Citation & Bibliography Generator */
-  const CITE_KEY = 'icstudio_citations';
+  const CITE_KEY = 'iccore_citations';
   let citeLib = [];
   try { citeLib = JSON.parse(localStorage.getItem(CITE_KEY) || '[]'); if (!Array.isArray(citeLib)) citeLib = []; } catch (_) { citeLib = []; }
   const getCiteForm = () => ({
@@ -628,7 +628,7 @@
   };
   $('btn-cite-bib').onclick = () => {
     const bib = citeLib.map((it) => WB.formatCitation(it, 'bibtex')).join('\n\n');
-    dlText(bib || WB.formatCitation(getCiteForm(), 'bibtex'), 'icstudio-refs.bib', 'application/x-bibtex');
+    dlText(bib || WB.formatCitation(getCiteForm(), 'bibtex'), 'iccore-refs.bib', 'application/x-bibtex');
     toast('Exported .bib');
   };
 
@@ -762,7 +762,7 @@
   $('conv-ib-range').oninput = renderGradeConverter;
 
   /* Checkable Multi-Curriculum Milestone Timeline + .ics Export */
-  const TL_KEY = 'icstudio_tl_done';
+  const TL_KEY = 'iccore_tl_done';
   let tlDoneMap = {};
   try { tlDoneMap = JSON.parse(localStorage.getItem(TL_KEY) || '{}') || {}; } catch (_) {}
   const TL_TEMPLATES = {
@@ -847,10 +847,10 @@
     const steps = getActiveSteps();
     const events = steps.map((s) => {
       const ds = s.date.replace(/-/g, '');
-      return `BEGIN:VEVENT\r\nUID:${s.id}@icstudio\r\nDTSTART;VALUE=DATE:${ds}\r\nSUMMARY:[ICStudio] ${isZh() ? s.zh : s.en}\r\nEND:VEVENT`;
+      return `BEGIN:VEVENT\r\nUID:${s.id}@iccore\r\nDTSTART;VALUE=DATE:${ds}\r\nSUMMARY:[ICCore] ${isZh() ? s.zh : s.en}\r\nEND:VEVENT`;
     }).join('\r\n');
-    const ics = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//ICStudio//Planner//EN\r\n${events}\r\nEND:VCALENDAR\r\n`;
-    dlText(ics, `icstudio-${$('tl-tpl').value}.ics`, 'text/calendar;charset=utf-8');
+    const ics = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//ICCore//Planner//EN\r\n${events}\r\nEND:VCALENDAR\r\n`;
+    dlText(ics, `iccore-${$('tl-tpl').value}.ics`, 'text/calendar;charset=utf-8');
     toast('Exported .ics calendar');
   };
 
@@ -892,6 +892,6 @@
     });
   }
 
-  window.icStudioDebug = { switchView, selectWbTab, evaluateRq, renderTopics, renderGradeConverter };
-  window.ibStudioDebug = window.icStudioDebug;
+  window.icCoreDebug = { switchView, selectWbTab, evaluateRq, renderTopics, renderGradeConverter };
+  window.ibStudioDebug = window.icCoreDebug;
 })();

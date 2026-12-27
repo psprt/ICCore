@@ -1,5 +1,5 @@
 /**
- * ICStudio — Cross-Curriculum Topic Blueprints (IB · A-Level/EPQ · AP · IGCSE/MYP) & 35 Official TOK Prompts
+ * ICCore — Cross-Curriculum Topic Blueprints (IB · A-Level/EPQ · AP · IGCSE/MYP) & 35 Official TOK Prompts
  * SPDX-License-Identifier: MIT
  */
 (function (global) {

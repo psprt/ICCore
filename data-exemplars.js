@@ -1,5 +1,5 @@
 /**
- * ICStudio — 14 Annotated Cross-Curriculum High-Scoring Exemplars
+ * ICCore — 14 Annotated Cross-Curriculum High-Scoring Exemplars
  * SPDX-License-Identifier: MIT
  */
 (function (global) {

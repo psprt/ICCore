@@ -1,6 +1,6 @@
 {
-  "name": "ICStudio — International Curriculum Studio",
-  "short_name": "ICStudio",
+  "name": "ICCore — International Curriculum Core",
+  "short_name": "ICCore",
   "description": "Cross-curriculum research studio for IB DP, A-Level/EPQ, AP Capstone & IGCSE/MYP: topic blueprints, annotated exemplars, Python/R Lab, error-bar plotter, LaTeX/Typst editor, uncertainty calculator & citation generator.",
   "start_url": "./",
   "display": "standalone",

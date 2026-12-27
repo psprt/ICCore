@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ICStudio — International Curriculum Studio</title>
-  <meta name="description" content="International Curriculum Studio for IB DP (IA/EE/TOK), A-Level/EPQ, AP Capstone & IGCSE/MYP: 50 topic blueprints, 14 bilingual exemplars, Python/R Lab, error-bar plotter, LaTeX/Typst editor, uncertainty calculator & citation generator." />
+  <title>ICCore — International Curriculum Core</title>
+  <meta name="description" content="International Curriculum Core for IB DP (IA/EE/TOK), A-Level/EPQ, AP Capstone & IGCSE/MYP: 50 topic blueprints, 14 bilingual exemplars, Python/R Lab, error-bar plotter, LaTeX/Typst editor, uncertainty calculator & citation generator." />
   <meta name="theme-color" id="meta-theme" content="#F8F7F4" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="manifest" href="./manifest.webmanifest" />
@@ -14,12 +14,12 @@
   <script>
     (function () {
       try {
-        var t = localStorage.getItem('icstudio_theme') || localStorage.getItem('ibstudio_theme');
+        var t = localStorage.getItem('iccore_theme') || localStorage.getItem('ibstudio_theme');
         var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
         document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
         var mt = document.getElementById('meta-theme');
         if (mt) mt.setAttribute('content', dark ? '#0C0F16' : '#F8F7F4');
-        var l = localStorage.getItem('icstudio_lang') || localStorage.getItem('ibstudio_lang');
+        var l = localStorage.getItem('iccore_lang') || localStorage.getItem('ibstudio_lang');
         if (l === 'en' || l === 'zh') {
           document.documentElement.setAttribute('data-lang', l);
           document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
@@ -32,8 +32,8 @@
   <header class="topbar">
     <div class="topbar-inner">
       <button type="button" class="brand" id="btn-home">
-        <img src="./icon.svg" alt="ICStudio" />
-        <span>ICStudio</span>
+        <img src="./icon.svg" alt="ICCore" />
+        <span>ICCore</span>
         <span class="brand-sub" data-i18n="brand_sub">IB · A-Level · AP · IGCSE</span>
       </button>
       <nav class="main-nav" role="tablist">
@@ -54,7 +54,7 @@
     <section class="view-pane active" id="view-topics">
       <div class="hero">
         <div>
-          <div class="hero-kicker" data-i18n="hero_kicker">International Curriculum Studio</div>
+          <div class="hero-kicker" data-i18n="hero_kicker">International Curriculum Core</div>
           <h1 data-i18n="hero_title">跨课程选题、案例剖析与 5 大科研引擎，装进同一个工作台</h1>
           <p data-i18n="hero_sub">面向 IB DP (IA/EE/TOK)、A-Level / EPQ、AP Capstone 与 IGCSE / MYP 的一站式学术研究平台：浏览 50 个高分选题蓝图、拆解 14 份精注案例，并在浏览器内直接运行 Python/R 分析、误差棒拟合、LaTeX/Typst 排版、误差传播计算与文献引用生成。</p>
           <div class="hero-cta">
@@ -556,7 +556,7 @@
   </div>
 
   <footer class="footer">
-    <span data-i18n="footer_note">ICStudio · International Curriculum Studio · 纯前端零上传学术工具集 · 请遵循各课程学术诚信规范。</span>
+    <span data-i18n="footer_note">ICCore · International Curriculum Core · 纯前端零上传学术工具集 · 请遵循各课程学术诚信规范。</span>
     <span style="font-family:var(--mono);">MIT · Zero-Upload Local Studio</span>
   </footer>
   <div class="toast" id="toast"></div>

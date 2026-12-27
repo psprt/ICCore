@@ -1,5 +1,5 @@
 /**
- * ICStudio — International Curriculum Studio Bilingual Dictionary (ZH / EN)
+ * ICCore — International Curriculum Core Bilingual Dictionary (ZH / EN)
  * SPDX-License-Identifier: MIT
  */
 (function (global) {
@@ -13,7 +13,7 @@
       nav_workbench: '工具演示台',
       nav_rubrics: '评分与规划',
       lang_btn: 'EN',
-      hero_kicker: 'International Curriculum Studio',
+      hero_kicker: 'International Curriculum Core',
       hero_title: '跨课程选题、案例剖析与 5 大科研引擎，装进同一个工作台',
       hero_sub: '面向 IB DP (IA/EE/TOK)、A-Level / EPQ、AP Capstone 与 IGCSE / MYP 的一站式学术研究平台：浏览 50 个高分选题蓝图、拆解 14 份精注案例，并在浏览器内直接运行 Python/R 分析、误差棒拟合、LaTeX/Typst 排版、误差传播计算与文献引用生成。',
       hero_cta_1: '探索 50 高分选题',
@@ -58,7 +58,7 @@
       rub_conv: '国际课程成绩与 GPA 换算',
       rub_timeline: '多课程里程碑倒计时规划器',
       exp_ics: '导出 .ics 日历',
-      footer_note: 'ICStudio · International Curriculum Studio · 纯前端零上传学术工具集 · 请遵循各课程学术诚信规范。',
+      footer_note: 'ICCore · International Curriculum Core · 纯前端零上传学术工具集 · 请遵循各课程学术诚信规范。',
       close: '关闭'
     },
     en: {
@@ -68,7 +68,7 @@
       nav_workbench: 'Workbench',
       nav_rubrics: 'Rubrics',
       lang_btn: '中文',
-      hero_kicker: 'International Curriculum Studio',
+      hero_kicker: 'International Curriculum Core',
       hero_title: 'Cross-Curriculum Topics, Exemplars & 5 Research Engines',
       hero_sub: 'An end-to-end academic studio for IB DP (IA/EE/TOK), A-Level / EPQ, AP Capstone, and IGCSE / MYP: browse 50 blueprints, inspect 14 bilingual exemplars, and use live Python/R analysis, error-bar plotting, LaTeX/Typst editing, uncertainty propagation & citation generation right in your browser.',
       hero_cta_1: 'Explore 50 Blueprints',
@@ -113,14 +113,14 @@
       rub_conv: 'International Grade & GPA Converter',
       rub_timeline: 'Milestone Timeline Planner',
       exp_ics: 'Export .ics Calendar',
-      footer_note: 'ICStudio · International Curriculum Studio · Zero-upload client-side academic studio.',
+      footer_note: 'ICCore · International Curriculum Core · Zero-upload client-side academic studio.',
       close: 'Close'
     }
   };
 
   function getLang() {
     try {
-      const v = localStorage.getItem('icstudio_lang') || localStorage.getItem('ibstudio_lang');
+      const v = localStorage.getItem('iccore_lang') || localStorage.getItem('ibstudio_lang');
       if (v === 'zh' || v === 'en') return v;
     } catch (_) {}
     return document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
@@ -144,7 +144,7 @@
     const next = lang === 'en' ? 'en' : 'zh';
     document.documentElement.setAttribute('data-lang', next);
     document.documentElement.lang = next === 'zh' ? 'zh-CN' : 'en';
-    try { localStorage.setItem('icstudio_lang', next); } catch (_) {}
+    try { localStorage.setItem('iccore_lang', next); } catch (_) {}
     applyDom();
     return next;
   }
