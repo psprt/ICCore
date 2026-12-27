@@ -255,10 +255,131 @@
       statsB: '2.98, 2.91, 3.02, 2.95, 3.00, 2.97',
       rqIdeaZh: '为什么空气阻力会使轻质抛射体的最佳射程角从 45° 降低至约 38°–40°？',
       rqIdeaEn: 'Why does aerodynamic drag shift the optimal launch angle below 45° for lightweight projectiles?'
+    },
+    {
+      id: 'arrhenius-cv',
+      subject: 'Chemistry',
+      curriculum: 'IB / A-Level',
+      titleZh: '结晶紫碱解 Arrhenius 线性化 (ln k vs 1/T)',
+      titleEn: 'Crystal Violet Hydrolysis: Arrhenius Linearization',
+      descZh: '不同绝对温度倒数（1000/T）对应的准一级速率常数对数 ln k，用于直接拟合斜率 −E_a/R 并估算活化能。',
+      descEn: 'Inverse temperature (1000/T) paired with ln(k) for extracting activation energy E_a from the linear slope −E_a/R.',
+      sourceNoteZh: '教学示范数据（分光光度动力学区间）',
+      sourceNoteEn: 'Illustrative kinetics dataset (spectrophotometric range)',
+      xLbl: '1000 / T (K⁻¹)',
+      yLbl: 'ln(k / s⁻¹)',
+      fitModel: 'linear',
+      csv: [
+        'x,y,dx,dy',
+        '3.14,-3.84,0.01,0.09',
+        '3.19,-4.16,0.01,0.08',
+        '3.25,-4.53,0.01,0.08',
+        '3.30,-4.86,0.01,0.09',
+        '3.36,-5.22,0.01,0.10',
+        '3.41,-5.59,0.01,0.11',
+        '3.47,-5.96,0.01,0.11',
+        '3.53,-6.32,0.01,0.12'
+      ].join('\n'),
+      statsA: '-3.84, -3.91, -3.77, -3.88, -3.81, -3.86',
+      statsB: '-5.59, -5.66, -5.52, -5.62, -5.55, -5.60',
+      rqIdeaZh: '在 283–318 K 区间内，结晶紫碱解反应的活化能测得值与文献区间是否一致？',
+      rqIdeaEn: 'Does the measured activation energy of crystal violet hydrolysis align with literature values across 283–318 K?'
+    },
+    {
+      id: 'bradshaw-river',
+      subject: 'Geography / ESS',
+      curriculum: 'IB / IGCSE',
+      titleZh: '河流下游距离与卵石磨圆度（Bradshaw 模型检验）',
+      titleEn: 'Downstream Distance vs. Pebble Roundness (Bradshaw Model)',
+      descZh: '沿河流 1–18 km 采样 10 个断面的 Powers 磨圆度指数均值，验证水流搬运磨蚀规律与局部支流扰动。',
+      descEn: 'Mean Powers pebble roundness across ten sites downstream (1–18 km) testing the Bradshaw fluvial erosion model.',
+      sourceNoteZh: '教学示范数据（河流野外采样参考区间）',
+      sourceNoteEn: 'Illustrative fieldwork dataset (fluvial survey range)',
+      xLbl: 'Distance downstream d (km)',
+      yLbl: 'Roundness index R',
+      fitModel: 'log',
+      csv: [
+        'x,y,dx,dy',
+        '1.0,2.1,0.1,0.22',
+        '2.4,2.6,0.1,0.24',
+        '4.0,3.1,0.1,0.20',
+        '5.8,3.4,0.1,0.25',
+        '7.5,3.7,0.1,0.22',
+        '9.6,3.9,0.1,0.24',
+        '11.8,4.2,0.1,0.20',
+        '13.9,4.3,0.1,0.22',
+        '16.0,4.5,0.1,0.18',
+        '18.0,4.6,0.1,0.20'
+      ].join('\n'),
+      statsA: '4.2, 4.3, 4.5, 4.6, 4.1, 4.4',
+      statsB: '2.1, 2.6, 2.4, 2.3, 2.8, 2.5',
+      rqIdeaZh: '随着距河源距离增加，河床砾石磨圆度的上升速率是否在 10 km 后趋于收敛？',
+      rqIdeaEn: 'Does pebble roundness increase logarithmically downstream and plateau beyond 10 km?'
+    },
+    {
+      id: 'ad-diminishing',
+      subject: 'Business / Econ',
+      curriculum: 'IB / A-Level / AP',
+      titleZh: '数字广告投入与月度边际转化率递减',
+      titleEn: 'Digital Ad Spend vs. Diminishing Monthly Conversions',
+      descZh: '用于拟合对数边际收益曲线，评估新增广告预算何时跨过盈亏平衡阈值。',
+      descEn: 'Synthetic campaign data exhibiting diminishing marginal returns—suited for log regression and ROI break-even modeling.',
+      sourceNoteZh: '教学示范数据（市场分析模拟）',
+      sourceNoteEn: 'Illustrative marketing analytics dataset',
+      xLbl: 'Ad spend S ($k)',
+      yLbl: 'Conversions N',
+      fitModel: 'log',
+      csv: [
+        'x,y,dx,dy',
+        '2,140,0.1,16',
+        '5,285,0.2,22',
+        '10,418,0.3,28',
+        '15,495,0.4,32',
+        '22,572,0.5,35',
+        '30,636,0.6,38',
+        '40,688,0.8,42',
+        '55,744,1.0,45',
+        '75,798,1.2,48'
+      ].join('\n'),
+      statsA: '636, 652, 624, 648, 631, 642',
+      statsB: '285, 298, 274, 292, 279, 288',
+      rqIdeaZh: '当单客毛利固定时，月度广告预算在哪个区间内边际投资回报率转为负值？',
+      rqIdeaEn: 'At fixed customer margin, beyond what monthly spend does marginal ad ROI turn negative?'
+    },
+    {
+      id: 'voting-turnout',
+      subject: 'Politics / Geo',
+      curriculum: 'IB / AP / EPQ',
+      titleZh: '青年选民登记便利度与大选投票率关联',
+      titleEn: 'Voter Registration Ease vs. Youth Election Turnout',
+      descZh: '对比 10 个行政区在自动登记/便利投票得分与 18–24 岁实际投票率之间的关系，适合讨论因果识别与人口学混淆因素。',
+      descEn: 'Ten jurisdictions pairing registration-access index with youth turnout—useful for regression and confounding analysis.',
+      sourceNoteZh: '教学示范数据（可替换自 IDEA / Pew）',
+      sourceNoteEn: 'Illustrative civic dataset (replace with IDEA / Pew)',
+      xLbl: 'Access index I (0–10)',
+      yLbl: 'Youth turnout (%)',
+      fitModel: 'linear',
+      csv: [
+        'x,y,dx,dy',
+        '2.2,36.4,0.2,2.1',
+        '3.1,41.2,0.2,2.0',
+        '4.0,44.8,0.2,2.2',
+        '4.8,47.5,0.2,1.9',
+        '5.5,51.6,0.2,2.0',
+        '6.4,54.9,0.2,2.1',
+        '7.1,58.3,0.2,1.8',
+        '8.0,61.7,0.2,1.9',
+        '8.8,64.2,0.2,2.0',
+        '9.4,67.8,0.2,1.7'
+      ].join('\n'),
+      statsA: '61.7, 64.2, 67.8, 60.4, 65.1, 63.6',
+      statsB: '36.4, 41.2, 44.8, 39.1, 42.5, 40.3',
+      rqIdeaZh: '在控制受教育年限后，自动选民登记制度对青年投票率提升是否仍然稳健？',
+      rqIdeaEn: 'After controlling for educational attainment, how robust is the link between registration ease and youth turnout?'
     }
   ];
 
-  /* ---------------- 2. Curated Open-Data Portals (18 real sites) ---------------- */
+  /* ---------------- 2. Curated Open-Data Portals (24 real sites) ---------------- */
   const DATA_PORTALS = [
     { name: 'Our World in Data', url: 'https://ourworldindata.org/', cat: 'econ', format: 'CSV · Chart', curricula: 'IB · AP · EPQ', tipZh: '跨国长期趋势做得极干净，直接点 Download 就能拿 CSV。', tipEn: 'Clean longitudinal global indicators with one-click CSV downloads.' },
     { name: 'World Bank Open Data', url: 'https://data.worldbank.org/', cat: 'econ', format: 'CSV · API', curricula: 'Econ · Geo · ESS', tipZh: '各国 GDP、教育、基尼系数、碳排放的权威底表。', tipEn: 'Authoritative macro, development, inequality, and emissions panels.' },
@@ -277,7 +398,13 @@
     { name: 'RCSB Protein Data Bank', url: 'https://www.rcsb.org/', cat: 'stem', format: 'PDB · mmCIF', curricula: 'Bio · Chem · EE', tipZh: '收录蛋白质三维晶体结构，适用于酶活性位点与分子动力学分析。', tipEn: 'Open 3D macromolecular structures for biology and biochemistry.' },
     { name: 'Zenodo', url: 'https://zenodo.org/', cat: 'stem', format: 'CSV · ZIP · DOI', curricula: 'All Curricula', tipZh: '常见期刊论文原始数据托管平台，附带永久 DOI，便于规范引用。', tipEn: 'Research data repository issuing permanent DOIs for verifiable citation.' },
     { name: 'Harvard Dataverse', url: 'https://dataverse.harvard.edu/', cat: 'humanities', format: 'CSV · Stata · R', curricula: 'Psych · Econ · Pol', tipZh: '社会科学与政治学实证复现数据包，常附带编码手册及 R/Stata 脚本。', tipEn: 'Social-science replication packages with codebooks and R/Stata scripts.' },
-    { name: 'Project Gutenberg', url: 'https://www.gutenberg.org/', cat: 'humanities', format: 'TXT · EPUB', curricula: 'Lit · Lang A · DH', tipZh: '公版文学全文语料库，适用于词频分布与计算人文研究。', tipEn: 'Public-domain literature corpora for quantitative text analysis.' }
+    { name: 'Project Gutenberg', url: 'https://www.gutenberg.org/', cat: 'humanities', format: 'TXT · EPUB', curricula: 'Lit · Lang A · DH', tipZh: '公版文学全文语料库，适用于词频分布与计算人文研究。', tipEn: 'Public-domain literature corpora for quantitative text analysis.' },
+    { name: 'IMF Data', url: 'https://www.imf.org/en/Data', cat: 'econ', format: 'CSV · XLSX', curricula: 'Econ · Politics', tipZh: '提供各国财政赤字、汇率、主权债务及宏观经济展望数据库。', tipEn: 'Fiscal balance, FX, sovereign debt, and World Economic Outlook series.' },
+    { name: 'UNdata', url: 'https://data.un.org/', cat: 'econ', format: 'CSV · API', curricula: 'Geo · ESS · GP', tipZh: '汇总联合国系统人口、能源、贸易与可持续发展目标（SDG）统计表。', tipEn: 'UN demographic, energy, trade, and SDG monitoring tables.' },
+    { name: 'Pew Research Datasets', url: 'https://www.pewresearch.org/tools-and-resources/', cat: 'humanities', format: 'SAV · CSV', curricula: 'Psych · Politics · AP', tipZh: '公开发布民意调查原始微观问卷数据，附带抽样权重与问题原文。', tipEn: 'Public-opinion survey microdata with sample weights and questionnaires.' },
+    { name: 'IPUMS', url: 'https://www.ipums.org/', cat: 'humanities', format: 'CSV · Stata · R', curricula: 'Econ · Geo · Soc', tipZh: '跨年度人口普查与家庭微观调查标准化整合库，适合做长周期人口对比。', tipEn: 'Harmonized census and survey microdata for demographic and labor studies.' },
+    { name: 'Dryad Digital Repository', url: 'https://datadryad.org/', cat: 'stem', format: 'CSV · ZIP · DOI', curricula: 'Bio · ESS · Chem', tipZh: '生态与演化生物学期刊常用原始数据平台，每组数据均可按 DOI 引用。', tipEn: 'Curated ecology and life-science publication datasets with permanent DOIs.' },
+    { name: 'ICPSR', url: 'https://www.icpsr.umich.edu/', cat: 'health', format: 'CSV · SPSS · R', curricula: 'Psych · Health · Pol', tipZh: '密歇根大学社会与行为科学数据档案馆，覆盖公共卫生、犯罪学与教育研究。', tipEn: 'Major archive for social, behavioral, education, and public-health data.' }
   ];
 
   /* ---------------- 3. Literature Discovery & Verification Channels ---------------- */
@@ -688,6 +815,234 @@
     return { empty: false, words, sentences, avgLen, readMin, isMostlyZh, hits, tips };
   }
 
+  /* ---------------- 9. Statistical Test & Research Method Selector ---------------- */
+  const STAT_METHODS = [
+    {
+      id: 'welch-t', cat: 'compare2',
+      nameZh: 'Welch 独立样本 t 检验', nameEn: "Welch's Independent t-Test",
+      fallbackZh: '非参数替代：Mann-Whitney U 检验', fallbackEn: 'Non-parametric: Mann–Whitney U Test',
+      whenZh: '比较两组相互独立的连续型观测均值（如对照组 vs 处理组），且不假定两组方差相等。',
+      whenEn: 'Comparing means of two independent continuous groups without assuming equal variances.',
+      assumptionsZh: '观测独立、分布近似正态（样本量 ≥ 30 可放宽）；须同时报告均值差与 95% 置信区间或 Cohen’s d。',
+      assumptionsEn: 'Independent observations and approximate normality (relaxed for n ≥ 30); report effect size d or 95% CI.',
+      reportZh: 't(df) = X.XX, p = .XXX, d = X.XX, 95% CI [L, U]', reportEn: 't(df) = X.XX, p = .XXX, d = X.XX, 95% CI [L, U]',
+      wbTab: 'uncert', wbPreset: ''
+    },
+    {
+      id: 'paired-t', cat: 'compare2',
+      nameZh: '配对样本 t 检验', nameEn: 'Paired-Samples t-Test',
+      fallbackZh: '非参数替代：Wilcoxon 符号秩检验', fallbackEn: 'Non-parametric: Wilcoxon Signed-Rank',
+      whenZh: '同一受试者或配对样方在干预前后的连续指标变化（如冷屋面前后同点位气温差）。',
+      whenEn: 'Within-subject or matched-pair continuous differences (e.g., pre- vs. post-intervention).',
+      assumptionsZh: '仅要求“前后差值”近似正态分布，无须原始两组各自正态；留意顺序效应与练习效应。',
+      assumptionsEn: 'Normality applies to pairwise differences, not raw scores; control for order effects.',
+      reportZh: 'ΔM = X.XX, t(df) = X.XX, p = .XXX, d_z = X.XX', reportEn: 'ΔM = X.XX, t(df) = X.XX, p = .XXX, d_z = X.XX',
+      wbTab: 'uncert', wbPreset: ''
+    },
+    {
+      id: 'anova', cat: 'compare3',
+      nameZh: '单因素方差分析 (One-Way ANOVA)', nameEn: 'One-Way ANOVA',
+      fallbackZh: '非参数替代：Kruskal-Wallis H 检验', fallbackEn: 'Non-parametric: Kruskal–Wallis H Test',
+      whenZh: '同时比较 3 组及以上独立处理条件的均值差异（如 5 组缓冲液 pH 梯度），避免多次 t 检验放大 I 类错误。',
+      whenEn: 'Comparing means across 3+ independent groups while controlling family-wise Type I error.',
+      assumptionsZh: '各组独立、残差正态、方差齐性（Levene 检验）；若显著须补 Tukey HSD 等事后多重比较。',
+      assumptionsEn: 'Independence, residual normality, homoscedasticity (Levene’s test); follow significant F with Tukey HSD.',
+      reportZh: 'F(k−1, N−k) = X.XX, p = .XXX, η² = X.XX', reportEn: 'F(k−1, N−k) = X.XX, p = .XXX, η² = X.XX',
+      wbTab: 'code', wbPreset: 'chisquare'
+    },
+    {
+      id: 'pearson', cat: 'corr',
+      nameZh: 'Pearson 相关系数 r', nameEn: 'Pearson Correlation (r)',
+      fallbackZh: '非参数替代：Spearman 等级相关 ρ', fallbackEn: 'Non-parametric: Spearman Rank (ρ)',
+      whenZh: '检验两个连续型变量之间的线性关联强度与方向；若存在明显单调非线性或极端离群点，改用 Spearman ρ。',
+      whenEn: 'Measuring linear association between two continuous variables; use Spearman ρ for monotonic nonlinear data.',
+      assumptionsZh: '先绘制散点图核查线性趋势与离群值；注意 r 衡量相关性，绝不等同于因果关系。',
+      assumptionsEn: 'Inspect scatterplots for linearity and outliers first; correlation never establishes causation.',
+      reportZh: 'r(n−2) = .XX, p = .XXX, 95% CI [L, U]', reportEn: 'r(n−2) = .XX, p = .XXX, 95% CI [L, U]',
+      wbTab: 'plot', wbPreset: 'damped'
+    },
+    {
+      id: 'chi-sq', cat: 'cat',
+      nameZh: '卡方独立性检验 (χ²)', nameEn: 'Chi-Squared Independence Test',
+      fallbackZh: '小样本替代：Fisher 精确检验', fallbackEn: 'Small sample: Fisher’s Exact Test',
+      whenZh: '检验两个分类变量列联表之间是否独立（如不同年级组对某项政策支持/反对频数）。',
+      whenEn: 'Testing association between two categorical variables in a contingency table.',
+      assumptionsZh: '频数须为原始计数而非百分比，且各单元格期望频数通常应 ≥ 5；报告 Cramér’s V 衡量关联强度。',
+      assumptionsEn: 'Use raw counts (not percentages), expected cell counts ≥ 5, and report Cramér’s V.',
+      reportZh: 'χ²(df, N = XX) = X.XX, p = .XXX, V = .XX', reportEn: 'χ²(df, N = XX) = X.XX, p = .XXX, V = .XX',
+      wbTab: 'code', wbPreset: 'chisquare'
+    },
+    {
+      id: 'reg-resid', cat: 'model',
+      nameZh: '回归拟合与残差审计', nameEn: 'Linear / Nonlinear Regression & Residuals',
+      fallbackZh: '模型失配时：先做对数/幂律线性化', fallbackEn: 'If curved: log or power-law linearization',
+      whenZh: '定量刻画自变量对因变量的函数响应关系（斜率、截距、预测区间），适用于绝大部分理化生实验 IA。',
+      whenEn: 'Quantifying functional dependence (slope, intercept, uncertainty) across STEM experiments.',
+      assumptionsZh: '不可仅凭 R² 判断拟合优劣；必须检查残差是否围绕零线随机散布并报告最大/最小斜率线范围。',
+      assumptionsEn: 'Never evaluate fit by R² alone—audit residual randomness and bound slope via max/min gradient lines.',
+      reportZh: 'y = (m ± Δm)x + (c ± Δc), R² = .XXX, RMSE = X.XX', reportEn: 'y = (m ± Δm)x + (c ± Δc), R² = .XXX, RMSE = X.XX',
+      wbTab: 'plot', wbPreset: 'damped'
+    },
+    {
+      id: 'did', cat: 'model',
+      nameZh: '双重差分准自然实验 (DiD)', nameEn: 'Difference-in-Differences (DiD)',
+      fallbackZh: '控制组不足时：中断时间序列 (ITS)', fallbackEn: 'Without control group: Interrupted Time Series',
+      whenZh: '评估某项地方政策在特定时间节点实施后的净效应（如对比相邻调薪区与未调薪区的餐饮价格变动）。',
+      whenEn: 'Estimating causal policy impact by comparing treated and untreated groups before and after enactment.',
+      assumptionsZh: '核心前提为平行趋势假设（处理前两组变化斜率相近），需主动讨论并发冲击与溢出效应。',
+      assumptionsEn: 'Relies on parallel pre-policy trends; explicitly test pre-trends and discuss spillover threats.',
+      reportZh: 'δ_DiD = X.XX (SE = X.XX), p = .XXX', reportEn: 'δ_DiD = X.XX (SE = X.XX), p = .XXX',
+      wbTab: 'code', wbPreset: 'econ'
+    },
+    {
+      id: 'thematic', cat: 'qual',
+      nameZh: '主题编码与内容分析', nameEn: 'Thematic & Content Coding',
+      fallbackZh: '交叉验证：三角互证与第二编码者核查', fallbackEn: 'Validation: triangulation & double-coding',
+      whenZh: '适用于历史史料、访谈转录稿、媒体报道或文学文本等定性语料的归纳分类与频率统计。',
+      whenEn: 'Systematic categorization of interviews, archival transcripts, media frames, or literary corpora.',
+      assumptionsZh: '提前制定明确编码规则书（Codebook），保留反向例证以避免确认偏差。',
+      assumptionsEn: 'Define an explicit codebook prior to extraction and log disconfirming passages systematically.',
+      reportZh: '代码频次 + 代表性一手引文 + 编码边界说明', reportEn: 'Code counts + primary excerpts + boundary rules',
+      wbTab: 'doc', wbPreset: 'ee'
+    }
+  ];
+
+  /* ---------------- 10. Oral Defense & Viva Voce Question Bank (12 items) ---------------- */
+  const DEFENSE_QA = [
+    {
+      curricula: 'IB EE · AP Research · EPQ', cat: 'method',
+      qZh: '为什么你选择了当前研究方法，而不是该领域更常见的替代方案？',
+      qEn: 'Why did you select this method over a more common alternative in your field?',
+      intentZh: '核查方法选择是否由 RQ 与现实约束共同驱动，而非被动模仿教材或文献。',
+      intentEn: 'Tests whether method choice aligns intentionally with your RQ and practical constraints.',
+      frameworkZh: '① 简述常见替代方法；② 指出它在你的样本/条件下的具体缺陷；③ 说明当前方案如何在可行性与效度之间取得平衡。',
+      frameworkEn: '1) Name the alternative; 2) cite its specific drawback for your data; 3) justify the trade-off gained by your method.',
+      avoidZh: '避免回答“因为老师推荐”或“因为这个方法比较简单”。',
+      avoidEn: 'Avoid “my teacher recommended it” or “it was easier.”'
+    },
+    {
+      curricula: 'IB EE · AP Research', cat: 'method',
+      qZh: '如果把样本量扩大三倍或延长观测周期，你的核心结论最可能发生什么变化？',
+      qEn: 'If you tripled your sample size or duration, how would your primary conclusion shift?',
+      intentZh: '检验你是否理解统计功效、长期漂移与外部效度边界。',
+      intentEn: 'Assesses grasp of statistical power, drift, and external validity boundaries.',
+      frameworkZh: '① 区分随机误差收窄（置信区间变窄）与系统偏差（是否仍存在）；② 指出最可能改变趋势的潜变量。',
+      frameworkEn: '1) Distinguish narrower CIs from persistent systematic bias; 2) identify which latent factor could shift the slope.',
+      avoidZh: '不要笼统说“结论一定会更准确、更完美”。',
+      avoidEn: 'Avoid claiming results would automatically become “completely accurate.”'
+    },
+    {
+      curricula: 'AP Research · IB EE', cat: 'method',
+      qZh: '在你的实验中，哪一项假设一旦被推翻，整个分析框架将面临失效风险？',
+      qEn: 'Which single assumption, if violated, would most threaten your entire analysis?',
+      intentZh: '考察对模型前提（平行趋势、正态性、准一级近似、平稳性等）的敏感度意识。',
+      intentEn: 'Probes awareness of core modeling assumptions (parallel trends, stationarity, pseudo-first-order, etc.).',
+      frameworkZh: '① 点名最脆弱的一条假设；② 交代你已做的检验；③ 说明一旦违反会造成高估还是低估。',
+      frameworkEn: '1) Name the key assumption; 2) cite checks performed; 3) state directional bias under violation.',
+      avoidZh: '避免回避脆弱假设或声称“本实验没有任何假设”。',
+      avoidEn: 'Never argue your design relies on zero simplifying assumptions.'
+    },
+    {
+      curricula: 'IB EE · AP Research · EPQ', cat: 'evidence',
+      qZh: '你的结论与某篇权威文献存在出入，你认为哪一方更可信？理由是什么？',
+      qEn: 'Your findings diverge from a landmark study—how do you reconcile the discrepancy?',
+      intentZh: '判断你是否能将自我发现客观置于学术语境中，而非盲从权威或固执己见。',
+      intentEn: 'Evaluates scholarly humility and ability to compare contexts and methodologies rigorously.',
+      frameworkZh: '① 给出定量差异幅度；② 比对样本、仪器、地域或年代差异；③ 判断差异是否落在不确定度区间内。',
+      frameworkEn: '1) Quantify the gap; 2) compare population/instrument/era differences; 3) check overlap against error bars.',
+      avoidZh: '不要说“可能那篇论文过时错了”或“可能全是我做错了”。',
+      avoidEn: 'Avoid dismissing established work outright or attributing everything vaguely to error.'
+    },
+    {
+      curricula: 'AP Research · IB Science', cat: 'evidence',
+      qZh: '你凭什么排除最明显的混淆变量对结果的驱动作用？',
+      qEn: 'What rules out the most obvious confounding variable as the real driver here?',
+      intentZh: '核查因果推断边界是否严谨。',
+      intentEn: 'Verifies disciplined causal inference and awareness of third-variable threats.',
+      frameworkZh: '① 坦率承认是否已控制该变量；② 若未完全控制，将主张收敛为相关/趋势并指明后续控制设计。',
+      frameworkEn: '1) State clearly whether it was controlled; 2) if not, bound claims to association and propose a control.',
+      avoidZh: '不要强行辩解完全不可能存在干扰。',
+      avoidEn: 'Do not insist confounding is impossible in observational setups.'
+    },
+    {
+      curricula: 'IB TOK · AP Seminar', cat: 'evidence',
+      qZh: '若反方学者拿着完全相同的一组数据，可能如何得出相反的解读？',
+      qEn: 'How might a skeptic examine your exact same evidence and draw the opposite conclusion?',
+      intentZh: '检验多元视角与证伪意识。',
+      intentEn: 'Measures intellectual openness and awareness of interpretive framing.',
+      frameworkZh: '① 复述一个最强的反方解读（Steelman）；② 指出分歧源于衡量指标选取还是权重偏好。',
+      frameworkEn: '1) Steelman the rival reading; 2) isolate whether disagreement stems from metric choice or value weighting.',
+      avoidZh: '不要构造轻易即可驳倒的稻草人反论。',
+      avoidEn: 'Avoid caricaturing opposing views into easy strawmen.'
+    },
+    {
+      curricula: 'IB EE · A-Level EPQ', cat: 'process',
+      qZh: '回顾整个研究周期，哪一次失败或卡壳最彻底地改变了你的研究方向？',
+      qEn: 'Which setback or dead end most substantially altered the direction of your project?',
+      intentZh: 'RPPF / Production Log 的核心追问，确认研究是否为本人真实独立完成。',
+      intentEn: 'Core viva question verifying genuine ownership and iterative problem solving.',
+      frameworkZh: '① 还原具体受阻节点；② 展示替代方案对比；③ 用数据或文本变化证明转向有效。',
+      frameworkEn: '1) Recall the concrete obstacle; 2) compare candidate pivots; 3) show measurable improvement after pivoting.',
+      avoidZh: '不要说“全程非常顺利没有遇到任何问题”。',
+      avoidEn: 'Avoid claiming everything went smoothly without a single hurdle.'
+    },
+    {
+      curricula: 'IB EE · EPQ', cat: 'process',
+      qZh: '从最初草拟的 RQ 到最终提交版本，你删掉或收敛了哪些内容？为什么？',
+      qEn: 'What did you narrow or cut between your first proposal and your final submission?',
+      intentZh: '考察范围管理能力与论证取舍逻辑。',
+      intentEn: 'Checks scope discipline and judgment over what serves the central thesis.',
+      frameworkZh: '① 举出被裁剪的子问题；② 解释若保留会导致篇幅失焦或数据失稳；③ 指出收敛后的深度收益。',
+      frameworkEn: '1) Cite a cut sub-question; 2) note dilution or data-access risks; 3) highlight depth gained.',
+      avoidZh: '避免回答“只是因为字数超了才随便删了两段”。',
+      avoidEn: 'Avoid framing cuts purely as word-count trimming without analytical purpose.'
+    },
+    {
+      curricula: 'AP Research · EPQ', cat: 'process',
+      qZh: '如果明天将本项目的后续阶段交给另一位同学接手，你会提醒他先避开哪两个坑？',
+      qEn: 'If another student inherited this project tomorrow, what two pitfalls would you warn them about first?',
+      intentZh: '测试对研究细节与操作瓶颈的掌握程度。',
+      intentEn: 'Reveals authentic hands-on mastery of technical and logistical details.',
+      frameworkZh: '① 列出 1 个采集/实验细节坑；② 列出 1 个数据处理或文献筛选坑，各附一条可执行对策。',
+      frameworkEn: '1) One collection/instrument pitfall; 2) one analysis/source pitfall, each with a practical countermeasure.',
+      avoidZh: '避免泛泛而谈“不要拖延、多看文献”。',
+      avoidEn: 'Skip generic study-habit advice like “don’t procrastinate.”'
+    },
+    {
+      curricula: 'IB EE · AP Research · EPQ', cat: 'ethics',
+      qZh: '你在筛查公开来源或处理受试者/版权材料时，采取了哪些具体合规步骤？',
+      qEn: 'What specific ethical, privacy, or licensing checks governed your sources and participants?',
+      intentZh: '评估学术规范、知情同意与数据溯源意识。',
+      intentEn: 'Evaluates compliance with integrity, consent, anonymization, and attribution standards.',
+      frameworkZh: '① 说明匿名化/知情同意/Debriefing 流程或开源协议（CC/MIT）；② 交代潜在利益冲突审查结果。',
+      frameworkEn: '1) Detail consent/anonymization/licensing steps; 2) note any conflict-of-interest checks on sources.',
+      avoidZh: '避免认为“网上能搜到的东西就可以直接拿来用”。',
+      avoidEn: 'Do not assume publicly visible data requires no license or provenance review.'
+    },
+    {
+      curricula: 'IB TOK · AP Seminar', cat: 'ethics',
+      qZh: '如果你的建议被某机构直接采纳，可能会产生哪项未曾预料的负面副作用？',
+      qEn: 'If an organization adopted your recommendation tomorrow, what unintended side effect could arise?',
+      intentZh: '考察系统性思考与现实政策评估成熟度。',
+      intentEn: 'Probes second-order systems thinking and proportionality of recommendations.',
+      frameworkZh: '① 指出一个具体受影响群体或成本转移渠道；② 提出可同步配置的缓冲/监测指标。',
+      frameworkEn: '1) Name an affected group or cost shift; 2) suggest a monitoring metric or safeguard.',
+      avoidZh: '不要忽视执行成本、合规负担或分配公平。',
+      avoidEn: 'Avoid presenting recommendations as costless universal fixes.'
+    },
+    {
+      curricula: 'IB EE · AP Research', cat: 'ethics',
+      qZh: '在数据解读中，你是如何避免“只挑选支持自己预期的结果”的？',
+      qEn: 'How did you guard against confirmation bias when selecting and interpreting evidence?',
+      intentZh: '检验研究透明度与学术诚信。',
+      intentEn: 'Evaluates intellectual honesty and auditability of analytical choices.',
+      frameworkZh: '① 事前设定异常值剔除标准；② 保留阴性/不显著结果；③ 主动纳入至少一篇与主假设相悖的权威文献。',
+      frameworkEn: '1) Pre-define outlier rules; 2) report null findings; 3) engage at least one disconfirming study.',
+      avoidZh: '不要将未显著的数据点悄悄隐藏不报。',
+      avoidEn: 'Never imply unfavorable observations were simply omitted.'
+    }
+  ];
+
   global.ICResearchData = {
     DATASET_DEMOS,
     DATA_PORTALS,
@@ -697,6 +1052,8 @@
     REVISION_PASSES,
     REWRITE_EXAMPLES,
     PHRASE_BANK,
+    STAT_METHODS,
+    DEFENSE_QA,
     analyzeDraft
   };
 })(window);

@@ -1,5 +1,5 @@
 /**
- * ICCore — 16 Full-Stage Dissected Exemplars, 8 Official Archives & 6 Reflection Analyses
+ * ICCore — 18 Full-Stage Dissected Exemplars, 8 Official Archives & 6 Reflection Analyses
  * SPDX-License-Identifier: MIT
  */
 (function (global) {
@@ -714,6 +714,95 @@
           bodyEn: 'This project challenged my sighted assumptions about ergonomics. Adding 1.5 mm chamfers and top-orientation notches measurably improved tactile orientation speed.',
           noteZh: '考官评析：反思具体回到设计假设的修正与个人认知转变，达成 Criterion C 满分。',
           noteEn: 'Examiner Note: Ties personal growth directly to revised design decisions informed by user empathy.'
+        }
+      ]
+    },
+    {
+      id: 'ex-psych-hl', curriculum: 'IB', type: 'IA', subject: 'Psychology HL', grade: '21 / 22 (7)',
+      titleZh: '锚定效应对高中生公共预算估算数值的实验复现',
+      titleEn: 'Anchoring Bias in Adolescent Public-Budget Estimates: Replication',
+      wbTab: 'code', wbPreset: 'chisquare',
+      criteria: [
+        { k: 'A Introduction', s: '6/6' }, { k: 'B Exploration', s: '4/4' },
+        { k: 'C Analysis', s: '6/6' }, { k: 'D Evaluation', s: '5/6' }
+      ],
+      strengthsZh: '忠实复现 Tversky & Kahneman 经典范式并适配校本伦理审查，完整汇报描述统计、Mann-Whitney U 与效应量 r。',
+      strengthsEn: 'Clean conceptual replication under full ethical safeguards, reporting medians, IQR, Mann–Whitney U, and effect size r.',
+      gapZh: 'Criterion D 扣 1 分：未进一步测试高/低锚定组之间的事前数字敏感度基线差异。',
+      gapEn: 'Criterion D (−1): Could control for baseline numeracy variance across high- and low-anchor groups.',
+      sections: [
+        {
+          stage: 'framing', hZh: '理论锚定与假设界定', hEn: 'Theory & Hypothesis',
+          bodyZh: '基于双加工模型（System 1/2），本研究检验在估算“城市绿化人均年度支出”前呈现高锚点（800 元）与低锚点（40 元）随机数，是否显著拉偏最终估算中位数。',
+          bodyEn: 'Drawing on dual-process theory (Tversky & Kahneman), this study tests whether presenting a high (800) or low (40) arbitrary anchor shifts median estimates of municipal green-space spending.',
+          noteZh: '考官评析：明确写出零假设与单侧备择假设，变量操作化定义清晰。',
+          noteEn: 'Examiner Note: States operationalized null and directional alternative hypotheses grounded in established theory.'
+        },
+        {
+          stage: 'analysis', hZh: '统计选择与结果报告', hEn: 'Statistical Testing',
+          bodyZh: '高锚组中位数为 260 元（IQR = 140），低锚组为 95 元（IQR = 75）。由于 Shapiro-Wilk 检验提示严重右偏（p < 0.01），改用非参数 Mann-Whitney U 检验得 U = 84.5, p < 0.001, r = 0.62。',
+          bodyEn: 'High-anchor median was 260 (IQR = 140) versus 95 (IQR = 75). Because Shapiro–Wilk rejected normality (p < 0.01), Mann–Whitney U was applied: U = 84.5, p < 0.001, r = 0.62.',
+          noteZh: '考官评析：先检正态性再选非参数检验并附带效应量 r，完全满足 Criterion C 高分标准。',
+          noteEn: 'Examiner Note: Checking normality before switching to a non-parametric test exemplifies rigorous quantitative reasoning.'
+        },
+        {
+          stage: 'critique', hZh: '方法局限与效度分析', hEn: 'Validity Evaluation',
+          bodyZh: '虽然采用随机分组与双盲纸笔发卷抑制了需求特征，但便利抽样限于单一重点高中，且未测算锚定效应在 24 小时后的持续衰减。',
+          bodyEn: 'Random assignment and standardized packets limited demand characteristics, yet single-school convenience sampling and lack of delayed follow-up constrain ecological validity.',
+          noteZh: '考官评析：精确区分内部效度控制措施与外部效度局限，评判平衡。',
+          noteEn: 'Examiner Note: Evaluates both internal controls and generalizability constraints proportionally.'
+        },
+        {
+          stage: 'reflection', hZh: '伦理合规与改进方向', hEn: 'Ethics & Modifications',
+          bodyZh: '预实验中发现口头引导易泄露预期方向，正式施测改用密封信封独立阅读并在结束后即刻完成 Debriefing 告知。后续可扩展为“领域专家 vs  novices”对照组。',
+          bodyEn: 'Pilot testing revealed verbal cueing risk; formal trials switched to sealed booklets with immediate debriefing. Adding a domain-knowledge factor would test expertise moderation.',
+          noteZh: '考官评析：体现伦理意识与预实验改进闭环。',
+          noteEn: 'Examiner Note: Concrete procedural fix triggered by pilot observation plus theoretically motivated extension.'
+        }
+      ]
+    },
+    {
+      id: 'ex-ee-chem', curriculum: 'IB', type: 'EE', subject: 'Chemistry EE', grade: '31 / 34 (A)',
+      titleZh: '不同加热温度下橙汁中抗坏血酸热降解动力学与一级速率常数测定',
+      titleEn: 'Thermal Degradation Kinetics of Ascorbic Acid in Orange Juice',
+      wbTab: 'plot', wbPreset: 'arrhenius',
+      criteria: [
+        { k: 'A Focus & Method', s: '6/6' }, { k: 'B Knowledge', s: '6/6' },
+        { k: 'C Critical Thinking', s: '10/12' }, { k: 'D Presentation', s: '4/4' },
+        { k: 'E Engagement', s: '5/6' }
+      ],
+      strengthsZh: '将碘量滴定与 UV-Vis（265 nm）双法交叉校准，精确推导一级速率常数 k(T) 与 Arrhenius 活化能。',
+      strengthsEn: 'Cross-validates redox iodometric titration against UV-Vis absorbance at 265 nm to extract k(T) and Arrhenius E_a.',
+      gapZh: 'Criterion C 扣 2 分：未充分讨论果汁内天然多酚抗氧化剂对自由基氧化路径的竞争抑制作用。',
+      gapEn: 'Criterion C (−2): Brief treatment of competing natural polyphenols buffering radical oxidation.',
+      sections: [
+        {
+          stage: 'framing', hZh: '问题界定与研究价值', hEn: 'Framing & RQ',
+          bodyZh: '比较鲜榨橙汁在 40–80 °C 五个恒温水浴梯度下的抗坏血酸残留浓度随时间变化，测定其表观反应级数、各温度一级速率常数 k 与降解活化能 E_a。',
+          bodyEn: 'Tracking ascorbic acid retention in fresh orange juice across 40–80 °C determines apparent reaction order, rate constants k(T), and thermal degradation activation energy E_a.',
+          noteZh: '考官评析：RQ 参数区间、测定对象与目标物理量清晰对应。',
+          noteEn: 'Examiner Note: Clear temperature range, matrix specification, and kinetic deliverables.'
+        },
+        {
+          stage: 'analysis', hZh: '双法校准与动力学拟合', hEn: 'Dual-Method Analysis',
+          bodyZh: '分别以 265 nm 紫外吸光度与 2,6-二氯酚靛酚（DCPIP）滴定测算浓度，二者偏差在 3.8% 以内。对 ln[AA]–t 线性拟合得 R² ≥ 0.986，并据此在 Arrhenius 图中求得 E_a = (46.8 ± 3.1) kJ mol⁻¹。',
+          bodyEn: 'UV-Vis (265 nm) and DCPIP titration agreed within 3.8%. First-order ln[AA] vs. t plots yielded R² ≥ 0.986 across temperatures, producing Arrhenius E_a = (46.8 ± 3.1) kJ mol⁻¹.',
+          noteZh: '考官评析：引入独立方法交叉验证排除单仪器系统漂移，体现化学 EE 高档素养。',
+          noteEn: 'Examiner Note: Cross-method verification guards against matrix absorbance interference.'
+        },
+        {
+          stage: 'critique', hZh: '系统误差与机理评判', hEn: 'Evaluation & Mechanism',
+          bodyZh: '80 °C 组后期残差轻微上翘，提示溶解氧耗尽后氧化速率转受氧气扩散控制，不再严格维持单一准一级反应；同时果汁自身酸性（pH ≈ 3.4）对还原型存在保护作用。',
+          bodyEn: 'Late-stage 80 °C residuals curved slightly upward, consistent with dissolved-oxygen depletion shifting the regime away from strict pseudo-first-order kinetics.',
+          noteZh: '考官评析：从动力学曲线偏离直接反推溶解氧传质限制，分析深入。',
+          noteEn: 'Examiner Note: Connects residual curvature to mass-transfer oxygen limits rather than vague error statements.'
+        },
+        {
+          stage: 'reflection', hZh: 'RPPF 反思摘录', hEn: 'RPPF Reflection Excerpt',
+          bodyZh: '初期纯用淀粉-碘滴定时发现橙汁浑浊度干扰终点判定；与导师讨论后增加离心过滤步骤并引入 DCPIP 对比标定，彻底解决了主观变色误判问题。',
+          bodyEn: 'Pulp turbidity obscured starch–iodine endpoints during preliminary runs. Adding centrifugation and DCPIP cross-calibration eliminated subjective endpoint drift.',
+          noteZh: '考官评析：清晰展示实验室故障诊断与方案升级历程。',
+          noteEn: 'Examiner Note: Documents a real analytical-chemistry bottleneck resolved via methodological rigor.'
         }
       ]
     }

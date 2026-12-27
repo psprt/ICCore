@@ -70,11 +70,13 @@
     renderPortals();
     renderLitSection();
     renderCraap();
+    renderStatMethods();
     renderWritingArchitect();
     renderRevisionPasses();
     renderRewrites();
     runParagraphDiag();
     renderPhraseBank();
+    renderDefenseQa();
     renderExemplarList();
     renderExemplarDetail();
     renderOfficialRepos();
@@ -427,6 +429,48 @@
     });
   }
 
+  /* ---------------- Sub 2D: Method & Statistical Test Selector ---------------- */
+  let activeMethCat = 'ALL';
+  function renderStatMethods() {
+    const grid = $('methods-grid');
+    if (!grid || !RD.STAT_METHODS) return;
+    const list = RD.STAT_METHODS.filter((m) => activeMethCat === 'ALL' || m.cat === activeMethCat);
+    grid.innerHTML = list.map((m) => `<article class="card">
+      <div class="meta-row">
+        <span class="badge ia">${m.cat}</span>
+        <span class="badge">${isZh() ? m.fallbackZh : m.fallbackEn}</span>
+      </div>
+      <h3 class="card-title">${isZh() ? m.nameZh : m.nameEn}</h3>
+      <div style="font-size:12.8px;color:var(--ink-2);line-height:1.56;">${isZh() ? m.whenZh : m.whenEn}</div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.52;"><strong>${isZh() ? '前提与规范：' : 'Assumptions: '}</strong>${isZh() ? m.assumptionsZh : m.assumptionsEn}</div>
+      <div class="card-rq" style="font-family:var(--mono);font-size:11.6px;">${isZh() ? m.reportZh : m.reportEn}</div>
+      <div class="card-foot">
+        <button type="button" class="btn sm soft" data-mwb="${m.id}">${isZh() ? '在工具台打开' : 'Open in Workbench'}</button>
+        <button type="button" class="btn sm" data-mcp="${m.id}">${isZh() ? '复制报告模板' : 'Copy Template'}</button>
+      </div>
+    </article>`).join('');
+    grid.querySelectorAll('[data-mwb]').forEach((b) => {
+      b.onclick = () => {
+        const m = RD.STAT_METHODS.find((x) => x.id === b.dataset.mwb);
+        if (!m) return;
+        openTopicWorkbench({ wbTab: m.wbTab, wbPreset: m.wbPreset });
+      };
+    });
+    grid.querySelectorAll('[data-mcp]').forEach((b) => {
+      b.onclick = () => {
+        const m = RD.STAT_METHODS.find((x) => x.id === b.dataset.mcp);
+        if (m) navigator.clipboard?.writeText(isZh() ? m.reportZh : m.reportEn).then(() => toast(isZh() ? '已复制报告格式' : 'Template copied')).catch(() => {});
+      };
+    });
+  }
+  document.querySelectorAll('#meth-cat-chips .chip').forEach((c) => {
+    c.onclick = () => {
+      activeMethCat = c.dataset.mcat;
+      document.querySelectorAll('#meth-cat-chips .chip').forEach((x) => x.classList.toggle('active', x === c));
+      renderStatMethods();
+    };
+  });
+
   /* ---------------- View 3: Writing Logic, Polish & Phrases ---------------- */
   document.querySelectorAll('#writing-subtabs .sub-tab').forEach((b) => {
     b.onclick = () => {
@@ -624,6 +668,31 @@
       };
     });
   }
+
+  /* ---------------- Sub 3D: Oral Defense & Viva Voce ---------------- */
+  let activeDefCat = 'ALL';
+  function renderDefenseQa() {
+    const grid = $('defense-grid');
+    if (!grid || !RD.DEFENSE_QA) return;
+    const list = RD.DEFENSE_QA.filter((d) => activeDefCat === 'ALL' || d.cat === activeDefCat);
+    grid.innerHTML = list.map((d) => `<article class="card">
+      <div class="meta-row">
+        <span class="badge ee">${d.curricula}</span>
+        <span class="badge tool">${d.cat}</span>
+      </div>
+      <h3 class="card-title" style="font-size:15.5px;">${isZh() ? d.qZh : d.qEn}</h3>
+      <div style="font-size:12.4px;color:var(--muted);"><strong>${isZh() ? '考察意图：' : 'Assesses: '}</strong>${isZh() ? d.intentZh : d.intentEn}</div>
+      <div class="card-rq" style="font-size:12.4px;"><strong>${isZh() ? '作答框架：' : 'Response Framework: '}</strong>${isZh() ? d.frameworkZh : d.frameworkEn}</div>
+      <div style="font-size:12px;color:var(--warn);"><strong>${isZh() ? '避免：' : 'Avoid: '}</strong>${isZh() ? d.avoidZh : d.avoidEn}</div>
+    </article>`).join('');
+  }
+  document.querySelectorAll('#def-cat-chips .chip').forEach((c) => {
+    c.onclick = () => {
+      activeDefCat = c.dataset.dcat;
+      document.querySelectorAll('#def-cat-chips .chip').forEach((x) => x.classList.toggle('active', x === c));
+      renderDefenseQa();
+    };
+  });
 
   /* ---------------- View 4: Exemplars, Official Archives & Reflections ---------------- */
   function selectExSub(sub) {
@@ -1324,11 +1393,13 @@
   renderPortals();
   renderLitSection();
   renderCraap();
+  renderStatMethods();
   renderWritingArchitect();
   runParagraphDiag();
   renderRevisionPasses();
   renderRewrites();
   renderPhraseBank();
+  renderDefenseQa();
   renderExemplarList();
   renderExemplarDetail();
   renderOfficialRepos();
