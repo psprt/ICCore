@@ -269,15 +269,15 @@
     { name: 'Kaggle Datasets', url: 'https://www.kaggle.com/datasets', cat: 'ai', format: 'CSV · JSON', curricula: 'CS · Math · EPQ', tipZh: '注意先看 License 与缺失值说明，尽量挑来源明确的 dataset。', tipEn: 'Huge community catalog—check source provenance and license first.' },
     { name: 'UCI ML Repository', url: 'https://archive.ics.uci.edu/', cat: 'ai', format: 'CSV · Data', curricula: 'CS · Stats · AP', tipZh: '经典学术基准数据集，字段解释规范，引用起来很省心。', tipEn: 'Classic peer-cited benchmarks with clean variable documentation.' },
     { name: 'Hugging Face Datasets', url: 'https://huggingface.co/datasets', cat: 'ai', format: 'Parquet · JSON', curricula: 'CS · Linguistics', tipZh: 'NLP、图像、多模态和评测集最全，适合做 AI 伦理与公平性课题。', tipEn: 'Go-to hub for text, vision, audio, and fairness evaluation corpora.' },
-    { name: 'NASA POWER / Earthdata', url: 'https://power.larc.nasa.gov/', cat: 'climate', format: 'CSV · NetCDF', curricula: 'ESS · Physics · Geo', tipZh: '按经纬度一键导出日照辐射、气温、风速，做光伏课题超好用。', tipEn: 'Point-level solar irradiance, temp, and wind exports for any coordinate.' },
-    { name: 'NOAA Climate Data', url: 'https://www.ncei.noaa.gov/cdo-web/', cat: 'climate', format: 'CSV · TXT', curricula: 'ESS · Math AA/AI', tipZh: '百年气象站观测与 CO₂ 曲线，适合时间序列与异常检测。', tipEn: 'Historical weather station archives and atmospheric CO₂ records.' },
-    { name: 'GBIF Biodiversity', url: 'https://www.gbif.org/', cat: 'climate', format: 'CSV · Darwin', curricula: 'Bio · ESS · Geo', tipZh: '全球物种分布记录，做入侵物种扩散或栖息地分析的首选。', tipEn: 'Global species occurrence records for ecology and biogeography.' },
-    { name: 'WHO Global Health', url: 'https://www.who.int/data/gho', cat: 'health', format: 'CSV · API', curricula: 'Bio · Psych · ESS', tipZh: '疾病负担、疫苗接种率与预期寿命，引用公信力高。', tipEn: 'Global epidemiology, immunization, and public-health indicators.' },
-    { name: 'PubChem', url: 'https://pubchem.ncbi.nlm.nih.gov/', cat: 'stem', format: 'SDF · CSV', curricula: 'Chem · Bio', tipZh: '分子结构、溶解度、pKa、毒性参数一站查齐，适合化学建模。', tipEn: 'Molecular properties, solubility, pKa, and bioassay records.' },
-    { name: 'RCSB Protein Data Bank', url: 'https://www.rcsb.org/', cat: 'stem', format: 'PDB · mmCIF', curricula: 'Bio · Chem · EE', tipZh: '真实蛋白三维结构库，做酶活性位点或分子对接论文必备。', tipEn: 'Open 3D macromolecular structures for biology and biochemistry.' },
-    { name: 'Zenodo', url: 'https://zenodo.org/', cat: 'stem', format: 'CSV · ZIP · DOI', curricula: 'All Curricula', tipZh: '很多论文把原始实验数据放这里，自带 DOI，引用超规范。', tipEn: 'Peer-shared research datasets with permanent DOIs for clean citing.' },
-    { name: 'Harvard Dataverse', url: 'https://dataverse.harvard.edu/', cat: 'humanities', format: 'CSV · Stata · R', curricula: 'Psych · Econ · Pol', tipZh: '社科与政治学复现数据包宝库，常附带 R/Stata 清洗脚本。', tipEn: 'Social-science replication packages with clean codebooks and scripts.' },
-    { name: 'Project Gutenberg', url: 'https://www.gutenberg.org/', cat: 'humanities', format: 'TXT · EPUB', curricula: 'Lit · Lang A · DH', tipZh: '公版文学全文，适合做词频统计、情感分析等数字人文课题。', tipEn: 'Public-domain literature ideal for corpus and computational analysis.' }
+    { name: 'NASA POWER / Earthdata', url: 'https://power.larc.nasa.gov/', cat: 'climate', format: 'CSV · NetCDF', curricula: 'ESS · Physics · Geo', tipZh: '支持按经纬度导出日照辐射、气温与风速时间序列，适用于光伏与微气候研究。', tipEn: 'Point-level solar irradiance, temperature, and wind exports for climate and solar projects.' },
+    { name: 'NOAA Climate Data', url: 'https://www.ncei.noaa.gov/cdo-web/', cat: 'climate', format: 'CSV · TXT', curricula: 'ESS · Math AA/AI', tipZh: '提供百年气象站观测与 CO₂ 记录，适用于时间序列建模与异常检验。', tipEn: 'Long-run weather station archives and atmospheric CO₂ records for time-series analysis.' },
+    { name: 'GBIF Biodiversity', url: 'https://www.gbif.org/', cat: 'climate', format: 'CSV · Darwin', curricula: 'Bio · ESS · Geo', tipZh: '汇总全球物种分布观测记录，适用于生态学、栖息地与入侵物种研究。', tipEn: 'Global species occurrence records for ecology and biogeography.' },
+    { name: 'WHO Global Health', url: 'https://www.who.int/data/gho', cat: 'health', format: 'CSV · API', curricula: 'Bio · Psych · ESS', tipZh: '涵盖疾病负担、疫苗覆盖率与预期寿命等公共卫生权威指标。', tipEn: 'Global epidemiology, immunization, and public-health indicators.' },
+    { name: 'PubChem', url: 'https://pubchem.ncbi.nlm.nih.gov/', cat: 'stem', format: 'SDF · CSV', curricula: 'Chem · Bio', tipZh: '提供分子结构、溶解度、pKa 及毒性参数，适用于化学与药理建模。', tipEn: 'Molecular properties, solubility, pKa, and bioassay records.' },
+    { name: 'RCSB Protein Data Bank', url: 'https://www.rcsb.org/', cat: 'stem', format: 'PDB · mmCIF', curricula: 'Bio · Chem · EE', tipZh: '收录蛋白质三维晶体结构，适用于酶活性位点与分子动力学分析。', tipEn: 'Open 3D macromolecular structures for biology and biochemistry.' },
+    { name: 'Zenodo', url: 'https://zenodo.org/', cat: 'stem', format: 'CSV · ZIP · DOI', curricula: 'All Curricula', tipZh: '常见期刊论文原始数据托管平台，附带永久 DOI，便于规范引用。', tipEn: 'Research data repository issuing permanent DOIs for verifiable citation.' },
+    { name: 'Harvard Dataverse', url: 'https://dataverse.harvard.edu/', cat: 'humanities', format: 'CSV · Stata · R', curricula: 'Psych · Econ · Pol', tipZh: '社会科学与政治学实证复现数据包，常附带编码手册及 R/Stata 脚本。', tipEn: 'Social-science replication packages with codebooks and R/Stata scripts.' },
+    { name: 'Project Gutenberg', url: 'https://www.gutenberg.org/', cat: 'humanities', format: 'TXT · EPUB', curricula: 'Lit · Lang A · DH', tipZh: '公版文学全文语料库，适用于词频分布与计算人文研究。', tipEn: 'Public-domain literature corpora for quantitative text analysis.' }
   ];
 
   /* ---------------- 3. Literature Discovery & Verification Channels ---------------- */
@@ -289,7 +289,7 @@
       role: 'discover',
       descZh: '按影响力与 TL;DR 摘要筛选论文，能一眼看清某篇文献被谁引用。',
       descEn: 'AI-trimmed TL;DR summaries, influential-citation flags, and fast filtering.',
-      tipZh: '写 Literature Review 前先搜关键词，找 3 篇高引综述顺藤摸瓜。',
+      tipZh: '文献综述初期建议检索关键词，先选定 3 篇高引综述并追溯其核心参考文献。',
       tipEn: 'Grab 3 highly cited review papers first, then trace key primary studies.'
     },
     {
@@ -349,7 +349,7 @@
       role: 'open',
       descZh: '汇总全球高校机构知识库的开放全文，不少学位论文也能查到。',
       descEn: 'Aggregates open-access papers and theses from universities worldwide.',
-      tipZh: '付费墙挡路时，来这里搜标题常有意外惊喜。',
+      tipZh: '目标期刊受付费墙限制时，可在此检索标题以获取合法机构存档全文。',
       tipEn: 'Worth checking whenever a journal article sits behind a paywall.'
     },
     {
@@ -399,7 +399,7 @@
       role: 'verify',
       descZh: '浏览器小插件，打开付费期刊页时自动找合法免费的作者存档版。',
       descEn: 'Extension that locates legal green open-access versions via DOI.',
-      tipZh: '装上后读文献顺畅很多，不用再对着摘要发呆。',
+      tipZh: '安装浏览器扩展后，可在期刊页面自动定位合法的开放获取存档版本。',
       tipEn: 'Saves time by surfacing legal repository copies right beside paywalls.'
     }
   ];
@@ -674,16 +674,16 @@
     const hits = [];
     if (overMatches.length) hits.push({ kind: 'warn', label: isEn ? `Strong claims (${overMatches.length})` : `偏绝对的表达 (${overMatches.length})`, detail: overMatches.slice(0, 6).join(', ') });
     if (fillerMatches.length) hits.push({ kind: 'warn', label: isEn ? `Filler / stiff phrasing (${fillerMatches.length})` : `可瘦身的套话 (${fillerMatches.length})`, detail: fillerMatches.slice(0, 6).join(', ') });
-    if (longSents > 0) hits.push({ kind: 'info', label: isEn ? `Long sentences: ${longSents}` : `偏长句子：${longSents} 句`, detail: isEn ? 'Consider splitting sentences over 34 words for easier reading.' : '超过 ~68 字的句子容易让人喘不过气，试试拆成两句。' });
-    hits.push({ kind: evidenceCount >= 2 ? 'ok' : 'warn', label: isEn ? `Evidence signals: ${evidenceCount}` : `数据 / 引用信号：${evidenceCount} 处`, detail: evidenceCount >= 2 ? (isEn ? 'Nice—numbers, uncertainties, or citations anchor the paragraph.' : '不错，数字、误差或引用把段落撑起来了。') : (isEn ? 'Add a number, uncertainty, citation, or concrete quote.' : '试着补一个数字、误差、引用或具体例子。') });
-    hits.push({ kind: hedgeCount >= 1 ? 'ok' : 'info', label: isEn ? `Nuance / hedging markers: ${hedgeCount}` : `克制与转折词：${hedgeCount} 处`, detail: hedgeCount >= 1 ? (isEn ? 'Good scholarly restraint and logical turns.' : '有分寸感，也有推进或转折。') : (isEn ? 'Adding one “however” or measured verb softens tone nicely.' : '适当补一个“不过 / 倾向于”，语气会更从容。') });
+    if (longSents > 0) hits.push({ kind: 'info', label: isEn ? `Long sentences: ${longSents}` : `长句数量：${longSents} 句`, detail: isEn ? 'Consider splitting sentences over 34 words for clarity.' : '超过约 68 字的长句易降低可读性，建议拆分为独立分句。' });
+    hits.push({ kind: evidenceCount >= 2 ? 'ok' : 'warn', label: isEn ? `Evidence signals: ${evidenceCount}` : `数据与引用信号：${evidenceCount} 处`, detail: evidenceCount >= 2 ? (isEn ? 'Paragraph contains quantitative, uncertainty, or citation anchors.' : '段落已包含数值、不确定度或文献引用支撑。') : (isEn ? 'Add a number, uncertainty, citation, or concrete quote.' : '建议补充数值、误差范围、文献引用或原文证据。') });
+    hits.push({ kind: hedgeCount >= 1 ? 'ok' : 'info', label: isEn ? `Nuance / hedging markers: ${hedgeCount}` : `限定与转折词：${hedgeCount} 处`, detail: hedgeCount >= 1 ? (isEn ? 'Measured tone and logical transitions detected.' : '存在必要的限定词或转折推进。') : (isEn ? 'Consider qualifying absolute claims with measured verbs.' : '如涉及推断性结论，建议增加限定或转折表述。') });
 
     const tips = [];
-    if (overMatches.length) tips.push(isEn ? 'Swap “proves / clearly” for “suggests / aligns with” unless proof is deductive.' : '把“证明/必然/显然”换成“表明/倾向于/与……吻合”，留出学术余地。');
-    if (fillerMatches.length) tips.push(isEn ? 'Trim empty openers—jump straight to your observation or claim.' : '删掉“随着/众所周知/进行了……分析”，直接用具体动词进正题。');
-    if (longSents > 0) tips.push(isEn ? 'Split long sentences so each one carries a single idea.' : '把长句切开，一句只交代一个动作或判断，读起来会轻快很多。');
-    if (evidenceCount < 2) tips.push(isEn ? 'Anchor claims with at least one figure, CI, ± uncertainty, or cited study.' : '至少补一个具体数字、± 不确定度、文献引用或原文细节。');
-    if (!tips.length) tips.push(isEn ? 'Clean pacing and measured tone. Next step: verify every citation and read aloud once.' : '节奏和分寸都挺舒服！下一步核对引用并轻声读一遍就差不多了。');
+    if (overMatches.length) tips.push(isEn ? 'Replace absolute verbs (“proves / clearly”) with calibrated phrasing (“suggests / aligns with”).' : '将“证明 / 必然 / 显然”调整为“表明 / 倾向于 / 与……一致”，保持推论边界严谨。');
+    if (fillerMatches.length) tips.push(isEn ? 'Remove introductory filler and lead directly with the analytical claim.' : '删减“随着 / 众所周知 / 进行了……分析”等冗余表述，直接采用实义动词陈述。');
+    if (longSents > 0) tips.push(isEn ? 'Split sentences exceeding ~34 words into focused clauses.' : '拆分超过约 68 字的长句，每句聚焦单一论点或观测事实。');
+    if (evidenceCount < 2) tips.push(isEn ? 'Support claims with at least one numeric metric, uncertainty interval, or citation.' : '建议至少补充一项具体数值、± 不确定度、置信区间或文献引用。');
+    if (!tips.length) tips.push(isEn ? 'Structure and register are consistent. Final step: verify every citation against CrossRef.' : '当前段落结构与措辞较为规范，建议终审前逐条核验参考文献与 DOI。');
 
     return { empty: false, words, sentences, avgLen, readMin, isMostlyZh, hits, tips };
   }

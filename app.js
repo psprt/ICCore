@@ -7,7 +7,7 @@
 
   const $ = (id) => document.getElementById(id);
   const { TOPICS, TOK_PROMPTS, TOK_CONCEPTS, TOK_AOKS, TOK_MATRIX_QUESTIONS } = window.ICTopicsData;
-  const { EXEMPLARS } = window.ICExemplarsData;
+  const { EXEMPLARS, OFFICIAL_REPOS, REFLECTION_CASES } = window.ICExemplarsData;
   const RD = window.ICResearchData;
   const WB = window.ICWorkbench;
   const isZh = () => window.ICI18n.getLang() !== 'en';
@@ -77,6 +77,8 @@
     renderPhraseBank();
     renderExemplarList();
     renderExemplarDetail();
+    renderOfficialRepos();
+    renderReflectionCases();
     renderCodePresets();
     renderPlotPresets();
     renderRubricPredict();
@@ -281,8 +283,8 @@
         <table class="ds-table-mini"><thead><tr>${headCols.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${previewRows}</tbody></table>
         <div style="font-size:11px;color:var(--muted);">${isZh() ? d.sourceNoteZh : d.sourceNoteEn}</div>
         <div class="card-foot">
-          <button type="button" class="btn sm accent" data-ds-plot="${d.id}">${isZh() ? '丢进绘图台' : 'Send to Plotter'}</button>
-          <button type="button" class="btn sm slate" data-ds-stat="${d.id}">${isZh() ? '做 t 检验' : 'Send to Stats'}</button>
+          <button type="button" class="btn sm accent" data-ds-plot="${d.id}">${isZh() ? '导入绘图台' : 'Send to Plotter'}</button>
+          <button type="button" class="btn sm slate" data-ds-stat="${d.id}">${isZh() ? '导入统计' : 'Send to Stats'}</button>
           <button type="button" class="btn sm" data-ds-dl="${d.id}">CSV ↓</button>
           <button type="button" class="btn sm" data-ds-cp="${d.id}">${isZh() ? '复制' : 'Copy'}</button>
         </div>
@@ -383,7 +385,7 @@
   }
   function renderLitSection() {
     renderLitLaunchers();
-    $('lit-qb-title').textContent = isZh() ? '检索词一键发射台' : 'One-Click Paper Search';
+    $('lit-qb-title').textContent = isZh() ? '学术文献检索构建' : 'Literature Search Builder';
     $('btn-lit-to-cite').textContent = isZh() ? '去生成引用 →' : 'Citation Tool →';
     const list = RD.LIT_CHANNELS.filter((c) => activeLitRole === 'ALL' || c.role === activeLitRole);
     const roleLbl = (r) => r === 'discover' ? (isZh() ? '发现脉络' : 'Discovery') : (r === 'open' ? (isZh() ? '开放全文' : 'Open PDF') : (isZh() ? '核验查真' : 'Verify'));
@@ -409,7 +411,7 @@
 
   const craapState = {};
   function renderCraap() {
-    $('craap-title').textContent = isZh() ? '引用前花 30 秒过一遍 CRAAP' : '30-Second CRAAP Source Check';
+    $('craap-title').textContent = isZh() ? 'CRAAP 来源信度核查' : 'CRAAP Source Verification';
     const done = RD.CRAAP_CRITERIA.filter((c) => craapState[c.id]).length;
     $('craap-score').textContent = `${done} / ${RD.CRAAP_CRITERIA.length}`;
     $('craap-grid').innerHTML = RD.CRAAP_CRITERIA.map((c) => `<div class="craap-item ${craapState[c.id] ? 'checked' : ''}" data-craap="${c.id}">
@@ -539,8 +541,8 @@
   function runParagraphDiag() {
     const lang = isZh() ? 'zh' : 'en';
     const res = RD.analyzeDraft($('diag-input').value, lang);
-    $('diag-title').textContent = isZh() ? '段落小体检（纯本地）' : 'Draft Paragraph Check';
-    $('diag-res-title').textContent = isZh() ? '体检反馈' : 'Feedback';
+    $('diag-title').textContent = isZh() ? '段落写作诊断' : 'Paragraph Diagnostic';
+    $('diag-res-title').textContent = isZh() ? '诊断结果' : 'Diagnostic Output';
     $('diag-stats').innerHTML = `
       <div class="stat-pill"><div class="k">${isZh() ? '字/词数' : 'Words'}</div><div class="v">${res.words}</div></div>
       <div class="stat-pill"><div class="k">${isZh() ? '句数' : 'Sentences'}</div><div class="v">${res.sentences}</div></div>
@@ -585,7 +587,7 @@
   }
 
   function renderRewrites() {
-    $('rw-heading').textContent = isZh() ? '改前 vs 改后：换个写法舒服多了' : 'Before → After Rewrites';
+    $('rw-heading').textContent = isZh() ? '修订示例：初稿与修改稿对照' : 'Revision Samples: Before & After';
     $('rw-grid').innerHTML = RD.REWRITE_EXAMPLES.map((ex) => `<article class="rewrite-card">
       <div class="meta-row"><span class="badge ee">${isZh() ? ex.tagZh : ex.tagEn}</span></div>
       <div class="rw-box before">${isZh() ? ex.beforeZh : ex.beforeEn}</div>
@@ -623,9 +625,24 @@
     });
   }
 
-  /* ---------------- View 4: Exemplars ---------------- */
+  /* ---------------- View 4: Exemplars, Official Archives & Reflections ---------------- */
+  function selectExSub(sub) {
+    document.querySelectorAll('#ex-subtabs .sub-tab').forEach((x) => x.classList.toggle('active', x.dataset.exsub === sub));
+    document.querySelectorAll('.exsub-pane').forEach((p) => { p.style.display = p.id === `exsub-${sub}` ? 'block' : 'none'; });
+  }
+  document.querySelectorAll('#ex-subtabs .sub-tab').forEach((b) => {
+    b.onclick = () => selectExSub(b.dataset.exsub);
+  });
+
+  const EX_STAGE_META = {
+    framing: { zh: '01 问题界定', en: '01 Framing' },
+    analysis: { zh: '02 分析论证', en: '02 Analysis' },
+    critique: { zh: '03 批判评判', en: '03 Critique' },
+    reflection: { zh: '04 自我反思', en: '04 Reflection' }
+  };
   let activeExCurr = 'ALL';
   let activeExId = EXEMPLARS[0].id;
+  let activeExStage = 'ALL';
   let showNotes = true;
   function getFilteredExemplars() {
     return EXEMPLARS.filter((ex) => activeExCurr === 'ALL' || ex.curriculum === activeExCurr);
@@ -639,16 +656,22 @@
         <span class="badge ${typeBadgeCls(ex.type)}">${ex.type}</span>
         <span class="badge ok" style="margin-left:auto;font-family:var(--mono);">${ex.grade}</span>
       </div>
-      <div style="font-weight:740;font-size:13.3px;">${isZh() ? ex.titleZh : ex.titleEn}</div>
+      <div style="font-weight:700;font-size:13.2px;line-height:1.38;">${isZh() ? ex.titleZh : ex.titleEn}</div>
       <div style="font-size:11.5px;color:var(--muted);">${ex.subject}</div>
     </button>`).join('');
     $('ex-list').querySelectorAll('[data-ex]').forEach((b) => {
-      b.onclick = () => { activeExId = b.dataset.ex; renderExemplarList(); renderExemplarDetail(); };
+      b.onclick = () => { activeExId = b.dataset.ex; activeExStage = 'ALL'; renderExemplarList(); renderExemplarDetail(); };
     });
   }
   function renderExemplarDetail() {
     const ex = EXEMPLARS.find((x) => x.id === activeExId) || EXEMPLARS[0];
     $('ex-detail').classList.toggle('hide-notes', !showNotes);
+    const stageKeys = ['ALL', 'framing', 'analysis', 'critique', 'reflection'];
+    const stageChips = stageKeys.map((sk) => {
+      const lbl = sk === 'ALL' ? (isZh() ? '全部环节' : 'All Stages') : (isZh() ? EX_STAGE_META[sk].zh : EX_STAGE_META[sk].en);
+      return `<button type="button" class="chip ${activeExStage === sk ? 'active' : ''}" data-exst="${sk}" style="height:26px;font-size:11.4px;">${lbl}</button>`;
+    }).join('');
+    const visibleSecs = ex.sections.filter((s) => activeExStage === 'ALL' || s.stage === activeExStage);
     $('ex-detail').innerHTML = `
       <div class="panel-head">
         <div>
@@ -658,20 +681,73 @@
             <span class="badge">${ex.subject}</span>
             <span class="badge ok" style="font-family:var(--mono);">${ex.grade}</span>
           </div>
-          <h3 style="margin:0;font-size:18px;">${isZh() ? ex.titleZh : ex.titleEn}</h3>
+          <h3 style="margin:0;font-family:var(--serif);font-size:19px;">${isZh() ? ex.titleZh : ex.titleEn}</h3>
         </div>
         <button type="button" class="btn sm soft" id="ex-open-wb">${window.ICI18n.t('open_wb')}</button>
       </div>
       <div class="crit-grid">
         ${ex.criteria.map((c) => `<div class="crit-card"><div class="crit-score">${c.s}</div><div class="crit-name">${c.k}</div></div>`).join('')}
       </div>
-      ${ex.sections.map((s) => `<div class="ex-section">
-        <h4>${isZh() ? s.hZh : s.hEn}</h4>
-        <p class="ex-excerpt">${!isZh() && s.bodyEn ? s.bodyEn : s.bodyZh}</p>
-        <div class="ex-note">${!isZh() && s.noteEn ? s.noteEn : s.noteZh}</div>
-      </div>`).join('')}
+      <div class="ex-audit-grid">
+        <div class="ex-audit-box is-strength">
+          <div class="ex-audit-label">${isZh() ? '得分依据' : 'Scoring Strengths'}</div>
+          <div>${isZh() ? ex.strengthsZh : ex.strengthsEn}</div>
+        </div>
+        <div class="ex-audit-box is-gap">
+          <div class="ex-audit-label">${isZh() ? '扣分点与提升空间' : 'Mark-Gap Analysis'}</div>
+          <div>${isZh() ? ex.gapZh : ex.gapEn}</div>
+        </div>
+      </div>
+      <div class="ex-stage-bar">${stageChips}</div>
+      ${visibleSecs.map((s) => {
+        const sm = EX_STAGE_META[s.stage] || { zh: s.stage || '', en: s.stage || '' };
+        return `<div class="ex-section">
+          <h4><span class="ex-stage-tag st-${s.stage || 'framing'}">${isZh() ? sm.zh : sm.en}</span><span>${isZh() ? s.hZh : s.hEn}</span></h4>
+          <blockquote class="ex-excerpt-quote">${!isZh() && s.bodyEn ? s.bodyEn : s.bodyZh}</blockquote>
+          <div class="ex-note">${!isZh() && s.noteEn ? s.noteEn : s.noteZh}</div>
+        </div>`;
+      }).join('')}
     `;
     $('ex-open-wb').onclick = () => openTopicWorkbench(ex);
+    $('ex-detail').querySelectorAll('[data-exst]').forEach((b) => {
+      b.onclick = () => { activeExStage = b.dataset.exst; renderExemplarDetail(); };
+    });
+  }
+  function renderOfficialRepos() {
+    const grid = $('ex-official-grid');
+    if (!grid) return;
+    grid.innerHTML = OFFICIAL_REPOS.map((r) => `<a class="card portal-card" href="${r.url}" target="_blank" rel="noopener noreferrer">
+      <span class="ext-arrow" aria-hidden="true">↗</span>
+      <div class="meta-row">
+        <span class="badge ${currBadgeCls(r.curriculum)}">${r.curriculum}</span>
+        <span class="badge">${r.board}</span>
+      </div>
+      <h3 class="card-title" style="padding-right:18px;">${isZh() ? r.nameZh : r.nameEn}</h3>
+      <div style="font-size:12.8px;color:var(--ink-2);line-height:1.58;">${isZh() ? r.contentsZh : r.contentsEn}</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:auto;padding-top:6px;border-top:1px dashed var(--line);"><strong>${isZh() ? '用法：' : 'Usage: '}</strong>${isZh() ? r.howToUseZh : r.howToUseEn}</div>
+    </a>`).join('');
+  }
+  function renderReflectionCases() {
+    const grid = $('ex-reflect-grid');
+    if (!grid) return;
+    grid.innerHTML = REFLECTION_CASES.map((rc) => `<article class="refl-card">
+      <div class="meta-row">
+        <span class="badge ee">${rc.curriculum}</span>
+        <span class="badge tool">${rc.criterion}</span>
+      </div>
+      <h3 class="card-title">${isZh() ? rc.titleZh : rc.titleEn}</h3>
+      <div class="refl-grid">
+        <div class="refl-box is-weak">
+          <div class="refl-lbl">${isZh() ? '表面复述（低档）' : 'Descriptive (Low Band)'}</div>
+          <div>${isZh() ? rc.weakZh : rc.weakEn}</div>
+        </div>
+        <div class="refl-box is-strong">
+          <div class="refl-lbl">${isZh() ? '分析型反思（高档）' : 'Analytical (High Band)'}</div>
+          <div>${isZh() ? rc.strongZh : rc.strongEn}</div>
+        </div>
+      </div>
+      <div class="refl-diag">${isZh() ? rc.diagnosisZh : rc.diagnosisEn}</div>
+    </article>`).join('');
   }
   document.querySelectorAll('#ex-curr-chips .chip').forEach((c) => {
     c.onclick = () => {
@@ -1255,6 +1331,8 @@
   renderPhraseBank();
   renderExemplarList();
   renderExemplarDetail();
+  renderOfficialRepos();
+  renderReflectionCases();
   renderCodePresets();
   applyCodePreset('regression');
   runCodeInstant();

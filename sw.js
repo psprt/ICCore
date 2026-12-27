@@ -1,4 +1,4 @@
-const CACHE = 'iccore-shell-v2';
+const CACHE = 'iccore-shell-v3';
 const SHELL = [
   './',
   './index.html',
