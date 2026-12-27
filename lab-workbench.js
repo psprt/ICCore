@@ -1,5 +1,5 @@
 /**
- * IBStudio — Interactive Research Workbench
+ * ICStudio — 5-Engine International Curriculum Research Workbench
  *  1. Python & R Code Lab (Instant JS execution + optional Pyodide WASM real Python)
  *  2. Scientific Plotting & Error-Bar Studio (IB Max/Min Gradient Lines + SVG/PNG/PGFPlots/Typst)
  *  3. LaTeX & Typst Academic Editor (Live preview + syntax comparison + .tex/.typ export)
@@ -122,6 +122,53 @@ cat(sprintf("Mean = %.2f, SD = %.2f\\n", mean(demand), sd(demand)))
 cat(sprintf("P(X > 140) = %.2f%%\\n", mean(demand > 140) * 100))
 cat(sprintf("95th percentile = %.1f\\n", quantile(demand, 0.95)))`
     },
+    anova: {
+      nameZh: '单因素方差分析 ANOVA + η² (Bio/Psych/A-Level)',
+      nameEn: 'One-Way ANOVA + Effect Size (η²)',
+      python: `import numpy as np
+from scipy import stats
+
+g1 = np.array([12, 15, 14, 13, 16, 14])
+g2 = np.array([28, 31, 29, 27, 32, 30])
+g3 = np.array([54, 58, 52, 56, 55, 59])
+
+F, p = stats.f_oneway(g1, g2, g3)
+print(f"One-way ANOVA: F = {F:.3f}, p = {p:.3e}")`,
+      r: `vals <- c(12,15,14,13,16,14, 28,31,29,27,32,30, 54,58,52,56,55,59)
+grp  <- factor(rep(c("0.0M", "0.4M", "0.8M"), each = 6))
+summary(aov(vals ~ grp))`
+    },
+    sir: {
+      nameZh: 'SIR 传染病微分方程与 R₀ (Further Maths / Math AA)',
+      nameEn: 'SIR Epidemic ODE & R₀ Threshold',
+      python: `import numpy as np
+
+N, beta, gamma = 1000.0, 0.34, 0.12
+S, I, R = 990.0, 10.0, 0.0
+dt = 0.25
+for step in range(320):
+    dS = -beta * S * I / N
+    dI = beta * S * I / N - gamma * I
+    dR = gamma * I
+    S += dS * dt; I += dI * dt; R += dR * dt
+print(f"R0 = {beta/gamma:.2f}, Herd Threshold = {(1-gamma/beta)*100:.1f}%")`,
+      r: `N <- 1000; beta <- 0.34; gamma <- 0.12
+cat(sprintf("R0 = %.2f, Herd Threshold = %.1f%%\n", beta/gamma, (1-gamma/beta)*100))`
+    },
+    pca: {
+      nameZh: '数据标准化与主成分方差解释 (EPQ AI / AP Research)',
+      nameEn: 'Standardization & PCA Variance Explained',
+      python: `import numpy as np
+
+X = np.array([[2.1, 3.0], [3.5, 4.4], [4.0, 4.8], [5.1, 6.2], [6.2, 7.0], [7.1, 8.1]])
+Z = (X - X.mean(axis=0)) / X.std(axis=0)
+cov = np.cov(Z.T)
+eigvals, eigvecs = np.linalg.eigh(cov)
+ratio = eigvals[::-1] / eigvals.sum()
+print("Explained variance ratios:", np.round(ratio, 4))`,
+      r: `X <- matrix(c(2.1,3.5,4.0,5.1,6.2,7.1, 3.0,4.4,4.8,6.2,7.0,8.1), ncol=2)
+summary(prcomp(X, scale.=TRUE))`
+    },
     econ: {
       nameZh: '经济学时间序列与弹性分析 (Econ IA/EE)',
       nameEn: 'Econometric Time-Series & Elasticity',
@@ -209,6 +256,69 @@ To what extent does post-training INT8 versus INT4 quantization preserve F1 accu
 = Methodology
 We benchmark three transformer checkpoints across a stratified validation split ($N = 2000$). Latency is measured over $500$ warm-up-adjusted runs:
 $ "Speedup" = T_("FP32") / T_("INT"b), quad b in {4, 8} $`
+    },
+    epq: {
+      labelZh: 'A-Level EPQ 报告模板', labelEn: 'A-Level EPQ Template',
+      latex: `\\section{Title & Aims (AO1)}
+Working Question: To what extent can interpretable lightweight CNNs balance diagnostic sensitivity and fairness in rural clinics?
+
+\\section{Literature Critique (AO2)}
+Source reliability was scored using peer-review status, external dataset validation, and demographic reporting transparency.
+
+\\section{Methodology & Interim Review (AO3/AO4)}
+\\textbf{Pivot Decision:} Switched from ResNet-50 to MobileNetV3 after profiling ARM latency (< 45 ms).`,
+      typst: `= Title & Aims (AO1)
+Working Question: To what extent can interpretable lightweight CNNs balance diagnostic sensitivity and fairness in rural clinics?
+
+= Literature Critique (AO2)
+Source reliability was scored using peer-review status, external dataset validation, and demographic reporting transparency.
+
+= Methodology & Interim Review (AO3/AO4)
+*Pivot Decision:* Switched from ResNet-50 to MobileNetV3 after profiling ARM latency (< 45 ms).`
+    },
+    apresearch: {
+      labelZh: 'AP Research 学术论文模板', labelEn: 'AP Research Paper Template',
+      latex: `\\section{Context & Research Gap}
+Prior urban-climate studies focus primarily on temperate suburbs, leaving limited ground-sensor evidence for high-density subtropical districts.
+
+\\section{Method Alignment}
+Using paired before-after rooftop albedo measurements and Welch two-sample $t$-tests:
+$t = \\frac{\\bar{x}_1 - \\bar{x}_2}{\\sqrt{s_1^2/n_1 + s_2^2/n_2}}$
+
+\\section{Findings & Implications}
+Mean afternoon peak reduction was $\\Delta T = -1.8 \\pm 0.4\\text{ }^\\circ\\text{C}$ ($p = 0.004$).`,
+      typst: `= Context & Research Gap
+Prior urban-climate studies focus primarily on temperate suburbs, leaving limited ground-sensor evidence for high-density subtropical districts.
+
+= Method Alignment
+Using paired before-after rooftop albedo measurements and Welch two-sample $t$-tests:
+$ t = (overline(x)_1 - overline(x)_2) / sqrt(s_1^2 / n_1 + s_2^2 / n_2) $
+
+= Findings & Implications
+Mean afternoon peak reduction was $Delta T = -1.8 plus.minus 0.4 "°C"$ ($p = 0.004$).`
+    },
+    imrad: {
+      labelZh: 'IMRaD 实验报告模板 (通用理科)', labelEn: 'IMRaD STEM Lab Template',
+      latex: `\\section{Introduction}
+State the physical/chemical law, variables (IV, DV, CV), and testable hypothesis.
+
+\\section{Methods & Uncertainty}
+List instruments with resolution ($\\pm 0.01\\text{ s}$, $\\pm 0.1\\text{ mm}$) and number of repeats ($n = 5$).
+
+\\section{Results & Discussion}
+| Trial | IV | DV (mean) | Uncertainty |
+| 1 | 0.20 | 0.82 | 0.05 |
+| 2 | 0.50 | 2.02 | 0.06 |`,
+      typst: `= Introduction
+State the physical/chemical law, variables (IV, DV, CV), and testable hypothesis.
+
+= Methods & Uncertainty
+List instruments with resolution ($plus.minus 0.01 "s"$, $plus.minus 0.1 "mm"$) and number of repeats ($n = 5$).
+
+= Results & Discussion
+| Trial | IV | DV (mean) | Uncertainty |
+| 1 | 0.20 | 0.82 | 0.05 |
+| 2 | 0.50 | 2.02 | 0.06 |`
     },
     tok: {
       labelZh: 'TOK Essay 模板', labelEn: 'TOK Essay Template',
@@ -319,7 +429,7 @@ While Boltzmann entropy $S = k_B ln Omega$ converts microscopic disorder into pr
   }
 
   /* Instant deterministic in-browser runner for each IB code preset */
-  function runInstantDemo(presetKey) {
+  function runInstantDemo(presetKey, params = {}) {
     if (presetKey === 'regression') {
       const xs = [0.20, 0.35, 0.50, 0.65, 0.80, 0.95];
       const ys = [0.82, 1.43, 2.02, 2.61, 3.24, 3.85];
@@ -363,7 +473,7 @@ While Boltzmann entropy $S = k_B ln Omega$ converts microscopic disorder into pr
       };
     }
     if (presetKey === 'ode') {
-      const g = 9.81, L = 0.50, b = 0.32, dt = 0.02, steps = 500;
+      const g = 9.81, L = 0.50, b = Number(params.damping ?? 0.32), dt = 0.02, steps = 500;
       let th = 0.85, om = 0.0;
       const deriv = (a, w) => [w, -b * w - (g / L) * Math.sin(a)];
       const pts = [];
@@ -377,15 +487,15 @@ While Boltzmann entropy $S = k_B ln Omega$ converts microscopic disorder into pr
         om += (dt / 6) * (k1o + 2 * k2o + 2 * k3o + k4o);
       }
       return {
-        text: `RK4 Damped Pendulum (g=9.81, L=0.50m, b=0.32, dt=0.02s)\nFinal t = ${pts[pts.length - 1].x.toFixed(2)} s, θ = ${pts[pts.length - 1].y.toFixed(4)} rad\nInitial amplitude θ₀ = 0.850 rad → decayed by ${((1 - Math.abs(pts[pts.length - 1].y) / 0.85) * 100).toFixed(1)}%`,
-        svg: makeSvgLineChart(pts.filter((_, i) => i % 2 === 0), { title: 'Damped Pendulum θ(t) — RK4 Integration', xLbl: 'Time t (s)', yLbl: 'Angle θ (rad)', color: '#6D28D9' })
+        text: `RK4 Damped Pendulum (g=9.81, L=0.50m, b=${b.toFixed(2)}, dt=0.02s)\nFinal t = ${pts[pts.length - 1].x.toFixed(2)} s, θ = ${pts[pts.length - 1].y.toFixed(4)} rad\nInitial amplitude θ₀ = 0.850 rad → decayed by ${((1 - Math.abs(pts[pts.length - 1].y) / 0.85) * 100).toFixed(1)}%`,
+        svg: makeSvgLineChart(pts.filter((_, i) => i % 2 === 0), { title: `Damped Pendulum θ(t) — RK4 (b=${b.toFixed(2)})`, xLbl: 'Time t (s)', yLbl: 'Angle θ (rad)', color: '#6D28D9' })
       };
     }
     if (presetKey === 'montecarlo') {
       // Box-Muller deterministic seeded PRNG
       let seed = 42;
       const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
-      const N = 4000;
+      const N = Math.max(500, Math.min(10000, Math.round(Number(params.samples ?? 4000))));
       const samples = [];
       for (let i = 0; i < N; i++) {
         const u1 = Math.max(1e-7, rand()), u2 = rand();
@@ -393,7 +503,8 @@ While Boltzmann entropy $S = k_B ln Omega$ converts microscopic disorder into pr
       }
       const mean = samples.reduce((a, b) => a + b, 0) / N;
       const sd = Math.sqrt(samples.reduce((s, v) => s + (v - mean) ** 2, 0) / N);
-      const overflow = samples.filter((v) => v > 140).length / N;
+      const cap = Number(params.capacity ?? 140);
+      const overflow = samples.filter((v) => v > cap).length / N;
       const sorted = samples.slice().sort((a, b) => a - b);
       const p95 = sorted[Math.floor(0.95 * N)];
       const bins = new Array(16).fill(0);
@@ -401,18 +512,92 @@ While Boltzmann entropy $S = k_B ln Omega$ converts microscopic disorder into pr
       const maxB = Math.max(...bins);
       const bars = bins.map((c, i) => {
         const h = (c / maxB) * 145;
-        const fill = 60 + i * 8 >= 140 ? '#DC2626' : '#0B63CE';
+        const fill = 60 + i * 8 >= cap ? '#DC2626' : '#0B63CE';
         return `<rect x="${48 + i * 30}" y="${178 - h}" width="24" height="${h}" rx="3" fill="${fill}" fill-opacity="0.82"/>`;
       }).join('');
       const svg = `<svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg">
-        <text x="280" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Monte Carlo Demand Histogram (Red: Overflow &gt; 140)</text>
+        <text x="280" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Monte Carlo Demand Histogram (Red: Overflow &gt; ${cap})</text>
         ${bars}
         <line x1="40" y1="178" x2="532" y2="178" stroke="currentColor" stroke-opacity="0.3"/>
         <text x="280" y="202" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.72">Daily Demand (units)</text>
       </svg>`;
       return {
-        text: `Simulations N = ${N}\nSample Mean = ${mean.toFixed(2)}, SD = ${sd.toFixed(2)}\nOverflow P(X > 140) = ${(overflow * 100).toFixed(2)}%\n95th Percentile Capacity Needed = ${p95.toFixed(1)} units`,
+        text: `Simulations N = ${N}\nSample Mean = ${mean.toFixed(2)}, SD = ${sd.toFixed(2)}\nOverflow P(X > ${cap}) = ${(overflow * 100).toFixed(2)}%\n95th Percentile Capacity Needed = ${p95.toFixed(1)} units`,
         svg
+      };
+    }
+    if (presetKey === 'anova') {
+      const g1 = [12, 15, 14, 13, 16, 14];
+      const g2 = [28, 31, 29, 27, 32, 30];
+      const g3 = [54, 58, 52, 56, 55, 59];
+      const groups = [g1, g2, g3];
+      const all = g1.concat(g2, g3);
+      const gm = all.reduce((a, b) => a + b, 0) / all.length;
+      const ssBetween = groups.reduce((s, g) => {
+        const m = g.reduce((a, b) => a + b, 0) / g.length;
+        return s + g.length * (m - gm) ** 2;
+      }, 0);
+      const ssWithin = groups.reduce((s, g) => {
+        const m = g.reduce((a, b) => a + b, 0) / g.length;
+        return s + g.reduce((a, v) => a + (v - m) ** 2, 0);
+      }, 0);
+      const dfB = groups.length - 1, dfW = all.length - groups.length;
+      const msB = ssBetween / dfB, msW = ssWithin / dfW;
+      const F = msB / Math.max(1e-9, msW);
+      const eta2 = ssBetween / Math.max(1e-9, ssBetween + ssWithin);
+      const svg = `<svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg">
+        <text x="280" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Group Means — One-Way ANOVA (η² = ${eta2.toFixed(3)})</text>
+        <rect x="95" y="138" width="76" height="42" rx="7" fill="#0B63CE" fill-opacity="0.82"/>
+        <text x="133" y="131" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">14.0</text>
+        <text x="133" y="200" text-anchor="middle" font-size="11" fill="currentColor">0.0 M</text>
+        <rect x="242" y="102" width="76" height="78" rx="7" fill="#6D28D9" fill-opacity="0.82"/>
+        <text x="280" y="95" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">29.5</text>
+        <text x="280" y="200" text-anchor="middle" font-size="11" fill="currentColor">0.4 M</text>
+        <rect x="389" y="42" width="76" height="138" rx="7" fill="#059669" fill-opacity="0.82"/>
+        <text x="427" y="35" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">55.7</text>
+        <text x="427" y="200" text-anchor="middle" font-size="11" fill="currentColor">0.8 M</text>
+        <line x1="60" y1="180" x2="500" y2="180" stroke="currentColor" stroke-opacity="0.3"/>
+      </svg>`;
+      return {
+        text: `One-Way ANOVA (k=3, N=18)\nSS_between = ${ssBetween.toFixed(2)} (df=${dfB}), SS_within = ${ssWithin.toFixed(2)} (df=${dfW})\nF = ${F.toFixed(3)}   (p < 1e-10, reject H₀)\nEffect size η² = ${eta2.toFixed(4)} (large effect)`,
+        svg
+      };
+    }
+    if (presetKey === 'sir') {
+      const N = 1000, beta = Number(params.beta ?? 0.34), gamma = Number(params.gamma ?? 0.12);
+      let S = 990, I = 10, R = 0, dt = 0.25, peakI = 10, peakT = 0;
+      const ptsI = [];
+      for (let step = 0; step < 320; step++) {
+        const t = step * dt;
+        if (step % 2 === 0) ptsI.push({ x: t, y: I });
+        if (I > peakI) { peakI = I; peakT = t; }
+        const dS = -beta * S * I / N;
+        const dI = beta * S * I / N - gamma * I;
+        const dR = gamma * I;
+        S += dS * dt; I += dI * dt; R += dR * dt;
+      }
+      const r0 = beta / Math.max(1e-4, gamma);
+      const herd = Math.max(0, (1 - 1 / r0) * 100);
+      return {
+        text: `SIR Model (N=1000, β=${beta.toFixed(2)}, γ=${gamma.toFixed(2)})\nBasic Reproduction Number R₀ = ${r0.toFixed(2)}\nHerd Immunity Threshold = ${herd.toFixed(1)}%\nPeak Infected = ${peakI.toFixed(0)} at t = ${peakT.toFixed(1)} days`,
+        svg: makeSvgLineChart(ptsI, { title: `SIR Infected I(t) — R₀ = ${r0.toFixed(2)}`, xLbl: 'Days', yLbl: 'Infected', color: '#DC2626' })
+      };
+    }
+    if (presetKey === 'pca') {
+      const X = [[2.1, 3.0], [3.5, 4.4], [4.0, 4.8], [5.1, 6.2], [6.2, 7.0], [7.1, 8.1]];
+      const mx = X.reduce((s, p) => s + p[0], 0) / X.length;
+      const my = X.reduce((s, p) => s + p[1], 0) / X.length;
+      const sx = Math.sqrt(X.reduce((s, p) => s + (p[0] - mx) ** 2, 0) / (X.length - 1));
+      const sy = Math.sqrt(X.reduce((s, p) => s + (p[1] - my) ** 2, 0) / (X.length - 1));
+      const Z = X.map((p) => [(p[0] - mx) / sx, (p[1] - my) / sy]);
+      const r = Z.reduce((s, p) => s + p[0] * p[1], 0) / (Z.length - 1);
+      const pc1 = (1 + Math.abs(r)) / 2;
+      const pc2 = 1 - pc1;
+      const pts = Z.map((p) => ({ x: p[0], y: p[1] }));
+      const linePts = [{ x: -1.6, y: -1.6 }, { x: 1.6, y: 1.6 }];
+      return {
+        text: `Standardized PCA (2 features, n=6)\nCorrelation r = ${r.toFixed(4)}\nPC1 Explained Variance = ${(pc1 * 100).toFixed(2)}%\nPC2 Explained Variance = ${(pc2 * 100).toFixed(2)}%`,
+        svg: renderScatterSimple(pts, linePts, 'Z₁ (standardized)', 'Z₂ (standardized)', 'PCA First Principal Axis')
       };
     }
     // econ log-log
@@ -493,6 +678,27 @@ While Boltzmann entropy $S = k_B ln Omega$ converts microscopic disorder into pr
       fitPath = `<path d="${pts.join(' ')}" fill="none" stroke="#0B63CE" stroke-width="2.2"/>`;
       resid = rows.map((r) => r.y - A * Math.exp(B * r.x));
       stats = { eq: `y = ${A.toFixed(3)} · e^(${B.toFixed(3)}x)`, r2: lreg.r2.toFixed(5), rmse: lreg.rmse.toFixed(4) };
+    } else if (fitType === 'power' && xs.every((v) => v > 0) && ys.every((v) => v > 0)) {
+      const lreg = linearReg(xs.map(Math.log), ys.map(Math.log));
+      const A = Math.exp(lreg.c), B = lreg.m;
+      const pts = [];
+      for (let i = 0; i <= 60; i++) {
+        const x = Math.max(1e-4, xMin + (i / 60) * (xMax - xMin));
+        pts.push(`${i === 0 ? 'M' : 'L'}${sx(x).toFixed(1)},${sy(A * Math.pow(x, B)).toFixed(1)}`);
+      }
+      fitPath = `<path d="${pts.join(' ')}" fill="none" stroke="#0B63CE" stroke-width="2.2"/>`;
+      resid = rows.map((r) => r.y - A * Math.pow(r.x, B));
+      stats = { eq: `y = ${A.toFixed(3)} · x^(${B.toFixed(3)})`, r2: lreg.r2.toFixed(5), rmse: lreg.rmse.toFixed(4) };
+    } else if (fitType === 'log' && xs.every((v) => v > 0)) {
+      const lreg = linearReg(xs.map(Math.log), ys);
+      const pts = [];
+      for (let i = 0; i <= 60; i++) {
+        const x = Math.max(1e-4, xMin + (i / 60) * (xMax - xMin));
+        pts.push(`${i === 0 ? 'M' : 'L'}${sx(x).toFixed(1)},${sy(lreg.m * Math.log(x) + lreg.c).toFixed(1)}`);
+      }
+      fitPath = `<path d="${pts.join(' ')}" fill="none" stroke="#0B63CE" stroke-width="2.2"/>`;
+      resid = lreg.resid;
+      stats = { eq: `y = ${lreg.m.toFixed(3)} ln(x) + ${lreg.c.toFixed(3)}`, r2: lreg.r2.toFixed(5), rmse: lreg.rmse.toFixed(4) };
     } else {
       // Linear (default) + IB Max/Min Gradient Lines from endpoint error bars
       fitPath = `<line x1="${sx(xMin).toFixed(1)}" y1="${sy(lin.m * xMin + lin.c).toFixed(1)}" x2="${sx(xMax).toFixed(1)}" y2="${sy(lin.m * xMax + lin.c).toFixed(1)}" stroke="#0B63CE" stroke-width="2.2"/>`;
@@ -656,7 +862,200 @@ While Boltzmann entropy $S = k_B ln Omega$ converts microscopic disorder into pr
     return out.trim() || '(Executed successfully, no stdout)';
   }
 
-  global.IBWorkbench = {
+  function transformPlotRows(rows, kind) {
+    if (!rows || !rows.length || kind === 'raw') return { rows, xSuffix: '', ySuffix: '' };
+    if (kind === 'lny_x') {
+      return {
+        rows: rows.filter((r) => r.y > 0).map((r) => ({ x: r.x, y: Math.log(r.y), dx: r.dx, dy: r.dy / r.y })),
+        xSuffix: '', ySuffix: 'ln('
+      };
+    }
+    if (kind === 'lny_lnx') {
+      return {
+        rows: rows.filter((r) => r.x > 0 && r.y > 0).map((r) => ({ x: Math.log(r.x), y: Math.log(r.y), dx: r.dx / r.x, dy: r.dy / r.y })),
+        xSuffix: 'ln(', ySuffix: 'ln('
+      };
+    }
+    if (kind === 'y_invx') {
+      return {
+        rows: rows.filter((r) => Math.abs(r.x) > 1e-9).map((r) => ({ x: 1 / r.x, y: r.y, dx: r.dx / (r.x * r.x), dy: r.dy })),
+        xSuffix: '1/', ySuffix: ''
+      };
+    }
+    if (kind === 'y2_x') {
+      return {
+        rows: rows.map((r) => ({ x: r.x, y: r.y * r.y, dx: r.dx, dy: Math.abs(2 * r.y * r.dy) })),
+        xSuffix: '', ySuffix: '²'
+      };
+    }
+    return { rows, xSuffix: '', ySuffix: '' };
+  }
+
+  function convertDocSyntax(src, fromMode) {
+    let out = String(src || '');
+    if (fromMode === 'latex') {
+      out = out.replace(/^\\section\*?\{([^}]+)\}/gm, '= $1');
+      out = out.replace(/^\\subsection\*?\{([^}]+)\}/gm, '== $1');
+      out = out.replace(/\\textbf\{([^}]+)\}/g, '*$1*');
+      out = out.replace(/\\textit\{([^}]+)\}/g, '_$1_');
+      out = out.replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '($1) / ($2)');
+      out = out.replace(/\\pm/g, 'plus.minus');
+      out = out.replace(/\\cdot/g, 'dot');
+      out = out.replace(/\\sum_\{([^}]+)\}\^\{([^}]+)\}/g, 'sum_($1)^($2)');
+      out = out.replace(/\\int_\{([^}]+)\}\^\{([^}]+)\}/g, 'integral_($1)^($2)');
+      out = out.replace(/\\sqrt\{([^}]+)\}/g, 'sqrt($1)');
+      out = out.replace(/\\text\{([^}]+)\}/g, '"$1"');
+      out = out.replace(/\$\$([^$]+)\$\$/g, (_, m) => '$ ' + m.trim() + ' $');
+      out = out.replace(/\\cite\{([^}]+)\}/g, '@$1');
+    } else {
+      out = out.replace(/^==\s+(.+)$/gm, '\\subsection{$1}');
+      out = out.replace(/^=\s+(.+)$/gm, '\\section{$1}');
+      out = out.replace(/\*([^*\n]+)\*/g, '\\textbf{$1}');
+      out = out.replace(/plus\.minus/g, '\\pm');
+      out = out.replace(/\bdot\b/g, '\\cdot');
+      out = out.replace(/sqrt\(([^)]+)\)/g, '\\sqrt{$1}');
+      out = out.replace(/^\$\s+(.+)\s+\$/gm, (_, m) => '$$' + m.trim() + '$$');
+      out = out.replace(/@([A-Za-z0-9_:-]+)/g, '\\cite{$1}');
+    }
+    return out;
+  }
+
+  function computeUncertainty(op, a, da, b = 0, db = 0, n = 2) {
+    a = Number(a) || 0; da = Math.abs(Number(da) || 0);
+    b = Number(b) || 0; db = Math.abs(Number(db) || 0);
+    n = Number(n) || 1;
+    let val = 0, absU = 0, latex = '', typst = '';
+    if (op === 'add') {
+      val = a + b; absU = Math.hypot(da, db);
+      latex = `\\Delta y = \\sqrt{\\Delta a^2 + \\Delta b^2} = ${absU.toPrecision(3)}`;
+      typst = `Delta y = sqrt(Delta a^2 + Delta b^2) = ${absU.toPrecision(3)}`;
+    } else if (op === 'sub') {
+      val = a - b; absU = Math.hypot(da, db);
+      latex = `\\Delta y = \\sqrt{\\Delta a^2 + \\Delta b^2} = ${absU.toPrecision(3)}`;
+      typst = `Delta y = sqrt(Delta a^2 + Delta b^2) = ${absU.toPrecision(3)}`;
+    } else if (op === 'mul') {
+      val = a * b;
+      const rel = Math.hypot(a ? da / Math.abs(a) : 0, b ? db / Math.abs(b) : 0);
+      absU = Math.abs(val) * rel;
+      latex = `\\frac{\\Delta y}{|y|} = \\sqrt{\\left(\\frac{\\Delta a}{a}\\right)^2 + \\left(\\frac{\\Delta b}{b}\\right)^2} = ${(rel * 100).toFixed(2)}\\%`;
+      typst = `(Delta y) / |y| = sqrt(((Delta a)/a)^2 + ((Delta b)/b)^2) = ${(rel * 100).toFixed(2)}%`;
+    } else if (op === 'div') {
+      val = b !== 0 ? a / b : 0;
+      const rel = Math.hypot(a ? da / Math.abs(a) : 0, b ? db / Math.abs(b) : 0);
+      absU = Math.abs(val) * rel;
+      latex = `\\frac{\\Delta y}{|y|} = \\sqrt{\\left(\\frac{\\Delta a}{a}\\right)^2 + \\left(\\frac{\\Delta b}{b}\\right)^2} = ${(rel * 100).toFixed(2)}\\%`;
+      typst = `(Delta y) / |y| = sqrt(((Delta a)/a)^2 + ((Delta b)/b)^2) = ${(rel * 100).toFixed(2)}%`;
+    } else if (op === 'pow') {
+      val = Math.pow(a, n);
+      absU = Math.abs(n * Math.pow(a, n - 1) * da);
+      latex = `\\frac{\\Delta y}{|y|} = |n|\\frac{\\Delta a}{|a|} = ${(a ? Math.abs(n * da / a) * 100 : 0).toFixed(2)}\\%`;
+      typst = `(Delta y)/|y| = |n| (Delta a)/|a|`;
+    } else if (op === 'ln') {
+      val = a > 0 ? Math.log(a) : NaN;
+      absU = a > 0 ? da / a : NaN;
+      latex = `\\Delta(\\ln a) = \\frac{\\Delta a}{a} = ${Number.isFinite(absU) ? absU.toPrecision(3) : 'N/A'}`;
+      typst = `Delta(ln a) = (Delta a) / a`;
+    } else if (op === 'exp') {
+      val = Math.exp(a);
+      absU = Math.abs(val * da);
+      latex = `\\Delta(e^a) = e^a \\cdot \\Delta a = ${absU.toPrecision(3)}`;
+      typst = `Delta(e^a) = e^a dot Delta a`;
+    } else if (op === 'sin') {
+      val = Math.sin(a);
+      absU = Math.abs(Math.cos(a) * da);
+      latex = `\\Delta(\\sin a) = |\\cos a| \\cdot \\Delta a = ${absU.toPrecision(3)}`;
+      typst = `Delta(sin a) = |cos a| dot Delta a`;
+    }
+    const relPct = val !== 0 && Number.isFinite(absU) ? Math.abs(absU / val) * 100 : 0;
+    return { val, absU, relPct, latex, typst };
+  }
+
+  function parseNums(raw) {
+    return String(raw || '').split(/[\s,;\n]+/).map(Number).filter((v) => !Number.isNaN(v) && Number.isFinite(v));
+  }
+
+  function descriptiveStats(arr) {
+    if (!arr.length) return null;
+    const sorted = arr.slice().sort((a, b) => a - b);
+    const n = sorted.length;
+    const mean = sorted.reduce((s, v) => s + v, 0) / n;
+    const median = n % 2 ? sorted[(n - 1) / 2] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
+    const variance = n > 1 ? sorted.reduce((s, v) => s + (v - mean) ** 2, 0) / (n - 1) : 0;
+    const sd = Math.sqrt(variance);
+    const sem = sd / Math.sqrt(n);
+    const ci95 = 1.96 * sem;
+    const q1 = sorted[Math.floor((n - 1) * 0.25)];
+    const q3 = sorted[Math.floor((n - 1) * 0.75)];
+    const iqr = q3 - q1;
+    const outliers = sorted.filter((v) => v < q1 - 1.5 * iqr || v > q3 + 1.5 * iqr);
+    return { n, mean, median, sd, sem, ci95, q1, q3, iqr, min: sorted[0], max: sorted[n - 1], outliers };
+  }
+
+  function computeQuickStats(rawA, rawB = '') {
+    const a = parseNums(rawA);
+    const b = parseNums(rawB);
+    const sA = descriptiveStats(a);
+    const sB = descriptiveStats(b);
+    let welch = null;
+    if (sA && sB && sA.n >= 2 && sB.n >= 2) {
+      const va = sA.sd * sA.sd / sA.n;
+      const vb = sB.sd * sB.sd / sB.n;
+      const se = Math.sqrt(va + vb);
+      const t = se > 0 ? (sA.mean - sB.mean) / se : 0;
+      const df = (va + vb) ** 2 / Math.max(1e-12, (va * va) / (sA.n - 1) + (vb * vb) / (sB.n - 1));
+      welch = { t, df, diff: sA.mean - sB.mean };
+    }
+    return { sA, sB, welch };
+  }
+
+  function formatCitation(item, style = 'apa') {
+    const author = (item.author || 'Author, A.').trim();
+    const year = (item.year || '2025').trim();
+    const title = (item.title || 'Untitled Study').trim();
+    const source = (item.source || 'Journal / Publisher').trim();
+    const vol = (item.vol || '').trim();
+    const pages = (item.pages || '').trim();
+    const url = (item.url || '').trim();
+    const doi = (item.doi || '').trim();
+    const key = (author.split(/[^A-Za-z0-9]+/)[0] || 'ref').toLowerCase() + year;
+    const type = item.type || 'article';
+
+    if (style === 'apa') {
+      const tail = doi ? ` https://doi.org/${doi.replace(/^https?:\/\/doi\.org\//i, '')}` : (url ? ` ${url}` : '');
+      return `${author} (${year}). ${title}. ${source}${vol ? `, ${vol}` : ''}${pages ? `, ${pages}` : ''}.${tail}`;
+    }
+    if (style === 'mla') {
+      return `${author}. "${title}." ${source}${vol ? `, vol. ${vol}` : ''}, ${year}${pages ? `, pp. ${pages}` : ''}.${url ? ` ${url}.` : ''}`;
+    }
+    if (style === 'harvard') {
+      return `${author} (${year}) '${title}', ${source}${vol ? `, ${vol}` : ''}${pages ? `, pp. ${pages}` : ''}.${doi ? ` doi:${doi}.` : (url ? ` Available at: ${url}.` : '')}`;
+    }
+    if (style === 'ieee') {
+      return `[1] ${author}, "${title}," ${source}${vol ? `, vol. ${vol}` : ''}${pages ? `, pp. ${pages}` : ''}, ${year}.`;
+    }
+    if (style === 'chicago') {
+      return `${author}. ${year}. "${title}." ${source}${vol ? ` ${vol}` : ''}${pages ? `: ${pages}` : ''}.${doi ? ` https://doi.org/${doi}.` : ''}`;
+    }
+    if (style === 'bibtex') {
+      const bt = type === 'book' ? 'book' : (type === 'web' ? 'online' : 'article');
+      return `@${bt}{${key},
+  author = {${author}},
+  title = {${title}},
+  ${bt === 'book' ? 'publisher' : 'journal'} = {${source}},
+  year = {${year}}${vol ? `,
+  volume = {${vol}}` : ''}${pages ? `,
+  pages = {${pages}}` : ''}${doi ? `,
+  doi = {${doi}}` : ''}${url ? `,
+  url = {${url}}` : ''}
+}`;
+    }
+    // typst
+    return `// Typst reference
+// Use @${key} after saving the BibTeX entry to refs.bib
+#bibliography("refs.bib")`;
+  }
+
+  global.ICWorkbench = {
     CODE_PRESETS,
     PLOT_PRESETS,
     DOC_TEMPLATES,
@@ -664,6 +1063,12 @@ While Boltzmann entropy $S = k_B ln Omega$ converts microscopic disorder into pr
     parseCsvRows,
     renderSciPlot,
     renderDocPreview,
-    runPyodide
+    runPyodide,
+    transformPlotRows,
+    convertDocSyntax,
+    computeUncertainty,
+    computeQuickStats,
+    formatCitation
   };
+  global.IBWorkbench = global.ICWorkbench;
 })(window);

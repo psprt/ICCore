@@ -429,3 +429,45 @@ table.ib-table code { font-family: var(--mono); font-size: 11.8px; background: v
   body { background: #FFFFFF; color: #000000; }
   .preview-doc { border: none; max-height: none; padding: 0; }
 }
+
+/* ICStudio Multi-Curriculum Badges & 5-Engine Workbench Polish */
+.badge.ib { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.badge.al, .badge.a-level, .badge.epq { background: var(--accent-2-soft); color: var(--accent-2); border-color: transparent; }
+.badge.ap { background: rgba(234, 88, 12, 0.12); color: #C2410C; border-color: transparent; }
+html[data-theme="dark"] .badge.ap { color: #FB923C; background: rgba(251, 146, 60, 0.16); }
+.badge.igcse, .badge.myp { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+
+.param-bar {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px;
+  padding: 10px 12px; border-radius: 11px; background: var(--surface); border: 1px solid var(--line);
+}
+.quick-insert-bar {
+  display: flex; flex-wrap: wrap; gap: 5px;
+}
+.quick-insert-bar .btn { height: 26px; padding: 0 8px; font-size: 11.5px; font-family: var(--mono); }
+.lin-bar { display: flex; flex-wrap: wrap; gap: 5px; }
+.lin-bar .chip { height: 26px; padding: 0 9px; font-size: 11.5px; }
+.progress-track {
+  width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden;
+}
+.progress-fill {
+  height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.2s ease;
+}
+.cite-item {
+  border: 1px solid var(--line); border-radius: 11px; padding: 10px 12px; background: var(--surface);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.cite-text { font-size: 12.6px; color: var(--ink); line-height: 1.5; word-break: break-word; }
+.sample-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.sample-row .chip { height: 26px; padding: 0 9px; font-size: 11.5px; }
+.tl-chk { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+.tl-done td { opacity: 0.55; text-decoration: line-through; }
+.conv-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;
+}
+.conv-card {
+  border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; background: var(--surface);
+}
+.conv-card .k { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.conv-card .v { font-family: var(--mono); font-size: 19px; font-weight: 820; color: var(--ink); margin-top: 2px; }
+.conv-card .sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }

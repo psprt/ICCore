@@ -1,5 +1,5 @@
 /**
- * IBStudio — 10 Annotated High-Scoring Exemplar Walkthroughs
+ * ICStudio — 14 Annotated Cross-Curriculum High-Scoring Exemplars
  * SPDX-License-Identifier: MIT
  */
 (function (global) {
@@ -7,7 +7,7 @@
 
   const EXEMPLARS = [
     {
-      id: 'ex-math-aa-hl', type: 'IA', subject: 'Math AA HL', grade: '19 / 20 (7)',
+      id: 'ex-math-aa-hl', curriculum: 'IB', type: 'IA', subject: 'Math AA HL', grade: '19 / 20 (7)',
       titleZh: '基于傅里叶级数量化不同乐器音色与谐波衰减',
       titleEn: 'Quantifying Musical Timbre via Fourier Series & Harmonic Decay',
       wbTab: 'code', wbPreset: 'ode',
@@ -35,7 +35,7 @@
       ]
     },
     {
-      id: 'ex-math-ai-sl', type: 'IA', subject: 'Math AI SL', grade: '18 / 20 (7)',
+      id: 'ex-math-ai-sl', curriculum: 'IB', type: 'IA', subject: 'Math AI SL', grade: '18 / 20 (7)',
       titleZh: '校园咖啡因摄入与视觉反应时间的非线性回归比较',
       titleEn: 'Caffeine Intake vs. Visual Reaction Time: Nonlinear Model Selection',
       wbTab: 'code', wbPreset: 'chisquare',
@@ -58,7 +58,7 @@
       ]
     },
     {
-      id: 'ex-phys-hl', type: 'IA', subject: 'Physics HL', grade: '23 / 24 (7)',
+      id: 'ex-phys-hl', curriculum: 'IB', type: 'IA', subject: 'Physics HL', grade: '23 / 24 (7)',
       titleZh: '铝板厚度对磁铁单摆涡流阻尼系数 γ 的定量研究',
       titleEn: 'Aluminium Thickness and Eddy-Current Damping Constant γ',
       wbTab: 'plot', wbPreset: 'damped',
@@ -80,7 +80,7 @@
       ]
     },
     {
-      id: 'ex-chem-hl', type: 'IA', subject: 'Chemistry HL', grade: '22 / 24 (7)',
+      id: 'ex-chem-hl', curriculum: 'IB', type: 'IA', subject: 'Chemistry HL', grade: '22 / 24 (7)',
       titleZh: '分光光度法测结晶紫碱解反应活化能（Arrhenius 分析）',
       titleEn: 'Activation Energy of Crystal Violet Hydrolysis via Arrhenius Plot',
       wbTab: 'plot', wbPreset: 'arrhenius',
@@ -102,7 +102,7 @@
       ]
     },
     {
-      id: 'ex-bio-hl', type: 'IA', subject: 'Biology HL', grade: '22 / 24 (7)',
+      id: 'ex-bio-hl', curriculum: 'IB', type: 'IA', subject: 'Biology HL', grade: '22 / 24 (7)',
       titleZh: '缓冲液 pH 对过氧化氢酶表观 Km 与 Vmax 的影响',
       titleEn: 'Effect of Buffer pH on Apparent Km and Vmax of Potato Catalase',
       wbTab: 'plot', wbPreset: 'enzyme',
@@ -119,7 +119,7 @@
       ]
     },
     {
-      id: 'ex-econ-hl', type: 'IA', subject: 'Economics HL', grade: '14 / 14 (7)',
+      id: 'ex-econ-hl', curriculum: 'IB', type: 'IA', subject: 'Economics HL', grade: '14 / 14 (7)',
       titleZh: '航空生态税上调：外部性纠正与需求价格弹性评估',
       titleEn: 'Aviation Eco-Tax Commentary: Externalities & Equity',
       wbTab: 'plot', wbPreset: 'demand',
@@ -137,7 +137,7 @@
       ]
     },
     {
-      id: 'ex-cs-hl', type: 'IA', subject: 'Computer Science', grade: '31 / 34 (7)',
+      id: 'ex-cs-hl', curriculum: 'IB', type: 'IA', subject: 'Computer Science', grade: '31 / 34 (7)',
       titleZh: '校园食堂高峰期客流预测与窗口排班工具',
       titleEn: 'Campus Canteen Queue Forecasting Web Application',
       wbTab: 'code', wbPreset: 'montecarlo',
@@ -155,7 +155,7 @@
       ]
     },
     {
-      id: 'ex-ee-phys', type: 'EE', subject: 'Physics EE', grade: '31 / 34 (A)',
+      id: 'ex-ee-phys', curriculum: 'IB', type: 'EE', subject: 'Physics EE', grade: '31 / 34 (A)',
       titleZh: '双摆混沌运动的最大李雅普诺夫指数：实验追踪与 RK4 模拟',
       titleEn: 'Maximal Lyapunov Exponent of a Double Pendulum: Experiment vs. RK4',
       wbTab: 'code', wbPreset: 'ode',
@@ -173,7 +173,7 @@
       ]
     },
     {
-      id: 'ex-ee-econ', type: 'EE', subject: 'Economics EE', grade: '29 / 34 (A)',
+      id: 'ex-ee-econ', curriculum: 'IB', type: 'EE', subject: 'Economics EE', grade: '29 / 34 (A)',
       titleZh: '城市最低工资上调对餐饮业定价与雇佣的实证传导',
       titleEn: 'Empirical Pass-Through of Municipal Minimum-Wage Increases',
       wbTab: 'code', wbPreset: 'econ',
@@ -191,7 +191,7 @@
       ]
     },
     {
-      id: 'ex-tok-essay', type: 'TOK Essay', subject: 'TOK Essay', grade: '9 / 10 (A)',
+      id: 'ex-tok-essay', curriculum: 'IB', type: 'TOK Essay', subject: 'TOK Essay', grade: '9 / 10 (A)',
       titleZh: '定量化是否会遮蔽真相？自然科学与艺术的认知边界',
       titleEn: 'Quantification vs. Insight in Natural Sciences and The Arts',
       wbTab: 'doc', wbPreset: 'tok',
@@ -212,7 +212,99 @@
         }
       ]
     }
+,
+    {
+      id: 'ex-epq-ai', curriculum: 'A-Level', type: 'EPQ', subject: 'EPQ Dissertation', grade: '48 / 50 (A*)',
+      titleZh: '可解释深度学习在基层糖尿病视网膜病变筛查中的公平性研究',
+      titleEn: 'Explainable Deep Learning Fairness in Retinopathy Screening',
+      wbTab: 'code', wbPreset: 'pca',
+      criteria: [
+        { k: 'AO1 Manage', s: '10/10' }, { k: 'AO2 Resources', s: '10/10' },
+        { k: 'AO3 Develop', s: '19/20' }, { k: 'AO4 Review', s: '9/10' }
+      ],
+      sections: [
+        {
+          hZh: '1. 选题聚焦与文献评估矩阵', hEn: '1. Focused Question & Source Critique',
+          bodyZh: '将宽泛的“AI 看病”收敛至农村诊所可部署的轻量 CNN 筛查，对比 18 篇同行评审医学文献中的敏感度、特异度与肤色亚组偏差数据。',
+          bodyEn: 'Narrowed broad "AI in healthcare" into clinic-deployable lightweight CNNs, critiquing 18 peer-reviewed papers on sensitivity, specificity, and demographic parity.',
+          noteZh: '考官批注：AO2 满分关键在于对来源局限性（训练集医院集中、缺少外部验证）的交叉对比，而非简单罗列引用。',
+          noteEn: 'Examiner Note: Full AO2 marks require cross-evaluating source limitations (e.g., single-hospital bias) rather than summarizing studies sequentially.'
+        },
+        {
+          hZh: '2. 过程日志（Production Log）与反思', hEn: '2. Production Log & Mid-Project Pivot',
+          bodyZh: '中期发现高分辨率模型无法在低端平板运行，在 Production Log 中完整记录从 ResNet-50 转向 MobileNetV3 + Grad-CAM 的量化权衡与原因。',
+          bodyEn: 'Logged the mid-project pivot from ResNet-50 to MobileNetV3 + Grad-CAM after profiling mobile latency, justifying each decision with evidence.',
+          noteZh: '考官批注：EPQ 评估的是“研究旅程”而非仅终稿。透明展示迭代理由直接拉满 AO1 与 AO4。',
+          noteEn: 'Examiner Note: EPQ rewards transparent decision-making across the research journey, securing top AO1 and AO4 marks.'
+        }
+      ]
+    },
+    {
+      id: 'ex-ap-research', curriculum: 'AP', type: 'AP Research', subject: 'AP Research', grade: '5 / 5',
+      titleZh: '高密度城区冷屋面反照率对微气候热岛效应的定量缓解',
+      titleEn: 'Cool-Roof Albedo Mitigation of Urban Heat Islands',
+      wbTab: 'doc', wbPreset: 'apresearch',
+      criteria: [
+        { k: 'Understand & Analyze', s: 'High' }, { k: 'Synthesize', s: 'High' },
+        { k: 'Method Alignment', s: 'High' }, { k: 'Academic Form', s: 'High' }
+      ],
+      sections: [
+        {
+          hZh: '1. 文献空白（Research Gap）定位', hEn: '1. Establishing the Research Gap',
+          bodyZh: '指出既有城市气象研究多聚焦温带郊区模拟，而对亚热带高密度混杂屋顶街区的实测传感器数据存在显著缺口。',
+          bodyEn: 'Identified that prior urban-climate models skew toward temperate suburbs, leaving a clear gap in ground-sensor evidence for dense subtropical blocks.',
+          noteZh: '考官批注：AP Research 5 分论文必须在导论末尾用一句清晰陈述点明本研究填补了哪一具体缺口。',
+          noteEn: 'Examiner Note: Top AP Research papers articulate a precise, evidence-backed gap statement linking directly to their method choice.'
+        },
+        {
+          hZh: '2. 统计显著性与局限性讨论', hEn: '2. Statistical Rigor & Limitations',
+          bodyZh: '采用成对前后对照设计与 Welch t 检验，发现高反照率屋面使午后峰值温度平均下降 1.8 °C (p = 0.004)，同时坦诚报告风速波动混杂因素。',
+          bodyEn: 'Applied matched before-after sensor pairs with Welch t-tests showing −1.8 °C peak drop (p = 0.004), explicitly evaluating wind-speed confounding.',
+          noteZh: '考官批注：将统计结果与建筑能效政策建议精准挂钩，兼顾科学严谨性与现实影响。',
+          noteEn: 'Examiner Note: Connecting empirical findings to actionable policy while bounding generalizability elevates scholarly credibility.'
+        }
+      ]
+    },
+    {
+      id: 'ex-ap-seminar', curriculum: 'AP', type: 'AP Seminar', subject: 'AP Seminar IWA', grade: 'High Band',
+      titleZh: '医疗分诊算法偏差：多视角综合与可执行治理方案',
+      titleEn: 'Algorithmic Bias in Healthcare Triage: Synthesis & Solution',
+      wbTab: 'cite', wbPreset: 'tok',
+      criteria: [
+        { k: 'Understand Context', s: 'High' }, { k: 'Perspective Synthesis', s: 'High' },
+        { k: 'Evidence Quality', s: 'High' }, { k: 'Solution Feasibility', s: 'High' }
+      ],
+      sections: [
+        {
+          hZh: '1. 多视角透镜对话', hEn: '1. Multi-Lens Dialogue',
+          bodyZh: '将医学伦理、卫生经济学与监管法学三个视角编织在同一论证主线中，指出“历史支出代理变量”会系统性低估弱势群体重症风险。',
+          bodyEn: 'Wove clinical ethics, health economics, and regulatory law into a single cohesive argument exposing proxy-spending bias.',
+          noteZh: '考官批注：避免分段堆砌视角；让不同作者的观点在同一段落中彼此回应与制约。',
+          noteEn: 'Examiner Note: True synthesis puts multiple lenses in direct conversation inside paragraphs rather than isolating them.'
+        }
+      ]
+    },
+    {
+      id: 'ex-myp-pp', curriculum: 'IGCSE', type: 'MYP Project', subject: 'MYP Personal Project', grade: '7 / 7',
+      titleZh: '开源盲文闪卡触觉教具与 Web 语音辅助应用',
+      titleEn: 'Open-Source Braille Flashcard Hardware & Web Audio Trainer',
+      wbTab: 'doc', wbPreset: 'imrad',
+      criteria: [
+        { k: 'A Planning', s: '8/8' }, { k: 'B Applying Skills', s: '8/8' },
+        { k: 'C Reflecting', s: '8/8' }
+      ],
+      sections: [
+        {
+          hZh: '1. 双目标设定与成功标准', hEn: '1. Learning & Product Goals',
+          bodyZh: '明确区分“掌握无障碍软硬件设计原则”（Learning Goal）与“交付 26 枚 3D 打印盲文字块及伴随网页”（Product Goal），并附社区视障协会测试表。',
+          bodyEn: 'Clearly separated Learning Goal (inclusive engineering) from Product Goal (26 3D-printed tiles + web audio app) with user-test rubrics.',
+          noteZh: '考官批注：MYP 7 分报告必须给出具体时间线、ATL 技能应用实例与真实测试数据。',
+          noteEn: 'Examiner Note: Level 7 MYP reports link concrete ATL skill evidence directly to measured product-testing outcomes.'
+        }
+      ]
+    }
   ];
 
-  global.IBExemplarsData = { EXEMPLARS };
+  global.ICExemplarsData = { EXEMPLARS };
+  global.IBExemplarsData = global.ICExemplarsData;
 })(window);

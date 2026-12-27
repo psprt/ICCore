@@ -1,15 +1,28 @@
 /**
- * IBStudio — Application Controller
+ * ICStudio — International Curriculum Studio Controller
  * SPDX-License-Identifier: MIT
  */
 (function () {
   'use strict';
 
   const $ = (id) => document.getElementById(id);
-  const { TOPICS, TOK_PROMPTS, TOK_CONCEPTS, TOK_AOKS } = window.IBTopicsData;
-  const { EXEMPLARS } = window.IBExemplarsData;
-  const WB = window.IBWorkbench;
-  const isZh = () => window.IBI18n.getLang() !== 'en';
+  const { TOPICS, TOK_PROMPTS, TOK_CONCEPTS, TOK_AOKS, TOK_MATRIX_QUESTIONS } = window.ICTopicsData;
+  const { EXEMPLARS } = window.ICExemplarsData;
+  const WB = window.ICWorkbench;
+  const isZh = () => window.ICI18n.getLang() !== 'en';
+
+  const currBadgeCls = (c) => {
+    const s = String(c || '').toLowerCase();
+    if (s.includes('a-level') || s === 'epq') return 'al';
+    if (s === 'ap') return 'ap';
+    if (s === 'igcse' || s === 'myp') return 'igcse';
+    return 'ib';
+  };
+  const typeBadgeCls = (t) => {
+    if (t === 'EE' || t === 'EPQ') return 'ee';
+    if (String(t).startsWith('TOK') || t === 'AP Seminar') return 'tok';
+    return 'ia';
+  };
 
   let toastTimer = 0;
   const toast = (msg) => {
@@ -25,7 +38,7 @@
     setTimeout(() => URL.revokeObjectURL(u), 4000);
   };
 
-  /* ---------------- Primary View Navigation ---------------- */
+  /* ---------------- Primary Navigation ---------------- */
   let activeView = 'topics';
   function switchView(v) {
     activeView = v;
@@ -43,11 +56,12 @@
     const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
     $('meta-theme').setAttribute('content', next === 'dark' ? '#0C0F16' : '#F8F7F4');
-    try { localStorage.setItem('ibstudio_theme', next); } catch (_) {}
+    try { localStorage.setItem('icstudio_theme', next); } catch (_) {}
   };
   $('btn-lang').onclick = () => {
-    window.IBI18n.setLang(isZh() ? 'en' : 'zh');
+    window.ICI18n.setLang(isZh() ? 'en' : 'zh');
     renderTopics();
+    evaluateRq();
     renderPrompts();
     renderTokMatrix();
     renderExemplarList();
@@ -56,10 +70,12 @@
     renderPlotPresets();
     renderRubricPredict();
     renderCoreMatrix();
+    renderGradeConverter();
+    renderTimeline();
   };
 
-  /* ---------------- View 1: Topics Subtabs ---------------- */
-  let topicType = 'ALL';
+  /* ---------------- View 1: Topics Explorer ---------------- */
+  let topicCurr = 'ALL';
   document.querySelectorAll('#topic-subtabs .sub-tab').forEach((b) => {
     b.onclick = () => {
       document.querySelectorAll('#topic-subtabs .sub-tab').forEach((x) => x.classList.toggle('active', x === b));
@@ -69,25 +85,30 @@
 
   function openTopicWorkbench(topic) {
     switchView('workbench');
-    selectWbTab(topic.wbTab || 'code');
-    if (topic.wbTab === 'plot' && WB.PLOT_PRESETS[topic.wbPreset]) {
+    const tab = topic.wbTab || 'code';
+    selectWbTab(tab);
+    if (tab === 'plot' && WB.PLOT_PRESETS[topic.wbPreset]) {
       $('plot-preset-sel').value = topic.wbPreset;
       applyPlotPreset(topic.wbPreset);
-    } else if (topic.wbTab === 'doc' && WB.DOC_TEMPLATES[topic.wbPreset]) {
+    } else if (tab === 'doc' && WB.DOC_TEMPLATES[topic.wbPreset]) {
       $('doc-tpl-sel').value = topic.wbPreset;
       applyDocTemplate(topic.wbPreset);
-    } else if (WB.CODE_PRESETS[topic.wbPreset]) {
+    } else if (tab === 'code' && WB.CODE_PRESETS[topic.wbPreset]) {
       $('code-preset-sel').value = topic.wbPreset;
       applyCodePreset(topic.wbPreset);
       runCodeInstant();
+    } else if (tab === 'uncert') {
+      refreshUncert();
+      refreshStats();
+    } else if (tab === 'cite') {
+      refreshCitePreview();
     }
   }
 
   let modalTopic = null;
   function openTopicModal(tp) {
     modalTopic = tp;
-    const typeCls = tp.type === 'EE' ? 'ee' : (tp.type.startsWith('TOK') ? 'tok' : 'ia');
-    $('mt-badges').innerHTML = `<span class="badge ${typeCls}">${tp.type}</span><span class="badge">${tp.subject}</span><span class="badge">${tp.limit}</span>`;
+    $('mt-badges').innerHTML = `<span class="badge ${currBadgeCls(tp.curriculum)}">${tp.curriculum}</span><span class="badge ${typeBadgeCls(tp.type)}">${tp.type}</span><span class="badge">${tp.subject}</span><span class="badge">${tp.limit}</span>`;
     $('mt-title').textContent = isZh() ? tp.titleZh : tp.titleEn;
     $('mt-rq').textContent = isZh() ? tp.rqZh : tp.rqEn;
     $('mt-crit').textContent = tp.criteriaZh.join(' · ');
@@ -103,63 +124,72 @@
 
   function renderTopics() {
     const q = ($('topic-search').value || '').trim().toLowerCase();
-    const grp = $('topic-group-sel').value;
+    const tpType = $('topic-type-sel').value;
     const list = TOPICS.filter((tp) => {
-      if (topicType !== 'ALL' && tp.type !== topicType) return false;
-      if (grp !== 'ALL' && tp.group !== grp) return false;
+      if (topicCurr !== 'ALL' && tp.curriculum !== topicCurr) return false;
+      if (tpType !== 'ALL' && tp.type !== tpType) return false;
       if (q) {
-        const blob = `${tp.titleZh} ${tp.titleEn} ${tp.subject} ${tp.rqZh} ${tp.rqEn} ${tp.tools.join(' ')}`.toLowerCase();
+        const blob = `${tp.curriculum} ${tp.type} ${tp.titleZh} ${tp.titleEn} ${tp.subject} ${tp.rqZh} ${tp.rqEn} ${tp.tools.join(' ')}`.toLowerCase();
         if (!blob.includes(q)) return false;
       }
       return true;
     });
     $('topic-count').textContent = `${list.length} / ${TOPICS.length} items`;
     const grid = $('topics-grid');
-    grid.innerHTML = list.map((tp) => {
-      const typeCls = tp.type === 'EE' ? 'ee' : (tp.type.startsWith('TOK') ? 'tok' : 'ia');
-      return `<article class="card">
-        <div class="meta-row">
-          <span class="badge ${typeCls}">${tp.type}</span>
-          <span class="badge">${tp.subject}</span>
-          <span class="badge" style="margin-left:auto;font-family:var(--mono);">${tp.limit}</span>
-        </div>
-        <h3 class="card-title">${isZh() ? tp.titleZh : tp.titleEn}</h3>
-        <div class="card-rq">${isZh() ? tp.rqZh : tp.rqEn}</div>
-        <div class="meta-row">${tp.tools.map((tl) => `<span class="badge tool">${tl}</span>`).join('')}</div>
-        <div class="card-foot">
-          <button type="button" class="btn sm" data-detail="${tp.id}">${window.IBI18n.t('view_detail')}</button>
-          <button type="button" class="btn sm soft" data-wb="${tp.id}">${window.IBI18n.t('open_wb')}</button>
-        </div>
-      </article>`;
-    }).join('');
-    grid.querySelectorAll('[data-detail]').forEach((b) => {
-      b.onclick = () => openTopicModal(TOPICS.find((x) => x.id === b.dataset.detail));
-    });
-    grid.querySelectorAll('[data-wb]').forEach((b) => {
-      b.onclick = () => openTopicWorkbench(TOPICS.find((x) => x.id === b.dataset.wb));
-    });
+    grid.innerHTML = list.map((tp) => `<article class="card">
+      <div class="meta-row">
+        <span class="badge ${currBadgeCls(tp.curriculum)}">${tp.curriculum}</span>
+        <span class="badge ${typeBadgeCls(tp.type)}">${tp.type}</span>
+        <span class="badge" style="margin-left:auto;font-family:var(--mono);">${tp.limit}</span>
+      </div>
+      <div style="font-size:11.5px;font-weight:700;color:var(--muted);">${tp.subject}</div>
+      <h3 class="card-title">${isZh() ? tp.titleZh : tp.titleEn}</h3>
+      <div class="card-rq">${isZh() ? tp.rqZh : tp.rqEn}</div>
+      <div class="meta-row">${tp.tools.map((tl) => `<span class="badge tool">${tl}</span>`).join('')}</div>
+      <div class="card-foot">
+        <button type="button" class="btn sm" data-detail="${tp.id}">${window.ICI18n.t('view_detail')}</button>
+        <button type="button" class="btn sm soft" data-wb="${tp.id}">${window.ICI18n.t('open_wb')}</button>
+      </div>
+    </article>`).join('');
+    grid.querySelectorAll('[data-detail]').forEach((b) => { b.onclick = () => openTopicModal(TOPICS.find((x) => x.id === b.dataset.detail)); });
+    grid.querySelectorAll('[data-wb]').forEach((b) => { b.onclick = () => openTopicWorkbench(TOPICS.find((x) => x.id === b.dataset.wb)); });
   }
   $('topic-search').oninput = renderTopics;
-  $('topic-group-sel').onchange = renderTopics;
-  document.querySelectorAll('#topic-type-chips .chip').forEach((c) => {
+  $('topic-type-sel').onchange = renderTopics;
+  document.querySelectorAll('#topic-curr-chips .chip').forEach((c) => {
     c.onclick = () => {
-      topicType = c.dataset.type;
-      document.querySelectorAll('#topic-type-chips .chip').forEach((x) => x.classList.toggle('active', x === c));
+      topicCurr = c.dataset.curr;
+      document.querySelectorAll('#topic-curr-chips .chip').forEach((x) => x.classList.toggle('active', x === c));
       renderTopics();
     };
   });
 
   /* RQ Feasibility Evaluator */
+  const RQ_SAMPLES = {
+    phys: { type: 'IB IA', subject: 'Physics HL', rq: 'How does aluminium plate thickness (1.0–8.0 mm) affect the exponential damping constant γ of a swinging neodymium magnet pendulum?' },
+    epq: { type: 'A-Level EPQ', subject: 'AI & Medicine', rq: 'To what extent can Grad-CAM-enhanced lightweight CNNs balance sensitivity and demographic fairness across skin-tone groups in 2020–2025 clinical datasets?' },
+    ap: { type: 'AP Research', subject: 'Environmental Science', rq: 'To what extent do high-albedo cool roofs (SRI > 82) reduce afternoon 2m air temperatures across high-density subtropical city blocks?' }
+  };
+  document.querySelectorAll('#ev-samples [data-sample]').forEach((btn) => {
+    btn.onclick = () => {
+      const s = RQ_SAMPLES[btn.dataset.sample];
+      if (!s) return;
+      $('ev-type').value = s.type;
+      $('ev-subject').value = s.subject;
+      $('ev-rq').value = s.rq;
+      evaluateRq();
+    };
+  });
   function evaluateRq() {
     const rq = ($('ev-rq').value || '').trim();
     const type = $('ev-type').value;
     const words = rq ? rq.split(/\s+/).length : 0;
     const checks = [
       { ok: rq.endsWith('?') || rq.endsWith('？'), msg: isZh() ? '以明确的疑问句结尾（符合 RQ 规范）' : 'Ends with a clear question mark' },
-      { ok: /to what extent|how does|how accurately|compare|effect of|在多大程度上|如何影响|差异/.test(rq.toLowerCase()), msg: isZh() ? '包含 IB 高阶分析指令词（How / To what extent）' : 'Contains analytical IB command phrasing' },
-      { ok: /\d/.test(rq) || type === 'TOK', msg: isZh() ? (type === 'TOK' ? 'TOK 无需硬性数值范围' : '包含具体量化范围或参数区间（防题目过大）') : 'Defines a bounded quantitative scope' },
-      { ok: (rq.length >= 20 && words <= 40), msg: isZh() ? `长度适中（当前 ${words} 词 / ${rq.length} 字符，建议精炼聚焦）` : `Balanced length (${words} words)` },
-      { ok: !/\b(everything|always|best|why is|最好|所有|一切)\b/i.test(rq), msg: isZh() ? '未出现过度绝对化或宽泛词汇' : 'Avoids overly broad/subjective terms' }
+      { ok: /to what extent|how does|how can|how accurately|compare|effect of|在多大程度上|如何影响|差异/.test(rq.toLowerCase()), msg: isZh() ? '包含高阶分析指令词（How / To what extent）' : 'Contains analytical command phrasing' },
+      { ok: /\d/.test(rq) || type === 'IB TOK', msg: isZh() ? (type === 'IB TOK' ? 'TOK 无需硬性数值范围' : '包含具体量化范围或参数区间（防止题目过大）') : 'Defines a bounded quantitative/temporal scope' },
+      { ok: (rq.length >= 20 && words <= 42), msg: isZh() ? `长度适中（当前 ${words} 词 / ${rq.length} 字符）` : `Balanced length (${words} words)` },
+      { ok: !/\b(everything|always|best|why is|最好|所有|一切)\b/i.test(rq), msg: isZh() ? '未出现过度绝对化或宽泛词汇' : 'Avoids overly broad/subjective wording' }
     ];
     const score = Math.round((checks.filter((c) => c.ok).length / checks.length) * 100);
     $('ev-score').textContent = String(score);
@@ -169,13 +199,14 @@
         ? (isZh() ? '可用 · 建议进一步收敛变量' : 'Good Start · Narrow the Scope')
         : (isZh() ? '偏宽泛 · 请补充具体范围与比较维度' : 'Too Broad · Add Specific Scope');
     $('ev-sub').textContent = `${type} · ${$('ev-subject').value || 'Subject'}`;
-    $('ev-checks').innerHTML = checks.map((c) => `<li class="${c.ok ? 'pass' : 'warn'}">${c.ok ? '✓' : '!' } <span>${c.msg}</span></li>`).join('');
+    $('ev-checks').innerHTML = checks.map((c) => `<li class="${c.ok ? 'pass' : 'warn'}">${c.ok ? '✓' : '!'} <span>${c.msg}</span></li>`).join('');
   }
   $('btn-eval-run').onclick = evaluateRq;
   $('ev-rq').oninput = evaluateRq;
+  $('ev-type').onchange = evaluateRq;
   $('btn-eval-export').onclick = () => {
-    const md = `# IB ${$('ev-type').value} Proposal\n\n- **Subject:** ${$('ev-subject').value}\n- **Readiness Score:** ${$('ev-score').textContent}/100\n- **Research Question:** ${$('ev-rq').value.trim()}\n\n## Next Steps\n1. Finalize variables / primary sources & ethical approval.\n2. Pilot data collection & uncertainty plan.\n3. Draft outline aligned with official IB criteria.\n`;
-    dlText(md, 'ib-rq-proposal.md', 'text/markdown;charset=utf-8');
+    const md = `# ICStudio Research Proposal\n\n- **Assessment:** ${$('ev-type').value}\n- **Subject:** ${$('ev-subject').value}\n- **Readiness Score:** ${$('ev-score').textContent}/100\n- **Research Question:** ${$('ev-rq').value.trim()}\n\n## Next Steps\n1. Finalize variables / primary sources & ethics check.\n2. Pilot data collection & uncertainty plan.\n3. Draft outline aligned with official criteria.\n`;
+    dlText(md, 'icstudio-rq-proposal.md', 'text/markdown;charset=utf-8');
     toast(isZh() ? '已导出 Markdown 选题提案' : 'Exported Markdown proposal');
   };
 
@@ -191,23 +222,37 @@
   }
   $('prompt-search').oninput = renderPrompts;
 
-  /* AOK × 12 Key Concepts Matrix */
+  /* Full AOK × 12 Key Concepts Matrix */
   function renderTokMatrix() {
-    const head = `<tr><th>AOK / 知识领域</th>${TOK_CONCEPTS.slice(0, 6).map((c) => `<th>${isZh() ? c.zh : c.key}</th>`).join('')}</tr>`;
+    const q = ($('matrix-search').value || '').trim().toLowerCase();
+    const visibleIdx = TOK_CONCEPTS.map((c, i) => ({ c, i })).filter(({ c, i }) => {
+      if (!q) return true;
+      if (`${c.key} ${c.zh}`.toLowerCase().includes(q)) return true;
+      return TOK_AOKS.some((a) => (TOK_MATRIX_QUESTIONS[a.key]?.[i] || '').toLowerCase().includes(q));
+    });
+    const head = `<tr><th>AOK</th>${visibleIdx.map(({ c }) => `<th>${isZh() ? c.zh : c.key}</th>`).join('')}</tr>`;
     const body = TOK_AOKS.map((a) => `<tr>
-      <td><strong>${isZh() ? a.zh : a.key}</strong><div style="font-size:11px;color:var(--muted);">${a.noteZh}</div></td>
-      ${TOK_CONCEPTS.slice(0, 6).map((c) => `<td style="font-size:11.5px;color:var(--ink-2);">${isZh() ? `${a.zh}中的${c.zh}` : `${c.key} in ${a.key}`}</td>`).join('')}
+      <td style="min-width:130px;"><strong>${isZh() ? a.zh : a.key}</strong><div style="font-size:11px;color:var(--muted);">${a.noteZh}</div></td>
+      ${visibleIdx.map(({ i }) => `<td style="min-width:165px;font-size:11.5px;color:var(--ink-2);">${TOK_MATRIX_QUESTIONS[a.key]?.[i] || '—'}</td>`).join('')}
     </tr>`).join('');
     $('tok-matrix-wrap').innerHTML = `<table class="ib-table"><thead>${head}</thead><tbody>${body}</tbody></table>`;
   }
+  $('matrix-search').oninput = renderTokMatrix;
 
   /* ---------------- View 2: Exemplars ---------------- */
+  let activeExCurr = 'ALL';
   let activeExId = EXEMPLARS[0].id;
   let showNotes = true;
+  function getFilteredExemplars() {
+    return EXEMPLARS.filter((ex) => activeExCurr === 'ALL' || ex.curriculum === activeExCurr);
+  }
   function renderExemplarList() {
-    $('ex-list').innerHTML = EXEMPLARS.map((ex) => `<button type="button" class="ex-item ${ex.id === activeExId ? 'active' : ''}" data-ex="${ex.id}">
+    const list = getFilteredExemplars();
+    if (!list.some((x) => x.id === activeExId) && list.length) activeExId = list[0].id;
+    $('ex-list').innerHTML = list.map((ex) => `<button type="button" class="ex-item ${ex.id === activeExId ? 'active' : ''}" data-ex="${ex.id}">
       <div class="meta-row">
-        <span class="badge ${ex.type === 'EE' ? 'ee' : (ex.type.startsWith('TOK') ? 'tok' : 'ia')}">${ex.type}</span>
+        <span class="badge ${currBadgeCls(ex.curriculum)}">${ex.curriculum}</span>
+        <span class="badge ${typeBadgeCls(ex.type)}">${ex.type}</span>
         <span class="badge ok" style="margin-left:auto;font-family:var(--mono);">${ex.grade}</span>
       </div>
       <div style="font-weight:740;font-size:13.3px;">${isZh() ? ex.titleZh : ex.titleEn}</div>
@@ -224,32 +269,41 @@
       <div class="panel-head">
         <div>
           <div class="meta-row" style="margin-bottom:6px;">
-            <span class="badge ${ex.type === 'EE' ? 'ee' : (ex.type.startsWith('TOK') ? 'tok' : 'ia')}">${ex.type}</span>
+            <span class="badge ${currBadgeCls(ex.curriculum)}">${ex.curriculum}</span>
+            <span class="badge ${typeBadgeCls(ex.type)}">${ex.type}</span>
             <span class="badge">${ex.subject}</span>
             <span class="badge ok" style="font-family:var(--mono);">${ex.grade}</span>
           </div>
           <h3 style="margin:0;font-size:18px;">${isZh() ? ex.titleZh : ex.titleEn}</h3>
         </div>
-        <button type="button" class="btn sm soft" id="ex-open-wb">${window.IBI18n.t('open_wb')}</button>
+        <button type="button" class="btn sm soft" id="ex-open-wb">${window.ICI18n.t('open_wb')}</button>
       </div>
       <div class="crit-grid">
         ${ex.criteria.map((c) => `<div class="crit-card"><div class="crit-score">${c.s}</div><div class="crit-name">${c.k}</div></div>`).join('')}
       </div>
       ${ex.sections.map((s) => `<div class="ex-section">
         <h4>${isZh() ? s.hZh : s.hEn}</h4>
-        <p class="ex-excerpt">${s.bodyZh}</p>
-        <div class="ex-note">${s.noteZh}</div>
+        <p class="ex-excerpt">${!isZh() && s.bodyEn ? s.bodyEn : s.bodyZh}</p>
+        <div class="ex-note">${!isZh() && s.noteEn ? s.noteEn : s.noteZh}</div>
       </div>`).join('')}
     `;
     $('ex-open-wb').onclick = () => openTopicWorkbench(ex);
   }
+  document.querySelectorAll('#ex-curr-chips .chip').forEach((c) => {
+    c.onclick = () => {
+      activeExCurr = c.dataset.ecurr;
+      document.querySelectorAll('#ex-curr-chips .chip').forEach((x) => x.classList.toggle('active', x === c));
+      renderExemplarList();
+      renderExemplarDetail();
+    };
+  });
   $('btn-toggle-notes').onclick = () => {
     showNotes = !showNotes;
-    $('btn-toggle-notes').textContent = window.IBI18n.t(showNotes ? 'ex_hide_notes' : 'ex_toggle_notes');
+    $('btn-toggle-notes').textContent = window.ICI18n.t(showNotes ? 'ex_hide_notes' : 'ex_toggle_notes');
     $('ex-detail').classList.toggle('hide-notes', !showNotes);
   };
 
-  /* ---------------- View 3: Workbench ---------------- */
+  /* ---------------- View 3: 5-Engine Workbench ---------------- */
   let activeCodeLang = 'python';
   let activeDocMode = 'latex';
   function selectWbTab(tab) {
@@ -257,10 +311,44 @@
     document.querySelectorAll('.wb-pane').forEach((p) => p.classList.toggle('active', p.id === `wb-${tab}`));
     if (tab === 'plot') refreshPlot();
     if (tab === 'doc') refreshDocPreview();
+    if (tab === 'uncert') { refreshUncert(); refreshStats(); }
+    if (tab === 'cite') { refreshCitePreview(); renderCiteList(); }
   }
   document.querySelectorAll('#wb-tabs .sub-tab').forEach((b) => { b.onclick = () => selectWbTab(b.dataset.wb); });
 
-  /* 3A. Code Lab */
+  /* 3A. Python / R Code Lab + Live Parameters */
+  const CODE_PARAM_DEFS = {
+    ode: [{ key: 'damping', label: 'Damping b', min: 0.05, max: 1.2, step: 0.05, val: 0.32 }],
+    montecarlo: [
+      { key: 'samples', label: 'Samples N', min: 500, max: 8000, step: 500, val: 4000 },
+      { key: 'capacity', label: 'Capacity', min: 100, max: 170, step: 5, val: 140 }
+    ],
+    sir: [
+      { key: 'beta', label: 'Transmission β', min: 0.1, max: 0.8, step: 0.02, val: 0.34 },
+      { key: 'gamma', label: 'Recovery γ', min: 0.05, max: 0.4, step: 0.02, val: 0.12 }
+    ]
+  };
+  let liveCodeParams = {};
+  function renderCodeParams(key) {
+    const defs = CODE_PARAM_DEFS[key];
+    const bar = $('code-params');
+    if (!defs) { bar.style.display = 'none'; bar.innerHTML = ''; liveCodeParams = {}; return; }
+    liveCodeParams = {};
+    defs.forEach((d) => { liveCodeParams[d.key] = d.val; });
+    bar.style.display = 'grid';
+    bar.innerHTML = defs.map((d) => `<div class="slider-item" style="padding:6px 9px;">
+      <div class="top"><span>${d.label}</span><span id="cpv-${d.key}" style="font-family:var(--mono);">${d.val}</span></div>
+      <input type="range" min="${d.min}" max="${d.max}" step="${d.step}" value="${d.val}" data-cp="${d.key}" />
+    </div>`).join('');
+    bar.querySelectorAll('[data-cp]').forEach((inp) => {
+      inp.oninput = () => {
+        const k = inp.dataset.cp;
+        liveCodeParams[k] = Number(inp.value);
+        $(`cpv-${k}`).textContent = inp.value;
+        runCodeInstant();
+      };
+    });
+  }
   function renderCodePresets() {
     const cur = $('code-preset-sel').value || 'regression';
     $('code-preset-sel').innerHTML = Object.keys(WB.CODE_PRESETS).map((k) => {
@@ -272,10 +360,11 @@
   function applyCodePreset(k) {
     const p = WB.CODE_PRESETS[k] || WB.CODE_PRESETS.regression;
     $('code-editor').value = activeCodeLang === 'r' ? p.r : p.python;
+    renderCodeParams(k);
   }
   function runCodeInstant() {
     const key = $('code-preset-sel').value || 'regression';
-    const res = WB.runInstantDemo(key);
+    const res = WB.runInstantDemo(key, liveCodeParams);
     $('code-engine-badge').textContent = `Instant · ${activeCodeLang.toUpperCase()}`;
     $('code-output').textContent = res.text;
     $('code-chart').innerHTML = res.svg;
@@ -292,8 +381,8 @@
   $('btn-code-run').onclick = runCodeInstant;
   $('btn-code-pyodide').onclick = async () => {
     if (activeCodeLang !== 'python') { toast(isZh() ? '请先切换至 Python' : 'Switch to Python first'); return; }
-    $('code-engine-badge').textContent = 'Pyodide WASM…';
-    $('code-output').textContent = 'Loading Pyodide runtime (numpy/scipy)…';
+    $('code-engine-badge').textContent = 'Pyodide WASM...';
+    $('code-output').textContent = 'Loading Pyodide runtime (numpy/scipy)...';
     try {
       const out = await WB.runPyodide($('code-editor').value);
       $('code-output').textContent = out;
@@ -306,13 +395,11 @@
   $('btn-code-copy').onclick = () => {
     navigator.clipboard?.writeText($('code-editor').value).then(() => toast(isZh() ? '代码已复制' : 'Code copied')).catch(() => {});
   };
-  $('btn-code-dl').onclick = () => {
-    const ext = activeCodeLang === 'r' ? 'R' : 'py';
-    dlText($('code-editor').value, `ib-analysis.${ext}`);
-  };
+  $('btn-code-dl').onclick = () => dlText($('code-editor').value, `ic-analysis.${activeCodeLang === 'r' ? 'R' : 'py'}`);
 
-  /* 3B. Scientific Plotter */
+  /* 3B. Scientific Plotter + Linearization */
   let lastPlot = null;
+  let activeLin = 'raw';
   function renderPlotPresets() {
     const cur = $('plot-preset-sel').value || 'damped';
     $('plot-preset-sel').innerHTML = Object.keys(WB.PLOT_PRESETS).map((k) => {
@@ -329,8 +416,11 @@
     refreshPlot();
   }
   function refreshPlot() {
-    const rows = WB.parseCsvRows($('plot-csv').value);
-    const res = WB.renderSciPlot(rows, $('plot-fit-sel').value, $('plot-chk-mm').checked, $('plot-chk-resid').checked, $('plot-xlbl').value, $('plot-ylbl').value);
+    const rawRows = WB.parseCsvRows($('plot-csv').value);
+    const tx = WB.transformPlotRows(rawRows, activeLin);
+    const xLbl = tx.xSuffix ? `${tx.xSuffix}${$('plot-xlbl').value}${tx.xSuffix.endsWith('(') ? ')' : ''}` : $('plot-xlbl').value;
+    const yLbl = tx.ySuffix === '²' ? `(${$('plot-ylbl').value})²` : (tx.ySuffix ? `${tx.ySuffix}${$('plot-ylbl').value})` : $('plot-ylbl').value);
+    const res = WB.renderSciPlot(tx.rows, $('plot-fit-sel').value, $('plot-chk-mm').checked, $('plot-chk-resid').checked, xLbl, yLbl);
     lastPlot = res;
     $('plot-stage').innerHTML = res.svg;
     const st = res.stats || {};
@@ -341,12 +431,20 @@
       ${st.mMax ? `<div class="stat-pill"><div class="k">Max / Min Slope</div><div class="v" style="font-size:11.5px;">${st.mMax} / ${st.mMin}</div></div>` : ''}
     `;
   }
+  document.querySelectorAll('#plot-lin-bar [data-lin]').forEach((chip) => {
+    chip.onclick = () => {
+      activeLin = chip.dataset.lin;
+      document.querySelectorAll('#plot-lin-bar [data-lin]').forEach((c) => c.classList.toggle('active', c === chip));
+      if (activeLin !== 'raw') $('plot-fit-sel').value = 'linear';
+      refreshPlot();
+    };
+  });
   $('plot-preset-sel').onchange = () => applyPlotPreset($('plot-preset-sel').value);
   ['plot-csv', 'plot-xlbl', 'plot-ylbl', 'plot-fit-sel', 'plot-chk-mm', 'plot-chk-resid'].forEach((id) => {
     $(id).addEventListener('input', refreshPlot);
     $(id).addEventListener('change', refreshPlot);
   });
-  $('btn-plot-svg').onclick = () => { if (lastPlot?.svg) { dlText(lastPlot.svg, 'ib-plot.svg', 'image/svg+xml'); toast('SVG exported'); } };
+  $('btn-plot-svg').onclick = () => { if (lastPlot?.svg) { dlText(lastPlot.svg, 'ic-plot.svg', 'image/svg+xml'); toast('SVG exported'); } };
   $('btn-plot-png').onclick = () => {
     if (!lastPlot?.svg) return;
     const img = new Image();
@@ -355,7 +453,7 @@
       const ctx = c.getContext('2d'); ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, c.width, c.height);
       ctx.drawImage(img, 0, 0, c.width, c.height);
       c.toBlob((blob) => {
-        const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = 'ib-plot.png'; a.click();
+        const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = 'ic-plot.png'; a.click();
         setTimeout(() => URL.revokeObjectURL(u), 4000);
       });
     };
@@ -363,8 +461,14 @@
   };
   $('btn-plot-pgf').onclick = () => { $('plot-export-box').style.display = 'block'; $('plot-export-box').textContent = lastPlot?.pgf || ''; toast('LaTeX PGFPlots ready'); };
   $('btn-plot-typ').onclick = () => { $('plot-export-box').style.display = 'block'; $('plot-export-box').textContent = lastPlot?.typst || ''; toast('Typst snippet ready'); };
+  $('btn-plot-copy-code').onclick = () => {
+    const txt = $('plot-export-box').textContent || lastPlot?.pgf || '';
+    if (!txt) return;
+    navigator.clipboard?.writeText(txt).then(() => toast('Copied snippet')).catch(() => {});
+  };
 
-  /* 3C. LaTeX / Typst Editor */
+  /* 3C. LaTeX / Typst Editor + Quick-Insert + Converter + Auto-Save */
+  const DOC_KEY = 'icstudio_doc_draft';
   function applyDocTemplate(k) {
     const tpl = WB.DOC_TEMPLATES[k] || WB.DOC_TEMPLATES.math;
     $('doc-editor').value = activeDocMode === 'typst' ? tpl.typst : tpl.latex;
@@ -376,7 +480,45 @@
     $('doc-preview').innerHTML = WB.renderDocPreview(src, activeDocMode);
     const words = src.replace(/[\\${}=]/g, ' ').trim().split(/\s+/).filter(Boolean).length;
     $('doc-word-count').textContent = `${words} words · ~${Math.max(1, Math.ceil(words / 350))} page(s)`;
+    try { localStorage.setItem(DOC_KEY, JSON.stringify({ mode: activeDocMode, text: src })); } catch (_) {}
   }
+  const DOC_SNIPPETS = {
+    latex: {
+      sec: '\n\\section{New Section}\n',
+      eq: '\n$$y = mx + c$$\n',
+      frac: '\\frac{a}{b}',
+      sum: '\\sum_{i=1}^{n} x_i',
+      pm: '\\pm 0.05',
+      tbl: '\n| Col A | Col B |\n| 1.0 | 2.0 |\n'
+    },
+    typst: {
+      sec: '\n= New Section\n',
+      eq: '\n$ y = m x + c $\n',
+      frac: 'a / b',
+      sum: 'sum_(i=1)^n x_i',
+      pm: 'plus.minus 0.05',
+      tbl: '\n| Col A | Col B |\n| 1.0 | 2.0 |\n'
+    }
+  };
+  document.querySelectorAll('#doc-quick-bar [data-ins]').forEach((b) => {
+    b.onclick = () => {
+      const ta = $('doc-editor');
+      const snip = DOC_SNIPPETS[activeDocMode][b.dataset.ins] || '';
+      const s = ta.selectionStart || ta.value.length;
+      ta.value = ta.value.slice(0, s) + snip + ta.value.slice(ta.selectionEnd || s);
+      ta.focus();
+      refreshDocPreview();
+    };
+  });
+  $('btn-doc-convert').onclick = () => {
+    const nextMode = activeDocMode === 'latex' ? 'typst' : 'latex';
+    $('doc-editor').value = WB.convertDocSyntax($('doc-editor').value, activeDocMode);
+    activeDocMode = nextMode;
+    document.querySelectorAll('#doc-mode-seg .sub-tab').forEach((x) => x.classList.toggle('active', x.dataset.dmode === nextMode));
+    $('doc-mode-badge').textContent = nextMode === 'typst' ? 'Typst' : 'LaTeX';
+    refreshDocPreview();
+    toast(`Converted → ${nextMode === 'typst' ? 'Typst' : 'LaTeX'}`);
+  };
   document.querySelectorAll('#doc-mode-seg .sub-tab').forEach((b) => {
     b.onclick = () => {
       activeDocMode = b.dataset.dmode;
@@ -386,10 +528,111 @@
   });
   $('doc-tpl-sel').onchange = () => applyDocTemplate($('doc-tpl-sel').value);
   $('doc-editor').oninput = refreshDocPreview;
-  $('btn-doc-dl').onclick = () => dlText($('doc-editor').value, `ib-draft.${activeDocMode === 'typst' ? 'typ' : 'tex'}`);
+  $('btn-doc-dl').onclick = () => dlText($('doc-editor').value, `ic-draft.${activeDocMode === 'typst' ? 'typ' : 'tex'}`);
   $('btn-doc-print').onclick = () => window.print();
 
-  /* ---------------- View 4: Rubrics, Core Matrix & Timeline ---------------- */
+  /* 3D. Uncertainty Propagation & Quick Stats */
+  let lastUnc = null;
+  function refreshUncert() {
+    const op = $('unc-op').value;
+    const unary = op === 'ln' || op === 'exp' || op === 'sin';
+    const isPow = op === 'pow';
+    $('unc-b-wrap').style.display = (unary || isPow) ? 'none' : 'block';
+    $('unc-db-wrap').style.display = (unary || isPow) ? 'none' : 'block';
+    $('unc-n-wrap').style.display = isPow ? 'block' : 'none';
+    const res = WB.computeUncertainty(op, $('unc-a').value, $('unc-da').value, $('unc-b').value, $('unc-db').value, $('unc-n').value);
+    lastUnc = res;
+    $('unc-res-strip').innerHTML = `
+      <div class="stat-pill"><div class="k">Result y</div><div class="v">${Number.isFinite(res.val) ? res.val.toPrecision(5) : 'N/A'}</div></div>
+      <div class="stat-pill"><div class="k">Abs ±Δy</div><div class="v">${Number.isFinite(res.absU) ? '± ' + res.absU.toPrecision(3) : 'N/A'}</div></div>
+      <div class="stat-pill"><div class="k">Relative %</div><div class="v">${res.relPct.toFixed(2)}%</div></div>
+    `;
+    $('unc-deriv').textContent = `LaTeX: ${res.latex}\nTypst: ${res.typst}`;
+  }
+  ['unc-op', 'unc-a', 'unc-da', 'unc-b', 'unc-db', 'unc-n'].forEach((id) => {
+    $(id).addEventListener('input', refreshUncert);
+    $(id).addEventListener('change', refreshUncert);
+  });
+  $('btn-unc-copy-tex').onclick = () => { if (lastUnc) navigator.clipboard?.writeText(lastUnc.latex).then(() => toast('Copied LaTeX')).catch(() => {}); };
+  $('btn-unc-copy-typ').onclick = () => { if (lastUnc) navigator.clipboard?.writeText(lastUnc.typst).then(() => toast('Copied Typst')).catch(() => {}); };
+
+  function refreshStats() {
+    const { sA, sB, welch } = WB.computeQuickStats($('st-a').value, $('st-b').value);
+    const lines = [];
+    const fmt = (lbl, s) => {
+      lines.push(`${lbl} (n=${s.n}): Mean=${s.mean.toFixed(3)}, Median=${s.median.toFixed(3)}, SD=${s.sd.toFixed(3)}, SEM=${s.sem.toFixed(3)}`);
+      lines.push(`  95% CI = [${(s.mean - s.ci95).toFixed(3)}, ${(s.mean + s.ci95).toFixed(3)}]   Q1=${s.q1.toFixed(2)}, Q3=${s.q3.toFixed(2)}, IQR=${s.iqr.toFixed(2)}`);
+      lines.push(`  Outliers (1.5×IQR): ${s.outliers.length ? s.outliers.join(', ') : 'None'}`);
+    };
+    if (sA) fmt('Group A', sA);
+    if (sB) fmt('Group B', sB);
+    if (welch) lines.push(`\nWelch Two-Sample t-Test: Δ=${welch.diff.toFixed(3)}, t=${welch.t.toFixed(4)}, df≈${welch.df.toFixed(1)}`);
+    $('st-out').textContent = lines.length ? lines.join('\n') : 'Enter numeric values above.';
+  }
+  $('st-a').addEventListener('input', refreshStats);
+  $('st-b').addEventListener('input', refreshStats);
+  $('btn-st-copy').onclick = () => navigator.clipboard?.writeText($('st-out').textContent).then(() => toast('Copied stats summary')).catch(() => {});
+
+  /* 3E. Citation & Bibliography Generator */
+  const CITE_KEY = 'icstudio_citations';
+  let citeLib = [];
+  try { citeLib = JSON.parse(localStorage.getItem(CITE_KEY) || '[]'); if (!Array.isArray(citeLib)) citeLib = []; } catch (_) { citeLib = []; }
+  const getCiteForm = () => ({
+    type: $('cite-type').value, author: $('cite-author').value, year: $('cite-year').value,
+    title: $('cite-title').value, source: $('cite-source').value, vol: $('cite-vol').value,
+    pages: $('cite-pages').value, doi: $('cite-doi').value, url: $('cite-url').value
+  });
+  function refreshCitePreview() {
+    $('cite-preview').textContent = WB.formatCitation(getCiteForm(), $('cite-style').value);
+  }
+  function saveCiteLib() {
+    try { localStorage.setItem(CITE_KEY, JSON.stringify(citeLib)); } catch (_) {}
+  }
+  function renderCiteList() {
+    const st = $('cite-style').value;
+    $('cite-count').textContent = String(citeLib.length);
+    const box = $('cite-list');
+    if (!citeLib.length) {
+      box.innerHTML = `<div style="font-size:12.5px;color:var(--muted);padding:16px;text-align:center;">No saved references yet. Click "Add to Library".</div>`;
+      return;
+    }
+    box.innerHTML = citeLib.map((it, i) => {
+      const txt = WB.formatCitation(it, st);
+      return `<div class="cite-item">
+        <div class="cite-text">${txt}</div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn sm" data-ccp="${i}">Copy</button>
+          <button type="button" class="btn sm" data-cdel="${i}" style="color:var(--danger);">Remove</button>
+        </div>
+      </div>`;
+    }).join('');
+    box.querySelectorAll('[data-ccp]').forEach((b) => {
+      b.onclick = () => {
+        const txt = WB.formatCitation(citeLib[Number(b.dataset.ccp)], $('cite-style').value);
+        navigator.clipboard?.writeText(txt).then(() => toast('Copied citation')).catch(() => {});
+      };
+    });
+    box.querySelectorAll('[data-cdel]').forEach((b) => {
+      b.onclick = () => { citeLib.splice(Number(b.dataset.cdel), 1); saveCiteLib(); renderCiteList(); };
+    });
+  }
+  ['cite-type', 'cite-author', 'cite-year', 'cite-title', 'cite-source', 'cite-vol', 'cite-pages', 'cite-doi', 'cite-url', 'cite-style'].forEach((id) => {
+    $(id).addEventListener('input', () => { refreshCitePreview(); if (id === 'cite-style') renderCiteList(); });
+    $(id).addEventListener('change', () => { refreshCitePreview(); if (id === 'cite-style') renderCiteList(); });
+  });
+  $('btn-cite-add').onclick = () => { citeLib.push(getCiteForm()); saveCiteLib(); renderCiteList(); toast('Added to bibliography'); };
+  $('btn-cite-copy').onclick = () => navigator.clipboard?.writeText($('cite-preview').textContent).then(() => toast('Copied citation')).catch(() => {});
+  $('btn-cite-copy-all').onclick = () => {
+    const all = citeLib.map((it) => WB.formatCitation(it, $('cite-style').value)).join('\n\n');
+    navigator.clipboard?.writeText(all).then(() => toast('Copied all references')).catch(() => {});
+  };
+  $('btn-cite-bib').onclick = () => {
+    const bib = citeLib.map((it) => WB.formatCitation(it, 'bibtex')).join('\n\n');
+    dlText(bib || WB.formatCitation(getCiteForm(), 'bibtex'), 'icstudio-refs.bib', 'application/x-bibtex');
+    toast('Exported .bib');
+  };
+
+  /* ---------------- View 4: Multi-Curriculum Rubrics, Converter & Planner ---------------- */
   const RUBRIC_DEFS = {
     'math-ia': [
       { k: 'A Presentation', max: 4, v: 4 }, { k: 'B Math Comm', max: 4, v: 3 },
@@ -408,6 +651,19 @@
     tok: [
       { k: 'TOK Exhibition (1/3)', max: 10, v: 8 },
       { k: 'TOK Essay (2/3)', max: 10, v: 8 }
+    ],
+    epq: [
+      { k: 'AO1 Manage', max: 10, v: 9 }, { k: 'AO2 Use Resources', max: 10, v: 9 },
+      { k: 'AO3 Develop & Realise', max: 20, v: 18 }, { k: 'AO4 Review', max: 10, v: 9 }
+    ],
+    'ap-res': [
+      { k: 'Academic Paper (75%)', max: 5, v: 5 },
+      { k: 'Presentation & Oral Defense (25%)', max: 5, v: 4 }
+    ],
+    'ap-sem': [
+      { k: 'Team Project (20%)', max: 5, v: 4 },
+      { k: 'Individual Research + IWA (35%)', max: 5, v: 5 },
+      { k: 'End-of-Course Exam (45%)', max: 5, v: 4 }
     ]
   };
   function renderRubricSliders() {
@@ -432,15 +688,28 @@
     let total, band;
     if (key === 'tok') {
       total = Math.round((defs[0].v + 2 * defs[1].v) / 3 * 10) / 10;
-      const pts = Math.round((defs[0].v + 2 * defs[1].v)); // /30
+      const pts = Math.round(defs[0].v + 2 * defs[1].v);
       band = pts >= 22 ? 'A' : pts >= 16 ? 'B' : pts >= 10 ? 'C' : pts >= 4 ? 'D' : 'E';
       $('rub-total').textContent = `${total}`;
       $('rub-grade').textContent = `${isZh() ? '预计等级' : 'Predicted Grade'}: ${band} (${pts}/30 weighted)`;
+    } else if (key === 'ap-res') {
+      const score = defs[0].v * 0.75 + defs[1].v * 0.25;
+      total = score.toFixed(1);
+      band = Math.max(1, Math.min(5, Math.round(score)));
+      $('rub-total').textContent = `${band}`;
+      $('rub-grade').textContent = `AP Research Score: ${band} / 5 (composite ${total})`;
+    } else if (key === 'ap-sem') {
+      const score = defs[0].v * 0.2 + defs[1].v * 0.35 + defs[2].v * 0.45;
+      total = score.toFixed(1);
+      band = Math.max(1, Math.min(5, Math.round(score)));
+      $('rub-total').textContent = `${band}`;
+      $('rub-grade').textContent = `AP Seminar Score: ${band} / 5 (composite ${total})`;
     } else {
       total = defs.reduce((s, d) => s + d.v, 0);
       const max = defs.reduce((s, d) => s + d.max, 0);
       const pct = total / max;
       if (key === 'ee') band = total >= 27 ? 'A' : total >= 21 ? 'B' : total >= 14 ? 'C' : total >= 7 ? 'D' : 'E';
+      else if (key === 'epq') band = total >= 45 ? 'A* (28 UCAS)' : total >= 40 ? 'A (24 UCAS)' : total >= 35 ? 'B (20 UCAS)' : total >= 30 ? 'C (16 UCAS)' : total >= 25 ? 'D' : 'E';
       else band = pct >= 0.80 ? '7' : pct >= 0.68 ? '6' : pct >= 0.56 ? '5' : pct >= 0.44 ? '4' : '3';
       $('rub-total').textContent = `${total}`;
       $('rub-grade').textContent = `${isZh() ? '预计等级' : 'Predicted Band'}: ${band} (${total} / ${max})`;
@@ -448,14 +717,10 @@
   }
   $('rub-sel').onchange = renderRubricSliders;
 
-  /* Official IB Core Points Matrix (TOK × EE) */
+  /* Official IB Core Points Matrix */
   const GRADES = ['A', 'B', 'C', 'D', 'E'];
   const CORE_MAT = [
-    [3, 3, 2, 2, 'F'],
-    [3, 2, 2, 1, 'F'],
-    [2, 2, 1, 0, 'F'],
-    [2, 1, 0, 0, 'F'],
-    ['F', 'F', 'F', 'F', 'F']
+    [3, 3, 2, 2, 'F'], [3, 2, 2, 1, 'F'], [2, 2, 1, 0, 'F'], [2, 1, 0, 0, 'F'], ['F', 'F', 'F', 'F', 'F']
   ];
   function renderCoreMatrix() {
     const ti = GRADES.indexOf($('mat-tok').value);
@@ -463,44 +728,134 @@
     const head = `<tr><th>TOK \\ EE</th>${GRADES.map((g) => `<th style="text-align:center;">${g}</th>`).join('')}</tr>`;
     const body = GRADES.map((tg, r) => `<tr><th>${tg}</th>${GRADES.map((eg, c) => {
       const val = CORE_MAT[r][c];
-      const cls = val === 'F' ? 'pts-f' : `pts-${val}`;
-      return `<td class="matrix-cell ${cls} ${r === ti && c === ei ? 'selected' : ''}">${val === 'F' ? 'Fail' : `+${val}`}</td>`;
+      return `<td class="matrix-cell ${val === 'F' ? 'pts-f' : `pts-${val}`} ${r === ti && c === ei ? 'selected' : ''}">${val === 'F' ? 'Fail' : `+${val}`}</td>`;
     }).join('')}</tr>`).join('');
     $('core-matrix-wrap').innerHTML = `<table class="ib-table"><thead>${head}</thead><tbody>${body}</tbody></table>`;
     const cur = CORE_MAT[ti][ei];
     $('core-matrix-note').textContent = cur === 'F'
-      ? (isZh() ? '⚠️ 注意：任一科目获得 E 等级将导致 IB 文凭不予授予（Failing Condition）' : '⚠️ Failing condition: grade E in TOK or EE prevents diploma award.')
-      : (isZh() ? `当前组合（TOK ${GRADES[ti]} × EE ${GRADES[ei]}）可获 +${cur} 核心附加分（满分 3 分）` : `TOK ${GRADES[ti]} × EE ${GRADES[ei]} awards +${cur} / 3 Core Points`);
+      ? (isZh() ? '⚠️ 任一科目获得 E 等级将导致 IB 文凭不予授予' : '⚠️ Failing condition: grade E in TOK or EE prevents diploma award.')
+      : (isZh() ? `当前组合（TOK ${GRADES[ti]} × EE ${GRADES[ei]}）可获 +${cur} 核心分` : `TOK ${GRADES[ti]} × EE ${GRADES[ei]} awards +${cur} / 3 Core Points`);
   }
   $('mat-tok').onchange = renderCoreMatrix;
   $('mat-ee').onchange = renderCoreMatrix;
 
-  /* Milestone Timeline Generator */
-  const dlInput = $('tl-deadline');
-  const defDate = new Date(Date.now() + 90 * 86400000);
-  dlInput.value = defDate.toISOString().slice(0, 10);
-  function renderTimeline() {
-    const end = new Date(dlInput.value + 'T00:00:00');
-    const steps = [
-      { d: -84, zh: '确定学科与初版 RQ（使用可行性评估器）', en: 'Finalize subject & draft RQ' },
-      { d: -68, zh: '文献调研 / 预实验与误差评估', en: 'Literature review / pilot experiment' },
-      { d: -45, zh: '完成正式数据采集与 Python/R 分析', en: 'Primary data collection & analysis' },
-      { d: -25, zh: '完成初稿排版（LaTeX / Typst）', en: 'Complete full first draft' },
-      { d: -12, zh: '导师反馈修改与考官标准逐条自查', en: 'Supervisor feedback & rubric audit' },
-      { d: -3, zh: '引用格式、字数限制与学术诚信终审', en: 'Final citations, word count & formatting' },
+  /* International Grade & GPA Equivalence Converter */
+  function renderGradeConverter() {
+    const ib = Number($('conv-ib-range').value || 40);
+    $('conv-ib-lbl').textContent = `${ib} / 45`;
+    let alevel, ucas, ap, igcse, gpa, tier;
+    if (ib >= 42) { alevel = 'A*A*A*'; ucas = '168+'; ap = '5.0 avg (6+ APs)'; igcse = '8–9 / A*'; gpa = '3.95–4.00'; tier = 'Oxbridge / HYPSM Competitive'; }
+    else if (ib >= 39) { alevel = 'A*A*A'; ucas = '160'; ap = '4.7–5.0 avg'; igcse = '7–9 / A*–A'; gpa = '3.85–3.95'; tier = 'Top-15 Global / G5 Competitive'; }
+    else if (ib >= 36) { alevel = 'A*AA'; ucas = '152'; ap = '4.3–4.7 avg'; igcse = '7–8 / A'; gpa = '3.70–3.85'; tier = 'Russell Group / Top-30 US'; }
+    else if (ib >= 33) { alevel = 'AAA'; ucas = '144'; ap = '4.0–4.3 avg'; igcse = '6–7 / B–A'; gpa = '3.50–3.70'; tier = 'Strong Global Research Univs'; }
+    else if (ib >= 30) { alevel = 'AAB'; ucas = '136'; ap = '3.7–4.0 avg'; igcse = '6 / B'; gpa = '3.25–3.50'; tier = 'Solid Honors Entry'; }
+    else if (ib >= 27) { alevel = 'ABB'; ucas = '128'; ap = '3.3–3.7 avg'; igcse = '5–6 / C–B'; gpa = '3.00–3.25'; tier = 'Standard Entry'; }
+    else { alevel = 'BBB'; ucas = '120'; ap = '3.0–3.3 avg'; igcse = '4–5 / C'; gpa = '2.75–3.00'; tier = 'Foundation / Pathway Entry'; }
+    $('conv-tier').textContent = tier;
+    $('conv-grid').innerHTML = `
+      <div class="conv-card"><div class="k">A-Level Equiv</div><div class="v">${alevel}</div><div class="sub">UCAS ≈ ${ucas} pts</div></div>
+      <div class="conv-card"><div class="k">AP Benchmark</div><div class="v">${ap.split(' ')[0]}</div><div class="sub">${ap}</div></div>
+      <div class="conv-card"><div class="k">IGCSE Scale</div><div class="v">${igcse}</div><div class="sub">Core achievement band</div></div>
+      <div class="conv-card"><div class="k">US 4.0 GPA</div><div class="v">${gpa}</div><div class="sub">Unweighted estimate</div></div>
+    `;
+  }
+  $('conv-ib-range').oninput = renderGradeConverter;
+
+  /* Checkable Multi-Curriculum Milestone Timeline + .ics Export */
+  const TL_KEY = 'icstudio_tl_done';
+  let tlDoneMap = {};
+  try { tlDoneMap = JSON.parse(localStorage.getItem(TL_KEY) || '{}') || {}; } catch (_) {}
+  const TL_TEMPLATES = {
+    'ib-ia': [
+      { d: -84, zh: '确定学科与初版 RQ', en: 'Finalize subject & draft RQ' },
+      { d: -64, zh: '文献调研与预实验 / 误差设计', en: 'Literature review & pilot test' },
+      { d: -42, zh: '正式数据采集与 Python/R 分析', en: 'Primary data collection & analysis' },
+      { d: -21, zh: '初稿排版（LaTeX / Typst）', en: 'Full first draft' },
+      { d: -10, zh: '导师反馈与评分标准自查', en: 'Supervisor feedback & rubric audit' },
+      { d: -2, zh: '引用格式与学术诚信终审', en: 'Final citations & formatting' },
       { d: 0, zh: '正式提交终稿', en: 'Final submission' }
-    ];
-    $('tl-wrap').innerHTML = `<table class="ib-table"><thead><tr><th>Target Date</th><th>Offset</th><th>Milestone</th></tr></thead><tbody>${
+    ],
+    'ib-ee': [
+      { d: -140, zh: 'RPPF #1 首次反思与方向确认', en: 'RPPF #1 & topic proposal' },
+      { d: -105, zh: '建立文献矩阵与研究框架', en: 'Literature matrix & outline' },
+      { d: -65, zh: '完成实验/实证分析', en: 'Data collection & core analysis' },
+      { d: -35, zh: '4000 词完整初稿 + RPPF #2', en: 'Full 4000w draft & RPPF #2' },
+      { d: -14, zh: '论证打磨与参考文献核对', en: 'Revisions & bibliography check' },
+      { d: 0, zh: '终稿提交与 Viva Voce', en: 'Submission & Viva Voce' }
+    ],
+    epq: [
+      { d: -168, zh: '提交 EPQ Proposal 与初始 Production Log', en: 'Proposal & initial Production Log' },
+      { d: -120, zh: '文献评估矩阵（AO2）完成', en: 'Source critique matrix (AO2)' },
+      { d: -75, zh: 'Mid-Project Review & 原型/论文主干', en: 'Mid-Project Review & core build' },
+      { d: -35, zh: '完整初稿 / 成品用户测试', en: 'Complete draft / user testing' },
+      { d: -14, zh: '准备 10 分钟展示与答辩（AO4）', en: 'Presentation deck & Q&A prep' },
+      { d: 0, zh: '提交终稿与完整 Log', en: 'Final submission' }
+    ],
+    'ap-res': [
+      { d: -154, zh: 'PREP 文档与 Research Gap 定位', en: 'PREP journal & gap statement' },
+      { d: -120, zh: 'IRB 伦理审批与方法论定稿', en: 'IRB approval & method design' },
+      { d: -70, zh: '数据收集与统计分析完成', en: 'Data collection & analysis' },
+      { d: -35, zh: '4000–5000 词学术论文初稿', en: 'Full academic paper draft' },
+      { d: -14, zh: 'POD 展示排练与同辈评审', en: 'POD presentation rehearsal' },
+      { d: 0, zh: 'Digital Portfolio 最终提交', en: 'Digital Portfolio deadline' }
+    ],
+    myp: [
+      { d: -112, zh: '明确 Learning Goal 与 Product Goal', en: 'Define Learning & Product Goals' },
+      { d: -80, zh: '制定 Success Criteria 与 ATL 计划', en: 'Success criteria & ATL plan' },
+      { d: -42, zh: '完成作品制作与过程证据记录', en: 'Build product & log evidence' },
+      { d: -18, zh: '测试评估与 ≤15 页报告初稿', en: 'User testing & report draft' },
+      { d: 0, zh: '展示会与终稿提交', en: 'Exhibition & final report' }
+    ]
+  };
+  const dlInput = $('tl-deadline');
+  dlInput.value = new Date(Date.now() + 90 * 86400000).toISOString().slice(0, 10);
+  function getActiveSteps() {
+    const end = new Date(dlInput.value + 'T00:00:00');
+    const tpl = $('tl-tpl').value || 'ib-ia';
+    return (TL_TEMPLATES[tpl] || TL_TEMPLATES['ib-ia']).map((s, i) => ({
+      ...s, id: `${tpl}-${i}`, date: new Date(end.getTime() + s.d * 86400000).toISOString().slice(0, 10)
+    }));
+  }
+  function renderTimeline() {
+    const steps = getActiveSteps();
+    const doneCnt = steps.filter((s) => tlDoneMap[s.id]).length;
+    const pct = Math.round((doneCnt / steps.length) * 100);
+    $('tl-progress-bar').style.width = `${pct}%`;
+    $('tl-progress-lbl').textContent = `${doneCnt}/${steps.length} (${pct}%)`;
+    $('tl-wrap').innerHTML = `<table class="ib-table"><thead><tr><th style="width:40px;">Done</th><th>Date</th><th>Offset</th><th>Milestone</th></tr></thead><tbody>${
       steps.map((s) => {
-        const dt = new Date(end.getTime() + s.d * 86400000);
-        return `<tr><td style="font-family:var(--mono);">${dt.toISOString().slice(0, 10)}</td><td><span class="badge">${s.d === 0 ? 'D-Day' : `D${s.d}`}</span></td><td>${isZh() ? s.zh : s.en}</td></tr>`;
+        const checked = !!tlDoneMap[s.id];
+        return `<tr class="${checked ? 'tl-done' : ''}">
+          <td><input type="checkbox" class="tl-chk" data-tl="${s.id}" ${checked ? 'checked' : ''} /></td>
+          <td style="font-family:var(--mono);">${s.date}</td>
+          <td><span class="badge">${s.d === 0 ? 'D-Day' : `D${s.d}`}</span></td>
+          <td>${isZh() ? s.zh : s.en}</td>
+        </tr>`;
       }).join('')
     }</tbody></table>`;
+    $('tl-wrap').querySelectorAll('[data-tl]').forEach((chk) => {
+      chk.onchange = () => {
+        tlDoneMap[chk.dataset.tl] = chk.checked;
+        try { localStorage.setItem(TL_KEY, JSON.stringify(tlDoneMap)); } catch (_) {}
+        renderTimeline();
+      };
+    });
   }
+  $('tl-tpl').onchange = renderTimeline;
   dlInput.onchange = renderTimeline;
+  $('btn-tl-ics').onclick = () => {
+    const steps = getActiveSteps();
+    const events = steps.map((s) => {
+      const ds = s.date.replace(/-/g, '');
+      return `BEGIN:VEVENT\r\nUID:${s.id}@icstudio\r\nDTSTART;VALUE=DATE:${ds}\r\nSUMMARY:[ICStudio] ${isZh() ? s.zh : s.en}\r\nEND:VEVENT`;
+    }).join('\r\n');
+    const ics = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//ICStudio//Planner//EN\r\n${events}\r\nEND:VCALENDAR\r\n`;
+    dlText(ics, `icstudio-${$('tl-tpl').value}.ics`, 'text/calendar;charset=utf-8');
+    toast('Exported .ics calendar');
+  };
 
   /* Boot */
-  window.IBI18n.applyDom();
+  window.ICI18n.applyDom();
   renderTopics();
   evaluateRq();
   renderPrompts();
@@ -512,10 +867,31 @@
   runCodeInstant();
   renderPlotPresets();
   applyPlotPreset('damped');
-  applyDocTemplate('math');
+  try {
+    const savedDoc = JSON.parse(localStorage.getItem(DOC_KEY) || 'null');
+    if (savedDoc && savedDoc.text) {
+      activeDocMode = savedDoc.mode === 'typst' ? 'typst' : 'latex';
+      document.querySelectorAll('#doc-mode-seg .sub-tab').forEach((x) => x.classList.toggle('active', x.dataset.dmode === activeDocMode));
+      $('doc-editor').value = savedDoc.text;
+      $('doc-mode-badge').textContent = activeDocMode === 'typst' ? 'Typst' : 'LaTeX';
+      refreshDocPreview();
+    } else applyDocTemplate('math');
+  } catch (_) { applyDocTemplate('math'); }
+  refreshUncert();
+  refreshStats();
+  refreshCitePreview();
+  renderCiteList();
   renderRubricSliders();
   renderCoreMatrix();
+  renderGradeConverter();
   renderTimeline();
 
-  window.ibStudioDebug = { switchView, selectWbTab, evaluateRq, renderTopics };
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
+  window.icStudioDebug = { switchView, selectWbTab, evaluateRq, renderTopics, renderGradeConverter };
+  window.ibStudioDebug = window.icStudioDebug;
 })();

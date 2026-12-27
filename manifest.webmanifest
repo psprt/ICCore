@@ -1,7 +1,7 @@
 {
-  "name": "IBStudio",
-  "short_name": "IBStudio",
-  "description": "IB IA, EE & TOK Topic Explorer, Annotated Exemplars, and Python/R/LaTeX/Typst Research Workbench",
+  "name": "ICStudio — International Curriculum Studio",
+  "short_name": "ICStudio",
+  "description": "Cross-curriculum research studio for IB DP, A-Level/EPQ, AP Capstone & IGCSE/MYP: topic blueprints, annotated exemplars, Python/R Lab, error-bar plotter, LaTeX/Typst editor, uncertainty calculator & citation generator.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#F8F7F4",
