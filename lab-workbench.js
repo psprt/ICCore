@@ -186,6 +186,46 @@ Q <- c(195, 168, 142, 125, 111, 99, 89)
 model <- lm(log(Q) ~ log(P))
 summary(model)
 cat(sprintf("Estimated PED = %.3f\\n", abs(coef(model)[[2]])))`
+    },
+    fourier: {
+      nameZh: '傅里叶谐波重构与 NRMSE (Math AA HL)',
+      nameEn: 'Fourier Harmonic Reconstruction & NRMSE',
+      python: `import numpy as np
+
+# Target sawtooth-like waveform approximated by N harmonics
+N = 7
+x = np.linspace(0, 2 * np.pi, 240)
+target = (x % (2 * np.pi)) / np.pi - 1.0
+approx = np.zeros_like(x)
+for n in range(1, N + 1):
+    approx += -(2.0 / (n * np.pi)) * np.sin(n * x)
+
+nrmse = np.sqrt(np.mean((target - approx) ** 2)) / (np.max(target) - np.min(target))
+print(f"Harmonics N = {N}, NRMSE = {nrmse:.4f}")`,
+      r: `N <- 7
+x <- seq(0, 2 * pi, length.out = 240)
+target <- (x %% (2 * pi)) / pi - 1.0
+approx <- Reduce("+", lapply(1:N, function(n) -(2 / (n * pi)) * sin(n * x)))
+nrmse <- sqrt(mean((target - approx)^2)) / diff(range(target))
+cat(sprintf("Harmonics N = %d, NRMSE = %.4f\\n", N, nrmse))`
+    },
+    did: {
+      nameZh: '双重差分政策评估 DiD (Econ/Geo/PP)',
+      nameEn: 'Difference-in-Differences Policy Evaluation',
+      python: `import numpy as np
+
+# Pre vs Post outcomes for Treated and Control districts
+ctrl_pre, ctrl_post = 100.0, 102.4
+trt_pre, trt_post   = 98.5, 104.8
+
+did = (trt_post - trt_pre) - (ctrl_post - ctrl_pre)
+print(f"Control delta = {ctrl_post - ctrl_pre:+.2f}")
+print(f"Treated delta = {trt_post - trt_pre:+.2f}")
+print(f"DiD net treatment effect = {did:+.2f}")`,
+      r: `ctrl_pre <- 100.0; ctrl_post <- 102.4
+trt_pre  <- 98.5;  trt_post  <- 104.8
+did <- (trt_post - trt_pre) - (ctrl_post - ctrl_pre)
+cat(sprintf("DiD net treatment effect = %+.2f\\n", did))`
     }
   };
 
@@ -209,6 +249,26 @@ cat(sprintf("Estimated PED = %.3f\\n", abs(coef(model)[[2]])))`
       labelZh: '经济：价格 vs 需求量拟合', labelEn: 'Econ: Price vs Quantity Demanded',
       xLbl: 'Quantity Q (k units)', yLbl: 'Price P (EUR)',
       csv: `89, 22, 2, 0.5\n99, 20, 2, 0.5\n111, 18, 2.5, 0.5\n125, 16, 2.5, 0.5\n142, 14, 3, 0.5\n168, 12, 3, 0.5\n195, 10, 3.5, 0.5`
+    },
+    bradshaw: {
+      labelZh: '地理：河流磨圆度 vs 下游距离', labelEn: 'Geo: Pebble Roundness Downstream',
+      xLbl: 'Distance downstream d (km)', yLbl: 'Roundness index R',
+      csv: `1.0, 2.1, 0.1, 0.22\n2.4, 2.6, 0.1, 0.24\n4.0, 3.1, 0.1, 0.20\n5.8, 3.4, 0.1, 0.25\n7.5, 3.7, 0.1, 0.22\n9.6, 3.9, 0.1, 0.24\n11.8, 4.2, 0.1, 0.20\n13.9, 4.3, 0.1, 0.22\n16.0, 4.5, 0.1, 0.18\n18.0, 4.6, 0.1, 0.20`
+    },
+    cooling: {
+      labelZh: '物理：牛顿冷却曲线 ΔT vs 时间', labelEn: 'Physics: Newton Cooling Curve',
+      xLbl: 'Time t (min)', yLbl: 'Excess temp ΔT (°C)',
+      csv: `0, 58.0, 0.1, 0.5\n2, 49.4, 0.1, 0.5\n4, 42.1, 0.1, 0.5\n6, 35.8, 0.1, 0.5\n8, 30.7, 0.1, 0.5\n10, 26.2, 0.1, 0.4\n12, 22.4, 0.1, 0.4\n15, 17.8, 0.1, 0.4\n18, 14.1, 0.1, 0.4`
+    },
+    albedo: {
+      labelZh: '环境：树冠覆盖率 vs 地表温度', labelEn: 'ESS: Tree Canopy vs Surface Temp',
+      xLbl: 'Canopy cover C (%)', yLbl: 'Surface temp T (°C)',
+      csv: `5, 41.8, 2, 0.6\n10, 40.3, 2, 0.6\n16, 38.9, 2, 0.5\n22, 37.4, 2, 0.5\n28, 36.2, 2, 0.5\n34, 34.9, 2, 0.5\n40, 33.7, 2, 0.5\n47, 32.5, 2, 0.4\n54, 31.6, 2, 0.4\n62, 30.8, 2, 0.4`
+    },
+    projectile: {
+      labelZh: '力学：含阻力抛射角 vs 水平射程', labelEn: 'Mechanics: Launch Angle vs Range',
+      xLbl: 'Launch angle θ (°)', yLbl: 'Horizontal range R (m)',
+      csv: `15, 1.82, 1, 0.07\n22, 2.41, 1, 0.08\n30, 2.89, 1, 0.08\n35, 3.04, 1, 0.09\n40, 3.09, 1, 0.09\n45, 2.98, 1, 0.09\n52, 2.67, 1, 0.08\n60, 2.14, 1, 0.07\n68, 1.52, 1, 0.06\n75, 0.96, 1, 0.05`
     }
   };
 
@@ -336,6 +396,64 @@ Operationalizing "validity" in Natural Sciences demands reproducibility and fals
 
 = Claim & Counterclaim
 While Boltzmann entropy $S = k_B ln Omega$ converts microscopic disorder into predictive power, over-quantification can obscure meaning when subjective agency is reduced to proxies.`
+    },
+    psych: {
+      labelZh: 'Psychology 实验报告模板', labelEn: 'Psychology IA Template',
+      latex: `\\section{Introduction & Hypothesis}
+State the replicated cognitive model (e.g., dual-process anchoring), operationalized IV/DV, null hypothesis $H_0$, and directional alternative $H_1$.
+
+\\section{Exploration & Ethics}
+Describe random allocation, standardized materials, informed consent, right to withdraw, and post-trial debriefing.
+
+\\section{Descriptive & Inferential Analysis}
+| Condition | $n$ | Median | IQR |
+| High Anchor | 24 | 260 | 140 |
+| Low Anchor | 24 | 95 | 75 |
+
+Mann--Whitney $U = 84.5$, $p < 0.001$, effect size $r = 0.62$.
+
+\\section{Evaluation & Modifications}
+Discuss internal validity controls, single-school sampling limitations, and one concrete procedural modification.`,
+      typst: `= Introduction & Hypothesis
+State the replicated cognitive model (e.g., dual-process anchoring), operationalized IV/DV, null hypothesis $H_0$, and directional alternative $H_1$.
+
+= Exploration & Ethics
+Describe random allocation, standardized materials, informed consent, right to withdraw, and post-trial debriefing.
+
+= Descriptive & Inferential Analysis
+| Condition | n | Median | IQR |
+| High Anchor | 24 | 260 | 140 |
+| Low Anchor | 24 | 95 | 75 |
+
+Mann--Whitney $U = 84.5$, $p < 0.001$, effect size $r = 0.62$.
+
+= Evaluation & Modifications
+Discuss internal validity controls, single-school sampling limitations, and one concrete procedural modification.`
+    },
+    gp: {
+      labelZh: 'IGCSE Global Perspectives 报告模板', labelEn: 'Global Perspectives Template',
+      latex: `\\section{Issue & Research Question}
+Frame the global tension and explain why comparing international benchmarks with local outcomes clarifies policy trade-offs.
+
+\\section{Global & Local Perspectives}
+Contrast quantitative agency indicators against stakeholder cost constraints and community testimony.
+
+\\section{Source Evaluation}
+Assess provenance, funding bias, metric framing, and recency across at least two contrasting sources.
+
+\\section{Reflection & Course of Action}
+Articulate how specific evidence shifted your initial position and propose a feasible, bounded policy response.`,
+      typst: `= Issue & Research Question
+Frame the global tension and explain why comparing international benchmarks with local outcomes clarifies policy trade-offs.
+
+= Global & Local Perspectives
+Contrast quantitative agency indicators against stakeholder cost constraints and community testimony.
+
+= Source Evaluation
+Assess provenance, funding bias, metric framing, and recency across at least two contrasting sources.
+
+= Reflection & Course of Action
+Articulate how specific evidence shifted your initial position and propose a feasible, bounded policy response.`
     }
   };
 
@@ -598,6 +716,53 @@ While Boltzmann entropy $S = k_B ln Omega$ converts microscopic disorder into pr
       return {
         text: `Standardized PCA (2 features, n=6)\nCorrelation r = ${r.toFixed(4)}\nPC1 Explained Variance = ${(pc1 * 100).toFixed(2)}%\nPC2 Explained Variance = ${(pc2 * 100).toFixed(2)}%`,
         svg: renderScatterSimple(pts, linePts, 'Z₁ (standardized)', 'Z₂ (standardized)', 'PCA First Principal Axis')
+      };
+    }
+    if (presetKey === 'fourier') {
+      const N = Math.max(1, Math.min(15, Math.round(Number(params.harmonics ?? 7))));
+      const pts = [];
+      let sqErr = 0;
+      const steps = 160;
+      for (let i = 0; i <= steps; i++) {
+        const x = (i / steps) * 2 * Math.PI;
+        const target = (x / Math.PI) - 1.0;
+        let approx = 0;
+        for (let n = 1; n <= N; n++) approx += -(2 / (n * Math.PI)) * Math.sin(n * x);
+        sqErr += (target - approx) ** 2;
+        pts.push({ x, y: approx });
+      }
+      const nrmse = Math.sqrt(sqErr / (steps + 1)) / 2.0;
+      return {
+        text: `Fourier Harmonic Approximation (Sawtooth Target)\nHarmonics N = ${N}\nReconstruction NRMSE = ${nrmse.toFixed(4)}\nNote: Gibbs overshoot concentrates near discontinuities (x = 0, 2π).`,
+        svg: makeSvgLineChart(pts, { title: `Fourier Partial Sum (N = ${N}) — NRMSE = ${nrmse.toFixed(3)}`, xLbl: 'Phase x (rad)', yLbl: 'f_N(x)', color: '#C4492D' })
+      };
+    }
+    if (presetKey === 'did') {
+      const ctrlPre = 100.0, ctrlPost = 102.4;
+      const trtPre = 98.5, trtPost = 104.8;
+      const ctrlDiff = ctrlPost - ctrlPre;
+      const trtDiff = trtPost - trtPre;
+      const did = trtDiff - ctrlDiff;
+      const counterfactual = trtPre + ctrlDiff;
+      const svg = `<svg viewBox="0 0 560 230" xmlns="http://www.w3.org/2000/svg">
+        <text x="280" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Difference-in-Differences (Net Effect = ${did >= 0 ? '+' : ''}${did.toFixed(2)})</text>
+        <line x1="120" y1="185" x2="460" y2="185" stroke="currentColor" stroke-opacity="0.28"/>
+        <line x1="120" y1="42" x2="120" y2="185" stroke="currentColor" stroke-opacity="0.28"/>
+        <line x1="290" y1="42" x2="290" y2="185" stroke="currentColor" stroke-opacity="0.2" stroke-dasharray="4 4"/>
+        <text x="200" y="205" text-anchor="middle" font-size="11" fill="currentColor">Pre-Policy</text>
+        <text x="380" y="205" text-anchor="middle" font-size="11" fill="currentColor">Post-Policy</text>
+        <line x1="200" y1="138" x2="380" y2="108" stroke="#234B6E" stroke-width="2.5"/>
+        <line x1="200" y1="158" x2="380" y2="128" stroke="#C4492D" stroke-width="1.8" stroke-dasharray="5 4" stroke-opacity="0.65"/>
+        <line x1="200" y1="158" x2="380" y2="78" stroke="#C4492D" stroke-width="2.8"/>
+        <circle cx="200" cy="138" r="5" fill="#234B6E"/><circle cx="380" cy="108" r="5" fill="#234B6E"/>
+        <circle cx="200" cy="158" r="5" fill="#C4492D"/><circle cx="380" cy="78" r="5" fill="#C4492D"/>
+        <text x="390" y="81" font-size="11" font-weight="700" fill="#C4492D">Treated (${trtPost.toFixed(1)})</text>
+        <text x="390" y="112" font-size="11" font-weight="700" fill="#234B6E">Control (${ctrlPost.toFixed(1)})</text>
+        <text x="390" y="132" font-size="10.5" fill="currentColor" opacity="0.72">Counterfactual (${counterfactual.toFixed(1)})</text>
+      </svg>`;
+      return {
+        text: `Difference-in-Differences (DiD) Policy Estimate\nControl group: ${ctrlPre.toFixed(1)} → ${ctrlPost.toFixed(1)} (${ctrlDiff >= 0 ? '+' : ''}${ctrlDiff.toFixed(2)})\nTreated group: ${trtPre.toFixed(1)} → ${trtPost.toFixed(1)} (${trtDiff >= 0 ? '+' : ''}${trtDiff.toFixed(2)})\nParallel-trend counterfactual: ${counterfactual.toFixed(2)}\nNet DiD Effect δ = ${did >= 0 ? '+' : ''}${did.toFixed(2)}`,
+        svg
       };
     }
     // econ log-log

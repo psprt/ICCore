@@ -136,13 +136,54 @@
     $('modal-topic').classList.remove('open');
     if (modalTopic) openTopicWorkbench(modalTopic);
   };
+  if ($('mt-copy-rq')) {
+    $('mt-copy-rq').onclick = () => {
+      if (!modalTopic) return;
+      const rq = isZh() ? modalTopic.rqZh : modalTopic.rqEn;
+      navigator.clipboard?.writeText(rq).then(() => toast(isZh() ? '已复制研究问题' : 'RQ copied')).catch(() => {});
+    };
+  }
+  if ($('mt-to-eval')) {
+    $('mt-to-eval').onclick = () => {
+      if (!modalTopic) return;
+      $('modal-topic').classList.remove('open');
+      document.querySelectorAll('#topic-subtabs .sub-tab').forEach((x) => x.classList.toggle('active', x.dataset.tsub === 'evaluator'));
+      document.querySelectorAll('.tsub-pane').forEach((p) => { p.style.display = p.id === 'tsub-evaluator' ? 'block' : 'none'; });
+      $('ev-subject').value = modalTopic.subject || '';
+      $('ev-rq').value = modalTopic.rqEn || modalTopic.rqZh || '';
+      evaluateRq();
+      $('topics-anchor').scrollIntoView({ behavior: 'smooth' });
+    };
+  }
+  if ($('mt-to-lit')) {
+    $('mt-to-lit').onclick = () => {
+      if (!modalTopic) return;
+      $('modal-topic').classList.remove('open');
+      const kw = String(modalTopic.titleEn || modalTopic.subject || '').replace(/[^\w\s-]/g, ' ').split(/\s+/).filter((w) => w.length > 3).slice(0, 6).join(' ');
+      $('lit-query').value = kw;
+      switchView('research');
+      selectResearchSub('lit');
+      renderLitLaunchers();
+    };
+  }
+
+  function classifyDiscipline(tp) {
+    const s = `${tp.subject || ''} ${tp.type || ''}`.toLowerCase();
+    if (/tok|global perspectives|world studies|myp personal/.test(s)) return 'Core';
+    if (/math|calculus|stat|computer science|cs\b|ai\b|further maths/.test(s)) return 'MathCS';
+    if (/econ|business|finance|politics|geography|geo\b/.test(s)) return 'EconBiz';
+    if (/history|lit|english|chinese|psych|law|visual arts|arch/.test(s)) return 'Humanities';
+    return 'STEM';
+  }
 
   function renderTopics() {
     const q = ($('topic-search').value || '').trim().toLowerCase();
     const tpType = $('topic-type-sel').value;
+    const disc = $('topic-disc-sel') ? $('topic-disc-sel').value : 'ALL';
     const list = TOPICS.filter((tp) => {
       if (topicCurr !== 'ALL' && tp.curriculum !== topicCurr) return false;
       if (tpType !== 'ALL' && tp.type !== tpType) return false;
+      if (disc !== 'ALL' && classifyDiscipline(tp) !== disc) return false;
       if (q) {
         const blob = `${tp.curriculum} ${tp.type} ${tp.titleZh} ${tp.titleEn} ${tp.subject} ${tp.rqZh} ${tp.rqEn} ${tp.tools.join(' ')}`.toLowerCase();
         if (!blob.includes(q)) return false;
@@ -171,6 +212,7 @@
   }
   $('topic-search').oninput = renderTopics;
   $('topic-type-sel').onchange = renderTopics;
+  if ($('topic-disc-sel')) $('topic-disc-sel').onchange = renderTopics;
   document.querySelectorAll('#topic-curr-chips .chip').forEach((c) => {
     c.onclick = () => {
       topicCurr = c.dataset.curr;
@@ -848,6 +890,7 @@
   /* 3A. Python / R Code Lab + Live Parameters */
   const CODE_PARAM_DEFS = {
     ode: [{ key: 'damping', label: 'Damping b', min: 0.05, max: 1.2, step: 0.05, val: 0.32 }],
+    fourier: [{ key: 'harmonics', label: 'Harmonics N', min: 1, max: 15, step: 1, val: 7 }],
     montecarlo: [
       { key: 'samples', label: 'Samples N', min: 500, max: 8000, step: 500, val: 4000 },
       { key: 'capacity', label: 'Capacity', min: 100, max: 170, step: 5, val: 140 }

@@ -478,9 +478,9 @@
       tools: ['Python', 'Plotter'], wbTab: 'code', wbPreset: 'montecarlo'
     },
 
-    // --- IGCSE & MYP (4) ---
+    // --- IGCSE & MYP (9) ---
     {
-      id: 'myp-pp-1', curriculum: 'IGCSE', type: 'MYP Project', group: 'IGCSE & MYP', limit: '≤ 15 pp',
+      id: 'myp-pp-1', curriculum: 'IGCSE', type: 'MYP Project', subject: 'MYP Personal Project', group: 'IGCSE & MYP', limit: '≤ 15 pp',
       titleZh: '开源盲文闪卡学习工具与触觉教具的社区共创设计与测试',
       titleEn: 'Open-Source Braille Flashcard Hardware and Companion Web Trainer',
       rqZh: '如何运用 3D 打印触觉字块与 Web 语音反馈帮助视障初学者提高字母识别准确率？',
@@ -490,27 +490,27 @@
       tools: ['Typst', 'Citation'], wbTab: 'doc', wbPreset: 'imrad'
     },
     {
-      id: 'igcse-gp-1', curriculum: 'IGCSE', type: 'Global Perspectives', group: 'IGCSE & MYP', limit: '1500–2000 w',
+      id: 'igcse-gp-1', curriculum: 'IGCSE', type: 'Global Perspectives', subject: 'Global Perspectives', group: 'IGCSE & MYP', limit: '1500–2000 w',
       titleZh: '电子垃圾跨境转移：发展中地区循环经济与发达国家生产者责任延伸',
       titleEn: 'Cross-Border E-Waste Flows: Circular Economy vs. Producer Responsibility',
       rqZh: '比较欧盟 WEEE 指令与东南亚非正规拆解社区，哪种政策路径更能兼顾环境治理与生计保障？',
       rqEn: 'Should e-waste policy prioritize strict export bans or formalizing informal recycling sectors through extended producer responsibility?',
       criteriaZh: ['Global/National Perspectives', 'Source Evaluation', 'Course of Action'],
       pitfallsZh: '必须对比全球、国家、个人三个层面的真实视角，并引用经过可信度验证的多元来源。',
-      tools: ['Citation', 'Typst'], wbTab: 'cite', wbPreset: 'tok'
+      tools: ['Citation', 'Typst'], wbTab: 'doc', wbPreset: 'gp'
     },
     {
-      id: 'igcse-phys-1', curriculum: 'IGCSE', type: 'Coursework', group: 'IGCSE & MYP', limit: 'Lab Report',
+      id: 'igcse-phys-1', curriculum: 'IGCSE', type: 'Coursework', subject: 'IGCSE Physics', group: 'IGCSE & MYP', limit: 'Lab Report',
       titleZh: '不同保温材料厚度与颜色对热水瓶冷却曲线的影响探究',
       titleEn: 'Thermal Insulation Thickness and Surface Colour Impact on Cooling Curves',
       rqZh: '在相同初始温度与环境气流下，铝箔包裹层数与泡沫厚度如何降低牛顿冷却常数 k？',
       rqEn: 'How do foil layers and foam thickness affect the exponential cooling rate constant of hot water?',
       criteriaZh: ['Fair Test', 'Graphing', 'Safety & Errors'],
       pitfallsZh: '注意每组重复测量并排除蒸发散热干扰（统一使用密封盖）。',
-      tools: ['Plotter', 'Uncertainty'], wbTab: 'plot', wbPreset: 'damped'
+      tools: ['Plotter', 'Uncertainty'], wbTab: 'plot', wbPreset: 'cooling'
     },
     {
-      id: 'igcse-chem-1', curriculum: 'IGCSE', type: 'Coursework', group: 'IGCSE & MYP', limit: 'Lab Report',
+      id: 'igcse-chem-1', curriculum: 'IGCSE', type: 'Coursework', subject: 'IGCSE Chemistry', group: 'IGCSE & MYP', limit: 'Lab Report',
       titleZh: '反应物表面积与温度对碳酸钙和稀盐酸生成二氧化碳速率的影响',
       titleEn: 'Surface Area and Temperature Effects on CaCO₃ + HCl Gas-Evolution Rate',
       rqZh: '使用粉末、小颗粒与大理石块在 20–50 °C 下进行对比，如何量化碰撞频率对初速率的影响？',
@@ -518,6 +518,314 @@
       criteriaZh: ['Fair Test', 'Collision Theory', 'Conclusion'],
       pitfallsZh: '避免只凭总产气量下结论，应比较曲线初始斜率（Initial Rate）。',
       tools: ['Plotter', 'Typst'], wbTab: 'plot', wbPreset: 'enzyme'
+    },
+
+    // --- EXPANSION: IB (+10) ---
+    {
+      id: 'ia-geo-1', curriculum: 'IB', type: 'IA', subject: 'Geography HL/SL', group: 'Group 3', limit: '≤ 2500 w',
+      titleZh: '城市土地利用梯度与午后热岛强度的沿线实测调查',
+      titleEn: 'Urban Land-Use Gradient and Afternoon Heat-Island Transect Study',
+      rqZh: '沿市中心至城郊绿地样带，建筑不透水率与树冠覆盖率在多大程度上解释 14:00 地面 2 米气温变化？',
+      rqEn: 'Along a CBD-to-parkland transect, to what extent do impervious surface fraction and canopy cover explain 14:00 2m air temperature?',
+      criteriaZh: ['Fieldwork Question', 'Methods & Data', 'Analysis & Evaluation'],
+      pitfallsZh: '须同步记录风速、云量与测点阴影遮挡，并控制各点测量时间差（< 25 min）。',
+      tools: ['Plotter', 'Stats', 'Typst'], wbTab: 'plot', wbPreset: 'albedo'
+    },
+    {
+      id: 'ia-bm-1', curriculum: 'IB', type: 'IA', subject: 'Business Management HL', group: 'Group 3', limit: '≤ 1800 w',
+      titleZh: '区域健身连锁品牌由年卡制转向分级订阅制的财务与留存评估',
+      titleEn: 'Transitioning a Regional Gym Chain from Annual Passes to Tiered Subscriptions',
+      rqZh: '分层订阅定价改革是否提升了该企业在 24 个月内的客户终身价值（CLV）与现金流稳定性？',
+      rqEn: 'Did tiered subscription pricing improve 24-month customer lifetime value (CLV) and cash-flow stability for the firm?',
+      criteriaZh: ['Key Concept', 'Supporting Docs', 'Tools & Analysis'],
+      pitfallsZh: '必须整合 3–5 份正式支撑文献（财报、行业简报），并结合定量比率与定性风险。',
+      tools: ['Plotter', 'Stats', 'Typst'], wbTab: 'plot', wbPreset: 'demand'
+    },
+    {
+      id: 'ia-gp-1', curriculum: 'IB', type: 'IA', subject: 'Global Politics HL', group: 'Group 3', limit: '≤ 2000 w',
+      titleZh: '地方社区无障碍交通政策倡导中的多方利益博弈分析',
+      titleEn: 'Stakeholder Dynamics in Municipal Accessible-Transit Advocacy',
+      rqZh: '在市政预算约束下，残障倡导组织与交通主管部门如何协商无障碍改造优先级？',
+      rqEn: 'Under municipal budget constraints, how do disability advocacy groups and transit officials negotiate retrofit priorities?',
+      criteriaZh: ['Engagement Activity', 'Political Concepts', 'Evaluation'],
+      pitfallsZh: '避免停留在活动日志复述；必须将一手访谈与权力、合法性、治理等政治概念挂钩。',
+      tools: ['Citation', 'Typst'], wbTab: 'doc', wbPreset: 'ee'
+    },
+    {
+      id: 'ia-psych-2', curriculum: 'IB', type: 'IA', subject: 'Psychology SL', group: 'Group 3', limit: '≤ 2200 w',
+      titleZh: '锚定效应对青少年公共预算估算值的实验复现',
+      titleEn: 'Replication of Anchoring Bias in Adolescent Municipal-Budget Estimates',
+      rqZh: '在呈现高锚点（800）与低锚点（40）随机数条件下，两组对人均绿化预算的估算中位数是否存在显著差异？',
+      rqEn: 'Do high (800) versus low (40) arbitrary numeric anchors significantly shift median estimates of municipal green-space budgets?',
+      criteriaZh: ['Introduction', 'Exploration', 'Analysis & Evaluation'],
+      pitfallsZh: '须先检验正态性决定采用参数或非参数检验（Mann-Whitney U），并附带伦理同意与 Debriefing 记录。',
+      tools: ['Stats', 'R', 'Typst'], wbTab: 'doc', wbPreset: 'psych'
+    },
+    {
+      id: 'ia-sehs-1', curriculum: 'IB', type: 'IA', subject: 'SEHS HL/SL', group: 'Group 4', limit: '≤ 3000 w',
+      titleZh: '咖啡因漱口与清水对照对亚极量骑行心率及主观疲劳度（RPE）的影响',
+      titleEn: 'Caffeine Mouth Rinse vs. Water Control on Submaximal Cycling HR and RPE',
+      rqZh: '在固定功率 150 W 骑行 20 分钟测试中，2% 咖啡因溶液漱口 10 秒能否显著降低主观疲劳评分（RPE）？',
+      rqEn: 'During 20-minute cycling at 150 W, does a 10 s 2% caffeine mouth rinse significantly lower perceived exertion (RPE)?',
+      criteriaZh: ['Research Design', 'Data Analysis', 'Evaluation'],
+      pitfallsZh: '采用双盲交叉设计并预留 48 小时洗脱期，明确控制前 12 小时饮食与睡眠时长。',
+      tools: ['Stats', 'R', 'Plotter'], wbTab: 'code', wbPreset: 'chisquare'
+    },
+    {
+      id: 'ee-lit-1', curriculum: 'IB', type: 'EE', subject: 'English A Literature', group: 'Group 1', limit: '≤ 4000 w',
+      titleZh: '不可靠叙述与时间碎片化如何建构记忆创伤的文本张力',
+      titleEn: 'Unreliable Narration and Temporal Fragmentation in Trauma Fiction',
+      rqZh: '在所选当代长篇小说中，叙述者的人称切换与时序倒错在多大程度上解构了读者对创伤证词的信任？',
+      rqEn: 'To what extent do pronoun shifts and non-linear chronology unsettle reader trust in traumatic testimony within the selected novel?',
+      criteriaZh: ['A Focus & Method', 'B Knowledge', 'C Critical Thinking'],
+      pitfallsZh: '避免剧情摘要式写作；每一段落须紧扣原文修辞、句法节奏或叙事视角展开细读。',
+      tools: ['Citation', 'LaTeX'], wbTab: 'doc', wbPreset: 'ee'
+    },
+    {
+      id: 'ee-lang-1', curriculum: 'IB', type: 'EE', subject: 'Chinese A / World Lit', group: 'Group 1', limit: '≤ 4000 w',
+      titleZh: '当代都市短篇小说中的封闭空间隐喻与个体异化书写',
+      titleEn: 'Claustrophobic Urban Space Metaphors in Contemporary Short Fiction',
+      rqZh: '两位当代作家如何借由出租屋、电梯与地下通道等空间意象呈现都市青年的身份悬浮感？',
+      rqEn: 'How do two contemporary authors deploy transitional urban spaces to articulate alienated identity?',
+      criteriaZh: ['A Focus & Method', 'C Critical Thinking', 'D Presentation'],
+      pitfallsZh: '对比文本须有清晰可比的共通主题与差异化手法，忌做两篇互不对话的独立赏析。',
+      tools: ['Citation', 'Typst'], wbTab: 'doc', wbPreset: 'ee'
+    },
+    {
+      id: 'ee-geo-1', curriculum: 'IB', type: 'EE', subject: 'Geography EE', group: 'Group 3', limit: '≤ 4000 w',
+      titleZh: '轨道交通导向开发（TOD）对沿线社区独立商户租金与业态更替的影响',
+      titleEn: 'Transit-Oriented Development and Retail Turnover Along a New Metro Line',
+      rqZh: '地铁新线开通三年后，站点 500 米与 1500 米缓冲区内的独立商户留存率与连锁化比例有何差异？',
+      rqEn: 'Three years post-opening, how do independent retail survival and chain penetration differ between 500 m and 1500 m station buffers?',
+      criteriaZh: ['A Focus & Method', 'B Spatial Analysis', 'C Evaluation'],
+      pitfallsZh: '需结合地图缓冲区空间采样与同期全市商业租金基线，避免混淆自然商业迭代。',
+      tools: ['Python', 'Stats', 'Plotter'], wbTab: 'code', wbPreset: 'did'
+    },
+    {
+      id: 'ee-cs-2', curriculum: 'IB', type: 'EE', subject: 'Computer Science EE', group: 'Group 4', limit: '≤ 4000 w',
+      titleZh: 'INT8 与 INT4 权重量化对边缘设备图像分类准确率与推理延迟的权衡',
+      titleEn: 'INT8 vs. INT4 Weight Quantization Trade-Offs on Edge Vision Classifiers',
+      rqZh: '在固定 ARM 边缘硬件上，不同量化位宽对轻量 CNN 模型的 Top-1 准确率、内存占用及首帧延迟产生何种非线性影响？',
+      rqEn: 'On fixed ARM hardware, how do FP16, INT8, and INT4 quantization affect accuracy, RAM footprint, and latency of lightweight CNNs?',
+      criteriaZh: ['A Focus & Method', 'C Benchmarking', 'D Presentation'],
+      pitfallsZh: '严格控制输入批大小、预热轮次与环境温度，多次重复测试报告均值与标准差。',
+      tools: ['Python', 'Plotter', 'LaTeX'], wbTab: 'plot', wbPreset: 'damped'
+    },
+    {
+      id: 'ia-va-1', curriculum: 'IB', type: 'Coursework', subject: 'Visual Arts', group: 'Group 6', limit: '10–15 screens',
+      titleZh: '战后工业废料雕塑与生态观念艺术的媒介材料比较研究',
+      titleEn: 'Comparative Study of Post-War Industrial Materiality and Ecological Sculpture',
+      rqZh: '两位跨时代艺术家如何通过回收金属与有机衰减材料的并置回应工业化与生态焦虑？',
+      rqEn: 'How do two artists from distinct eras juxtapose salvaged metal and decaying organic matter to interrogate industrial ecology?',
+      criteriaZh: ['Formal Qualities', 'Function & Purpose', 'Cultural Significance'],
+      pitfallsZh: '须在视觉形式剖析与历史语境之间建立直接关联，并明确映射自身 Studio Work 的创作启发。',
+      tools: ['Citation', 'Typst'], wbTab: 'doc', wbPreset: 'ee'
+    },
+
+    // --- EXPANSION: A-Level / EPQ / IPQ (+8) ---
+    {
+      id: 'al-geo-nea', curriculum: 'A-Level', type: 'Coursework', subject: 'A-Level Geography NEA', group: 'A-Level & EPQ', limit: '3000–4000 w',
+      titleZh: '海岸丁坝（Groynes）对砾石滩沿岸漂移与沉积物分选特征的影响',
+      titleEn: 'Coastal Groynes and Longshore Sediment Sorting Profiles',
+      rqZh: '在指定海岸段，丁坝迎流侧与背流侧的滩面坡度与砾石粒径（b 轴长度）是否存在显著统计差异？',
+      rqEn: 'Do beach gradient and pebble b-axis size differ significantly between the updrift and downdrift sides of wooden groynes?',
+      criteriaZh: ['Literature & Theory', 'Primary Fieldwork', 'Statistical Eval'],
+      pitfallsZh: '须使用 Mann-Whitney U 或 Spearman 检验配合潮汐窗口说明，确保采样安全合规。',
+      tools: ['Plotter', 'Stats', 'Typst'], wbTab: 'plot', wbPreset: 'bradshaw'
+    },
+    {
+      id: 'al-hist-nea', curriculum: 'A-Level', type: 'Coursework', subject: 'A-Level History NEA', group: 'A-Level & EPQ', limit: '3500–4500 w',
+      titleZh: '魏玛共和国解体原因的史学争鸣：结构性危机抑或政治决策失误',
+      titleEn: 'Collapse of the Weimar Republic: Structural Crisis vs. Political Agency',
+      rqZh: '在 1929–1933 年间，经济结构冲击与精英阶层政治算计各自在多大程度上导致了议会民主崩溃？',
+      rqEn: 'Between 1929 and 1933, to what extent was Weimar collapse driven by economic crisis versus elite political miscalculation?',
+      criteriaZh: ['AO1 Argument', 'AO2 Primary Sources', 'AO3 Interpretations'],
+      pitfallsZh: 'NEA 要求对比至少两位学术立场对立的历史学家，并结合 3 件以上一手史料核验其论点。',
+      tools: ['Citation', 'LaTeX'], wbTab: 'doc', wbPreset: 'epq'
+    },
+    {
+      id: 'al-cs-nea', curriculum: 'A-Level', type: 'Coursework', subject: 'A-Level CS NEA', group: 'A-Level & EPQ', limit: 'Project + Doc',
+      titleZh: '基于约束满足（CSP）与回溯剪枝的学校考场排期优化系统',
+      titleEn: 'Constraint-Satisfaction Exam Timetable Solver with Heuristic Pruning',
+      rqZh: '引入最小剩余值（MRV）与前向检验启发式算法后，求解冲突约束排表的平均耗时与回溯次数下降幅度如何？',
+      rqEn: 'How much do MRV ordering and forward checking reduce backtracking steps and runtime on exam-scheduling CSP instances?',
+      criteriaZh: ['Analysis', 'Iterative Dev', 'Testing & Evaluation'],
+      pitfallsZh: '须设计真实边界测试用例（如无解实例与高密度冲突图），并与朴素回溯算法做定量基准对比。',
+      tools: ['Python', 'Plotter'], wbTab: 'code', wbPreset: 'montecarlo'
+    },
+    {
+      id: 'al-psych-1', curriculum: 'A-Level', type: 'Coursework', subject: 'A-Level Psychology', group: 'A-Level & EPQ', limit: 'Lab Report',
+      titleZh: '语境依赖记忆效应在静默与环境白噪音学习条件下的实验检验',
+      titleEn: 'Context-Dependent Memory Recall Under Silent vs. Ambient Noise Conditions',
+      rqZh: '当学习阶段与回忆阶段听觉背景保持一致时，高中生的自由回忆词表得分是否显著高于条件失配组？',
+      rqEn: 'Does matching auditory context between encoding and retrieval significantly improve free-recall word scores?',
+      criteriaZh: ['Experimental Design', 'Inferential Test', 'Validity Critique'],
+      pitfallsZh: '采用反平衡顺序消除疲劳效应，并说明词频与熟悉度匹配方法。',
+      tools: ['Stats', 'R'], wbTab: 'doc', wbPreset: 'psych'
+    },
+    {
+      id: 'epq-law-1', curriculum: 'A-Level', type: 'EPQ', subject: 'EPQ Dissertation', group: 'A-Level & EPQ', limit: '≤ 5000 w',
+      titleZh: '基因编辑疗法专利独占性与公共卫生可及性的法律平衡',
+      titleEn: 'Gene-Editing Patent Exclusivity vs. Equitable Public-Health Access',
+      rqZh: '强制许可机制在多大程度上能在不抑制生物医药研发激励的前提下扩大 CRISPR 疗法覆盖率？',
+      rqEn: 'To what extent can compulsory licensing expand access to CRISPR therapies without eroding pharmaceutical R&D incentives?',
+      criteriaZh: ['AO1 Manage', 'AO2 Critique', 'AO3 Develop', 'AO4 Review'],
+      pitfallsZh: '结合 TRIPS 协定条款与过往 HIV 抗逆转录药物案例做反事实对比，避免纯伦理抒情。',
+      tools: ['Citation', 'Typst'], wbTab: 'doc', wbPreset: 'epq'
+    },
+    {
+      id: 'epq-arch-1', curriculum: 'A-Level', type: 'EPQ', subject: 'EPQ Artefact', group: 'A-Level & EPQ', limit: 'Artefact + 1500 w',
+      titleZh: '亚热带被动式自然通风百叶立面比例模型设计与风洞测试',
+      titleEn: 'Passive Cross-Ventilation Louver Facade Prototype & Airflow Testing',
+      rqZh: '如何通过可调倾角百叶几何构型在遮阳率 ≥ 60% 条件下最大化室内压差通风效率？',
+      rqEn: 'How can adjustable louver geometry maximize pressure-driven indoor airflow while maintaining ≥ 60% solar shading?',
+      criteriaZh: ['AO1 Log', 'AO3 Prototype', 'AO4 Evaluation'],
+      pitfallsZh: 'Artefact 必须同步提交详尽设计迭代日志、风速仪实测数据及热工局限反思。',
+      tools: ['Plotter', 'Uncertainty', 'Typst'], wbTab: 'plot', wbPreset: 'projectile'
+    },
+    {
+      id: 'epq-fin-1', curriculum: 'A-Level', type: 'EPQ', subject: 'EPQ Economics', group: 'A-Level & EPQ', limit: '≤ 5000 w',
+      titleZh: '前景理论中的损失厌恶是否导致散户指数基金追涨杀跌',
+      titleEn: 'Loss Aversion and Retail Index-Fund Flow Timing Under Volatility',
+      rqZh: '在市场回撤超过 10% 的季度内，散户宽基指数基金净申赎资金流与理性定投模型偏差有多大？',
+      rqEn: 'During >10% equity drawdowns, how sharply do retail index-fund flows deviate from disciplined dollar-cost averaging?',
+      criteriaZh: ['AO2 Literature', 'AO3 Empirical Analysis', 'AO4 Review'],
+      pitfallsZh: '注意区分流动性刚性赎回与行为情绪恐慌，引用央行或基金业协会长期统计口径。',
+      tools: ['Python', 'Stats', 'Citation'], wbTab: 'code', wbPreset: 'did'
+    },
+    {
+      id: 'ipq-cam-1', curriculum: 'A-Level', type: 'EPQ', subject: 'Cambridge IPQ 9980', group: 'A-Level & EPQ', limit: '≤ 5000 w',
+      titleZh: '电网级锂电储能与抽水蓄能在高比例光伏电网中的平准化成本对比',
+      titleEn: 'LCOS Comparison: Grid-Scale Li-Ion Storage vs. Pumped Hydro in Solar Grids',
+      rqZh: '在储能时长 4 小时与 12 小时情景下，两类技术的平准化储能成本（LCOS）交叉临界点位于何处？',
+      rqEn: 'Across 4-hour and 12-hour dispatch horizons, where does the LCOS crossover lie between Li-ion batteries and pumped hydro?',
+      criteriaZh: ['Research Log', 'Critical Analysis', 'Evaluation'],
+      pitfallsZh: '透明列示折现率、循环衰减与选址环境约束假设，并开展折现率敏感性检验。',
+      tools: ['Python', 'Plotter', 'LaTeX'], wbTab: 'code', wbPreset: 'econ'
+    },
+
+    // --- EXPANSION: AP (+7) ---
+    {
+      id: 'ap-res-3', curriculum: 'AP', type: 'AP Research', subject: 'AP Research', group: 'AP Capstone', limit: '4000–5000 w',
+      titleZh: '主流新闻社论中模糊限定词（Hedging）频率在近二十年间的历时演变',
+      titleEn: 'Diachronic Shifts in Epistemic Hedging Across Newspaper Editorials (2005–2025)',
+      rqZh: '针对气候与公共卫生议题，主流英文社论使用情态限定词的频次与确定性语气是否呈现显著结构性迁移？',
+      rqEn: 'How has the frequency of epistemic hedging markers shifted in climate and public-health editorials between 2005 and 2025?',
+      criteriaZh: ['Corpus Design', 'Gap Statement', 'Statistical Analysis'],
+      pitfallsZh: '严格制定语料抽样帧与分词规则（Codebook），并检验不同报社发行周期的一致性。',
+      tools: ['Python', 'Stats', 'Citation'], wbTab: 'code', wbPreset: 'chisquare'
+    },
+    {
+      id: 'ap-res-4', curriculum: 'AP', type: 'AP Research', subject: 'AP Research', group: 'AP Capstone', limit: '4000–5000 w',
+      titleZh: '不同年龄段用户对生成式 AI 改写钓鱼邮件的识别准确率差异研究',
+      titleEn: 'Age-Cohort Detection Accuracy of AI-Refined Phishing Messages',
+      rqZh: '相比传统模板钓鱼邮件，语言流畅度更高的仿写样本在多大程度上缩小了不同年龄组之间的辨识差距？',
+      rqEn: 'To what extent do AI-refined phishing emails narrow detection-accuracy gaps across distinct adult age cohorts?',
+      criteriaZh: ['IRB Compliance', 'Experimental Control', 'Limitations'],
+      pitfallsZh: '必须使用完全脱敏的仿真邮件并经伦理审查，报告误报率（False Positive）与 ROC 指标。',
+      tools: ['R', 'Stats', 'Citation'], wbTab: 'code', wbPreset: 'anova'
+    },
+    {
+      id: 'ap-res-5', curriculum: 'AP', type: 'AP Research', subject: 'AP Research', group: 'AP Capstone', limit: '4000–5000 w',
+      titleZh: '公共交通可达性与社区生鲜蔬果零售溢价的空间关联分析',
+      titleEn: 'Public-Transit Access and Fresh-Produce Price Premiums Across Neighborhoods',
+      rqZh: '在控制居民收入中位数后，公交至大型商超的通勤时间每增加 10 分钟是否显著推高标准化蔬果篮价格？',
+      rqEn: 'Controlling for median income, how strongly does transit travel time to full-service grocers predict fresh-produce basket cost?',
+      criteriaZh: ['Sampling Strategy', 'Regression Control', 'Policy Scope'],
+      pitfallsZh: '统一标准化商品篮（同品牌/同重量规格）以避免质量差异混淆价格比较。',
+      tools: ['Python', 'Plotter', 'Citation'], wbTab: 'doc', wbPreset: 'apresearch'
+    },
+    {
+      id: 'ap-sem-2', curriculum: 'AP', type: 'AP Seminar', subject: 'AP Seminar IWA', group: 'AP Capstone', limit: '≤ 2000 w',
+      titleZh: '海平面上升背景下的沿海房屋保险撤保危机与托管撤退政策评估',
+      titleEn: 'Coastal Insurance Retreat and Managed Relocation Under Sea-Level Rise',
+      rqZh: '在联邦补贴保险与基于风险定价的私人市场之间，地方政府应如何规划低收入沿海社区的渐进搬迁？',
+      rqEn: 'How should municipalities balance risk-based insurance pricing with equitable managed retreat for coastal residents?',
+      criteriaZh: ['Economic & Equity Lenses', 'Source Credibility', 'Feasibility'],
+      pitfallsZh: '明确权衡财政可持续性与住房公平问题，并评估社区土地信托等过渡机制的可行性。',
+      tools: ['Citation', 'Typst'], wbTab: 'cite', wbPreset: 'tok'
+    },
+    {
+      id: 'ap-sem-3', curriculum: 'AP', type: 'AP Seminar', subject: 'AP Seminar IRR', group: 'AP Capstone', limit: '≤ 1200 w',
+      titleZh: '生成式模型训练语料版权争议：合理使用界定与集体许可机制',
+      titleEn: 'Training-Data Copyright: Fair Use Boundaries and Collective Licensing',
+      rqZh: '从法学与创意产业经济学双重视角评估，强制 opt-out 机制能否有效保障创作者议价权？',
+      rqEn: 'From legal and economic perspectives, can statutory opt-out frameworks protect creator bargaining power in model training?',
+      criteriaZh: ['Multiple Perspectives', 'Evidence Integration', 'Attribution'],
+      pitfallsZh: '注意区分不同司法辖区（美国 Fair Use 与欧盟 TDM 例外）的法律适用前提。',
+      tools: ['Citation', 'Typst'], wbTab: 'cite', wbPreset: 'tok'
+    },
+    {
+      id: 'ap-env-1', curriculum: 'AP', type: 'Coursework', subject: 'AP Environmental Science', group: 'AP Capstone', limit: 'Lab Report',
+      titleZh: '河岸植被缓冲带宽度与农业面源硝酸盐径流截留效率分析',
+      titleEn: 'Riparian Buffer Width and Agricultural Nitrate Runoff Attenuation',
+      rqZh: '在坡度 5°–12° 的农田相邻流域中，5 m 至 25 m 植被缓冲带分别削减多少比例的地表水硝酸盐浓度？',
+      rqEn: 'Along 5–12° sloped farmland, what nitrate concentration reduction is achieved by 5 m to 25 m vegetated riparian buffers?',
+      criteriaZh: ['Experimental Controls', 'Water Testing', 'Error Analysis'],
+      pitfallsZh: '须同步监测降雨量与土壤含水量，避免暴雨稀释效应掩盖真实植物吸收截留。',
+      tools: ['Plotter', 'Stats'], wbTab: 'plot', wbPreset: 'albedo'
+    },
+    {
+      id: 'ap-calc-1', curriculum: 'AP', type: 'Coursework', subject: 'AP Calculus BC', group: 'AP Capstone', limit: 'Modeling Project',
+      titleZh: '恒定捕捞强度下的 Logistic 种群微分方程分岔与生态崩盘阈值',
+      titleEn: 'Logistic Harvesting ODEs: Equilibrium Stability and Collapse Thresholds',
+      rqZh: '引入恒定捕捞项 H 后，dx/dt = rx(1−x/K) − H 的平衡点如何随 H 逼近 rK/4 发生鞍结分岔？',
+      rqEn: 'How do equilibrium stability and extinction recovery time behave as constant harvest rate H approaches rK/4?',
+      criteriaZh: ['Analytic Solution', 'Euler/RK4 Check', 'Interpretation'],
+      pitfallsZh: '同时给出相线稳定性分析与数值解验证，并讨论随机环境波动下靠近临界值的脆弱性。',
+      tools: ['Python', 'LaTeX'], wbTab: 'code', wbPreset: 'ode'
+    },
+
+    // --- EXPANSION: IGCSE & MYP (+5) ---
+    {
+      id: 'igcse-geo-1', curriculum: 'IGCSE', type: 'Coursework', subject: 'IGCSE Geography', group: 'IGCSE & MYP', limit: 'Fieldwork',
+      titleZh: '河流上游至下游断面流速与卵石磨圆度的 Bradshaw 模型实证',
+      titleEn: 'River Velocity and Pebble Roundness Downstream: Bradshaw Model Check',
+      rqZh: '沿河流 1–18 km 的 10 个采样断面中，砾石 Powers 磨圆度指数是否随下游距离呈对数增长趋势？',
+      rqEn: 'Does mean Powers pebble roundness follow a logarithmic increase along ten sites from 1 to 18 km downstream?',
+      criteriaZh: ['Data Collection', 'Scatter & Fit', 'Anomaly Critique'],
+      pitfallsZh: '标注支流汇入点或硬岩露头，避免将局部岩性突变误判为随机测量误差。',
+      tools: ['Plotter', 'Uncertainty'], wbTab: 'plot', wbPreset: 'bradshaw'
+    },
+    {
+      id: 'igcse-hist-1', curriculum: 'IGCSE', type: 'Coursework', subject: 'IGCSE History', group: 'IGCSE & MYP', limit: '1500–2000 w',
+      titleZh: '1929 年华尔街股灾首周报道中的跨大西洋报刊修辞比较',
+      titleEn: 'Transatlantic Press Framing During the First Week of the 1929 Crash',
+      rqZh: '对比伦敦与纽约各两份主流日报在 1929 年 10 月末的头版社论，各方如何归因危机并安抚公众预期？',
+      rqEn: 'How did London and New York daily editorials differ in attributing blame and managing panic during late October 1929?',
+      criteriaZh: ['Source Provenance', 'Cross-Reference', 'Judgment'],
+      pitfallsZh: '务必结合报刊政治立场与读者群体分析其目的（OPVL），勿将社论直接当作客观事实记录。',
+      tools: ['Citation', 'Typst'], wbTab: 'doc', wbPreset: 'gp'
+    },
+    {
+      id: 'igcse-gp-2', curriculum: 'IGCSE', type: 'Global Perspectives', subject: 'Global Perspectives', group: 'IGCSE & MYP', limit: '1500–2000 w',
+      titleZh: '校园生物识别门禁：安全效率收益与未成年人隐私保护边界',
+      titleEn: 'School Biometric Access Systems: Security Gains vs. Student Privacy',
+      rqZh: '对比欧盟与亚太地区中小学门禁治理案例，人脸识别相比刷卡方案带来的风险是否高于其管理便利？',
+      rqEn: 'Do privacy and data-breach risks outweigh operational efficiency gains in school facial-recognition access systems?',
+      criteriaZh: ['Global/Local Lenses', 'Evidence Quality', 'Balanced View'],
+      pitfallsZh: '必须引用具体数据泄露统计或监管条文，而非仅表达个人好恶。',
+      tools: ['Citation', 'Typst'], wbTab: 'doc', wbPreset: 'gp'
+    },
+    {
+      id: 'igcse-gp-3', curriculum: 'IGCSE', type: 'Global Perspectives', subject: 'Global Perspectives', group: 'IGCSE & MYP', limit: '1500–2000 w',
+      titleZh: '高密度城市垂直农业：缩短食物里程与能耗成本的综合评估',
+      titleEn: 'Urban Vertical Farming: Food-Mile Savings vs. Electricity Intensity',
+      rqZh: '以新加坡与荷兰案例为参照，室内水培叶菜在多大程度上真正降低了每公斤产量的生命周期碳排放？',
+      rqEn: 'Referencing Singapore and Dutch facilities, do urban vertical farms genuinely lower lifecycle emissions per kilogram of greens?',
+      criteriaZh: ['Perspective Synthesis', 'Numerical Evidence', 'Reflection'],
+      pitfallsZh: '避免只算运输减排而忽略人工 LED 补光与空调除湿环节的高电力碳足迹。',
+      tools: ['Citation', 'Plotter'], wbTab: 'doc', wbPreset: 'gp'
+    },
+    {
+      id: 'myp-pp-2', curriculum: 'IGCSE', type: 'MYP Project', subject: 'MYP Personal Project', group: 'IGCSE & MYP', limit: '≤ 15 pp',
+      titleZh: '低成本太阳能驱动教室 PM2.5 与 CO₂ 环境监测终端研制',
+      titleEn: 'Low-Cost Solar-Powered Classroom PM2.5 & CO₂ Monitor',
+      rqZh: '如何设计并校准基于微控制器的离线空气监测仪，并通过两周通风对比改善教室换气频次？',
+      rqEn: 'How can a calibrated solar microcontroller monitor track classroom CO₂ and guide evidence-based ventilation schedules?',
+      criteriaZh: ['A Planning', 'B Applying Skills', 'C Reflecting'],
+      pitfallsZh: '须将传感器读数与校内或市政参考站数据做同步比对校准，附原始漂移修正表。',
+      tools: ['Plotter', 'Python', 'Typst'], wbTab: 'doc', wbPreset: 'imrad'
     }
   ];
 

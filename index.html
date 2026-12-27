@@ -75,7 +75,7 @@
           </div>
         </div>
         <div class="hero-stats">
-          <div class="stat-box"><div class="stat-v">50</div><div class="stat-k" data-i18n="stat_topics">选题框架</div></div>
+          <div class="stat-box"><div class="stat-v">80</div><div class="stat-k" data-i18n="stat_topics">选题框架</div></div>
           <div class="stat-box"><div class="stat-v">12+24</div><div class="stat-k" data-i18n="stat_datasets">示范数据集</div></div>
           <div class="stat-box"><div class="stat-v">18</div><div class="stat-k" data-i18n="stat_exemplars">范文评析</div></div>
           <div class="stat-box"><div class="stat-v">5</div><div class="stat-k" data-i18n="stat_tools">分析引擎</div></div>
@@ -89,7 +89,7 @@
           <button type="button" class="sub-tab" data-tsub="prompts" data-i18n="sub_tok_prompts">TOK 35 题</button>
           <button type="button" class="sub-tab" data-tsub="matrix" data-i18n="sub_tok_matrix">AOK × 12 概念</button>
         </div>
-        <span id="topic-count" style="font-family:var(--mono);font-size:12px;color:var(--muted);">50 / 50 items</span>
+        <span id="topic-count" style="font-family:var(--mono);font-size:12px;color:var(--muted);">80 / 80 items</span>
       </div>
 
       <!-- Sub 1A: Blueprints -->
@@ -103,6 +103,14 @@
             <button type="button" class="chip" data-curr="AP">AP Capstone</button>
             <button type="button" class="chip" data-curr="IGCSE">IGCSE / MYP</button>
           </div>
+          <select class="sel" id="topic-disc-sel">
+            <option value="ALL">All Disciplines</option>
+            <option value="STEM">Sciences (Phys/Chem/Bio/ESS)</option>
+            <option value="MathCS">Math &amp; Computer Science</option>
+            <option value="EconBiz">Econ / Business / Policy</option>
+            <option value="Humanities">History / Lit / Psych / Arts</option>
+            <option value="Core">TOK / Global / Interdisciplinary</option>
+          </select>
           <select class="sel" id="topic-type-sel">
             <option value="ALL">All Types</option>
             <option value="IA">IB IA</option>
@@ -523,6 +531,8 @@
                   <option value="epq">A-Level EPQ</option>
                   <option value="apresearch">AP Research</option>
                   <option value="imrad">STEM Lab (IMRaD)</option>
+                  <option value="psych">Psychology IA</option>
+                  <option value="gp">Global Perspectives</option>
                 </select>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -795,8 +805,11 @@
       <div style="font-size:13px;padding:10px 12px;border-radius:10px;background:var(--warn-soft);border-left:3px solid var(--warn);">
         <strong>Pitfalls &amp; Tips:</strong> <span id="mt-pit"></span>
       </div>
-      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
-        <button type="button" class="btn accent" id="mt-open-wb" data-i18n="open_wb">扔进工具台</button>
+      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:4px;">
+        <button type="button" class="btn sm" id="mt-copy-rq">Copy RQ</button>
+        <button type="button" class="btn sm slate" id="mt-to-eval">Diagnose RQ</button>
+        <button type="button" class="btn sm" id="mt-to-lit">Search Papers</button>
+        <button type="button" class="btn sm accent" id="mt-open-wb" data-i18n="open_wb">载入工具台</button>
       </div>
     </div>
   </div>
